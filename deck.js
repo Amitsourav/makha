@@ -270,9 +270,21 @@
       const cx = w < 768 ? w * .5 : w * .52, cy = w < 768 ? h * .24 : h * .27;
       for (let j = 0; j < n; j++) {
         const d = j - (n - 1) / 2;
-        const lift = Math.max(0, Math.sin(clamp(q * 6 - (n - 1 - j) * .7, 0, 1) * Math.PI));
-        let pose = { x: cx + d * 7 * u + lift * 40 * u * (j % 2 ? 1 : -1), y: cy - d * 3 * u - lift * 70 * u, s: (w < 768 ? .58 : .95) * u,
-          r: d * 5 + Math.sin(q * 7 + j) * 5 + lift * 12, ry: -6, o: j === 1 ? 0 : 1 };
+        // the stack the section opens on
+        const stack = { x: cx + d * 7 * u, y: cy - d * 3 * u, s: (w < 768 ? .58 : .95) * u, r: d * 5, ry: -6, o: j === 1 ? 0 : 1 };
+        // scrolling deals the six photo cards out sideways into a wide, gently arched row
+        const k = j === 0 ? 0 : j - 1;                       // 0…5 across, skipping the info card (j = 1)
+        const f = k / 5 - .5;                                 // −0.5 … 0.5
+        const span = w < 768 ? w * .84 : Math.min(w * .8, 1500 * u);
+        const spread = easeInOut(seg(p, .02, .22));
+        const wave = Math.sin(q * Math.PI * 2 - k * .9) * (w < 768 ? 6 : 12) * u * spread;
+        const row = w < 768
+          // phone: two rows of three, bigger cards, filling the empty space above the text
+          ? { x: w / 2 + ((k % 3) - 1) * w * .31, y: h * (k < 3 ? .15 : .36) + ((k % 3) === 1 ? -10 : 6) * u + wave,
+              s: .72 * u, r: ((k % 3) - 1) * 6 + (k < 3 ? -2 : 2), ry: -((k % 3) - 1) * 10, o: j === 1 ? 0 : 1 }
+          // wider screens: one wide, gently arched row
+          : { x: w / 2 + f * span, y: cy + f * f * 110 * u + wave, s: .92 * u, r: f * 12, ry: -f * 14, o: j === 1 ? 0 : 1 };
+        let pose = mix(stack, row, spread);
         const tj = easeInOut(seg(p, .34 + j * .015, .52 + j * .015));
         if (tj > 0) pose = mix(pose, stair2Pose(j, w, h), tj);
         if (j === 1) pose.o = seg(p, .36, .46) * (1 - seg(p, .58, .66));
