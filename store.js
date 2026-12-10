@@ -33,7 +33,7 @@
   const grid = $('grid');
   if (grid) {
     grid.innerHTML = SHELF.map(p => `
-      <article class="pcard" data-slug="${p.slug}" data-moods="${p.moods.join(' ')}" style="--fc:${p.fc}">
+      <article class="pcard${['salt','cheese'].includes(p.slug) ? ' pcard--light' : ''}" data-slug="${p.slug}" data-moods="${p.moods.join(' ')}" style="--fc:${p.fc}">
         <a class="pcard__media" href="product.html?v=${p.slug}" tabindex="-1" aria-hidden="true">
           ${p.tag ? `<span class="pcard__tag${p.dark ? ' pcard__tag--dark' : ''}">${p.tag}</span>` : ''}
           <span class="pcard__no">${p.no}</span>
@@ -100,6 +100,55 @@
       const m = c.dataset.mood;
       grid.querySelectorAll('.pcard').forEach(card => { card.hidden = m !== 'all' && !card.dataset.moods.split(' ').includes(m); });
     }));
+  }
+
+  /* ── range spotlight: one flavour at a time, its colour fills the section.
+     Colour changes are opacity cross-fades of six stacked layers
+     (transform/opacity only). Never auto-advances. ── */
+  const spot = $('spot');
+  if (spot) {
+    const LIGHT = ['salt', 'cheese'];
+    const layers = $('spotBg'), thumbs = $('spotThumbs');
+    layers.innerHTML = SHELF.map(p => `<span style="background:${p.fc}"></span>`).join('');
+    thumbs.innerHTML = SHELF.map((p, i) =>
+      `<button type="button" aria-label="${p.name}" aria-pressed="${i === 0}" style="--fc:${p.fc}"><img src="assets/shelf/${p.slug}.webp" alt="" width="516" height="600" loading="lazy"></button>`).join('');
+    const L = [...layers.children], T = [...thumbs.children];
+    const img = $('spotPack'), add1 = $('spotAdd');
+    let cur = -1;
+    const show = i => {
+      i = (i + SHELF.length) % SHELF.length; if (i === cur) return; cur = i;
+      const p = SHELF[i];
+      L.forEach((l, k) => l.classList.toggle('on', k === i));
+      T.forEach((t, k) => t.setAttribute('aria-pressed', k === i));
+      spot.classList.toggle('is-light', LIGHT.includes(p.slug));
+      spot.classList.remove('swap'); void spot.offsetWidth; spot.classList.add('swap');
+      img.src = `assets/shelf/${p.slug}.webp`; img.alt = `${p.name} pouch`;
+      $('spotNo').textContent = p.no;
+      $('spotName').textContent = p.name;
+      $('spotMood').textContent = p.mood;
+      $('spotPrice').textContent = rupees(p.prices.tin);
+      $('spotLink').href = `product.html?v=${p.slug}`;
+      add1.dataset.slug = p.slug;
+    };
+    T.forEach((t, k) => t.addEventListener('click', () => show(k)));
+    $('spotPrev').addEventListener('click', () => show(cur - 1));
+    $('spotNext').addEventListener('click', () => show(cur + 1));
+    add1.addEventListener('click', () => {
+      const p = SHELF.find(x => x.slug === add1.dataset.slug);
+      add(lineName(p, 'tin'), p.prices.tin, 1);
+      toast(`${p.name} added · 80g tin`);
+    });
+    let x0 = null;
+    spot.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    spot.addEventListener('touchend', e => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1));
+    });
+    spot.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') show(cur + 1); else if (e.key === 'ArrowLeft') show(cur - 1);
+    });
+    show(0);
   }
 
   /* ── cart drawer ── */

@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#F8F4EE">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;0,800;1,300;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="store.css">
 <link rel="canonical" href="https://svasnacks.in/">
@@ -87,15 +87,48 @@
 
 <!-- ═══════════ HERO ═══════════ -->
 <section class="hero2" aria-labelledby="heroTitle">
-  <p class="eyebrow hero2__eyebrow rise">Mithila, Bihar · GI-tagged makhana</p>
+  <p class="hero2__eyebrow rise">Mithila, Bihar · GI-tagged makhana</p>
   <p class="hero2__word rise" lang="hi" aria-hidden="true">मखाना</p>
-  <img class="hero2__pack rise r2" src="assets/shelf/salt.webp" alt="Himalayan Salt &amp; A2 Ghee pouch" width="516" height="600" fetchpriority="high">
-  <div class="hero2__lot rise r3"><i></i><span>This week's lot</span><b data-lot>Lot</b><span data-roasted>Roasted this week</span><span>Ships Friday</span></div>
-  <h1 class="rise r4" id="heroTitle">Hand-graded. Roasted this week.</h1>
-  <p class="hero2__sub rise r4">The largest seeds from the ponds of Mithila, roasted in small batches and shipped from this week's lot — never warehoused.</p>
+  <div class="hero2__stage">
+    <img class="hero2__pack rise r2" src="assets/shelf/salt.webp" alt="Himalayan Salt &amp; A2 Ghee pouch" width="516" height="600" fetchpriority="high">
+    <div class="sticker rise r3" aria-label="This week's lot">
+      <span class="sticker__k">This week's</span><b data-lot>Lot</b><span class="sticker__d" data-roasted>Roasted this week</span><span class="sticker__k">Ships Friday</span>
+    </div>
+  </div>
+  <h1 class="rise r4" id="heroTitle">Hand-graded.<br><em>Roasted this week.</em></h1>
+  <p class="hero2__sub rise r4">The biggest seeds from the ponds of Mithila, roasted in small batches every week — never warehoused, never fried.</p>
   <div class="hero2__cta rise r5">
-    <a class="btn btn--dark" href="#shop">Shop the six volumes</a>
-    <a class="btn btn--ghost" href="gifting.html">Send a gift</a>
+    <a class="btn btn--pop" href="#shop">Shop the six volumes</a>
+    <a class="btn btn--line" href="gifting.html">Send a gift</a>
+  </div>
+</section>
+
+<div class="tape" aria-hidden="true">
+  <p class="tape__a"><span>Roasted, never fried ✦ GI-tagged Mithila ✦ No palm oil, ever ✦ Hand-graded 6-suta ✦ Roasted weekly ✦ Roasted, never fried ✦ GI-tagged Mithila ✦ No palm oil, ever ✦</span></p>
+  <p class="tape__b"><span>मखाना ✦ Makhana ✦ मखाना ✦ Makhana ✦ मखाना ✦ Makhana ✦ मखाना ✦ Makhana ✦ मखाना ✦ Makhana ✦</span></p>
+</div>
+
+<!-- ═══════════ RANGE SPOTLIGHT ═══════════ -->
+<section class="spot" id="spot" aria-roledescription="carousel" aria-label="Our range — six flavours" tabindex="-1">
+  <div class="spot__bg" id="spotBg" aria-hidden="true"></div>
+  <div class="spot__inner st-wrap">
+    <div class="spot__top">
+      <h2 class="spot__title">Our range</h2>
+      <p class="spot__count"><span id="spotNo">01</span> / 06</p>
+    </div>
+    <p class="spot__lead">Six flavours, six moods. Pick one.</p>
+    <div class="spot__stage">
+      <button class="spot__arrow" id="spotPrev" type="button" aria-label="Previous flavour">←</button>
+      <img class="spot__pack" id="spotPack" src="assets/shelf/salt.webp" alt="" width="516" height="600" loading="lazy">
+      <button class="spot__arrow" id="spotNext" type="button" aria-label="Next flavour">→</button>
+    </div>
+    <div class="spot__meta" aria-live="polite">
+      <h3 class="spot__name" id="spotName">Himalayan Salt &amp; A2 Ghee</h3>
+      <p class="spot__mood" id="spotMood"></p>
+      <div class="spot__buy"><span class="spot__price" id="spotPrice">₹349</span><span class="spot__wt">80g tin</span>
+        <button class="btn btn--pop" id="spotAdd" type="button">Add to cart</button><a class="spot__link" id="spotLink" href="product.html?v=salt">Details →</a></div>
+    </div>
+    <div class="spot__thumbs" id="spotThumbs" role="group" aria-label="Choose a flavour"></div>
   </div>
 </section>
 
@@ -106,7 +139,7 @@
 <section class="st-sec" id="shop" aria-labelledby="shopTitle">
   <div class="st-wrap">
     <div class="st-head">
-      <div><span class="eyebrow">Shelf I · Makhana</span><h2 id="shopTitle">Six moods. <em>One</em> seed.</h2></div>
+      <div><span class="eyebrow">Shelf I · Six volumes</span><h2 id="shopTitle">Shop the <em>shelf.</em></h2></div>
       <a class="st-more" href="collection.html">View all</a>
     </div>
     <div class="chips" role="group" aria-label="Filter by mood">
@@ -120,7 +153,7 @@
 
     <aside class="bundle rv-in" id="bundle">
       <div>
-        <span class="eyebrow" style="color:var(--copper-2)">The Tasting Library</span>
+        <span class="eyebrow">The Tasting Library</span>
         <h3>All six volumes, boxed.</h3>
         <p>Every flavour in an 80g tin, spine-out in a letterpressed box. The easiest way to find your favourite.</p>
       </div>
@@ -129,14 +162,14 @@
       </div>
       <div class="bundle__buy">
         <div><p class="bundle__price"><s>₹2,324</s>₹1,999</p><p class="bundle__save">You save ₹325 vs six tins</p></div>
-        <button class="btn btn--cream" type="button" data-add="The Tasting Library" data-price="1999">Add the set</button>
+        <button class="btn btn--pop" type="button" data-add="The Tasting Library" data-price="1999">Add the set</button>
       </div>
     </aside>
   </div>
 </section>
 
 <!-- ═══════════ GIFTING ═══════════ -->
-<section class="st-sec gift-sec" id="gifting" aria-labelledby="giftTitle">
+<section class="st-sec sec--dark" id="gifting" aria-labelledby="giftTitle">
   <div class="st-wrap">
     <div class="st-head">
       <div><span class="eyebrow">Gifting</span><h2 id="giftTitle">The gift that <em>replaces</em> mithai.</h2></div>
@@ -148,12 +181,12 @@
       <a href="gifting.html#wedding"><img src="assets/salt-jar.webp" alt="" width="747" height="1214" loading="lazy"><div class="occ__txt"><h3>Weddings</h3><p>Shagun boxes, guest favours</p></div></a>
       <a href="gifting.html"><img src="assets/choc-tin.webp" alt="" width="1226" height="1220" loading="lazy"><div class="occ__txt"><h3>Just because</h3><p>Thank-yous and housewarmings</p></div></a>
     </div>
-    <div class="gift-cta"><a class="btn btn--dark" href="gifting.html">Plan a gift order</a><span>Bulk orders from 10 boxes · doorstep delivery across India</span></div>
+    <div class="gift-cta"><a class="btn btn--pop" href="gifting.html">Plan a gift order</a><span>Bulk orders from 10 boxes · doorstep delivery across India</span></div>
   </div>
 </section>
 
 <!-- ═══════════ ORIGIN ═══════════ -->
-<section class="st-sec" id="story" aria-labelledby="originTitle">
+<section class="st-sec sec--beige" id="story" aria-labelledby="originTitle">
   <div class="st-wrap origin">
     <figure><img src="assets/why-seed-journey.webp" alt="The journey of makhana — seed pod, raw seeds and popped makhana on stone" width="1619" height="971" loading="lazy"></figure>
     <div class="rv-in">
@@ -165,28 +198,28 @@
         <li><b>6-suta</b>The largest sieve grade</li>
         <li><b>Weekly</b>Roasted Tuesday, ships Friday</li>
       </ul>
-      <a class="btn btn--ghost" href="house-of-mithila.html">Read our story</a>
+      <a class="btn btn--pop" href="house-of-mithila.html">Read our story</a>
     </div>
   </div>
 </section>
 
 <!-- ═══════════ STANDING ORDER ═══════════ -->
-<section class="st-sec" id="subscribe" style="padding-top:0" aria-labelledby="subTitle">
+<section class="st-sec sec--sindoor" id="subscribe" aria-labelledby="subTitle">
   <div class="st-wrap">
     <div class="standing rv-in">
       <div>
-        <span class="eyebrow" style="color:var(--cream)">The standing order</span>
+        <span class="eyebrow">The standing order</span>
         <h2 id="subTitle">Never reach the bottom of the tin.</h2>
         <p>A monthly delivery from that week's roast, 15% off every time.</p>
         <ul style="margin-top:.8rem"><li>Pause or swap anytime</li><li>Cancel in two taps</li><li>Free shipping</li></ul>
       </div>
-      <a class="btn btn--cream" href="collection.html">Start a standing order</a>
+      <a class="btn btn--popcream" href="collection.html">Start a standing order</a>
     </div>
   </div>
 </section>
 
 <!-- ═══════════ COMING SOON ═══════════ -->
-<section class="st-sec" id="soon" style="padding-top:0" aria-labelledby="soonTitle">
+<section class="st-sec sec--dark" id="soon" aria-labelledby="soonTitle">
   <div class="st-wrap">
     <div class="st-head"><div><span class="eyebrow">The library grows</span><h2 id="soonTitle">Three shelves <em>arriving.</em></h2></div></div>
     <div class="soon rv-in">
@@ -197,8 +230,10 @@
   </div>
 </section>
 
+<div class="tape tape--solo" aria-hidden="true"><p class="tape__a"><span>Snack like you mean it ✦ Taste first ✦ Snack like you mean it ✦ Taste first ✦ Snack like you mean it ✦ Taste first ✦</span></p></div>
+
 <!-- ═══════════ REVIEWS ═══════════ -->
-<section class="st-sec" id="reviews" style="padding-top:0" aria-labelledby="rvTitle">
+<section class="st-sec" id="reviews" aria-labelledby="rvTitle">
   <div class="st-wrap">
     <div class="st-head"><div><span class="eyebrow">In good company</span><h2 id="rvTitle">What people <em>say.</em></h2></div></div>
     <div class="rv rv-in">
@@ -210,11 +245,11 @@
 </section>
 
 <!-- ═══════════ FAQ ═══════════ -->
-<section class="st-sec" id="faq" style="padding-top:0" aria-labelledby="faqTitle">
+<section class="st-sec sec--beige" id="faq" aria-labelledby="faqTitle">
   <div class="st-wrap faq2">
     <div>
       <span class="eyebrow">Questions, answered</span>
-      <h2 id="faqTitle">The fine print, in plain ink.</h2>
+      <h2 id="faqTitle">Got questions?<br><em>We’ve got answers.</em></h2>
       <p class="note">Anything else — <a href="mailto:namaste@svasnacks.in">namaste@svasnacks.in</a>. A human replies within a day.</p>
     </div>
     <div class="qa">
