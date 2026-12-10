@@ -239,14 +239,85 @@
     if (d.open) document.querySelectorAll('.qa details[open]').forEach(o => { if (o !== d) o.open = false; });
   }));
 
-  /* ── entrance + reveals ── */
+  /* ══ MOTION ══════════════════════════════════════════════════
+     Everything here is transform/opacity (the individual `translate`,
+     `rotate`, `scale` properties, so it never fights a hover transform).
+     Scroll-linked pieces only run while their section is on screen and
+     write at most once per frame. All of it is skipped under reduced
+     motion, where the page is simply static and fully visible. */
   requestAnimationFrame(() => document.body.classList.add('is-loaded'));
+
+  // reveal targets: section heads and text blocks rise; rows of cards stagger
+  document.querySelectorAll('.st-head, .spot__top, .origin > div, .standing > *, .faq2 > div:first-child, .gift-cta, .footer__news')
+    .forEach(el => el.classList.add('rv-in'));
+  document.querySelectorAll('#grid, .occ, .soon, .rv, .qa, .trust__grid, .origin__facts').forEach(row => {
+    row.classList.remove('rv-in');
+    row.classList.add('stagger');
+    [...row.children].forEach((c, i) => c.style.setProperty('--i', i % 6));
+  });
+
   if (REDUCED || !('IntersectionObserver' in window)) {
-    document.querySelectorAll('.rv-in').forEach(el => el.classList.add('in'));
+    document.querySelectorAll('.rv-in, .stagger').forEach(el => el.classList.add('in'));
   } else {
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    }), { rootMargin: '0px 0px -8% 0px' });
-    document.querySelectorAll('.rv-in').forEach(el => io.observe(el));
+    }), { rootMargin: '0px 0px -10% 0px' });
+    document.querySelectorAll('.rv-in, .stagger').forEach(el => io.observe(el));
+    // re-filtering the grid should not leave cards hidden mid-reveal
+    document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => $('grid').classList.add('in')));
+
+    /* scroll-linked layer */
+    const hero = document.querySelector('.hero2');
+    const word = hero && hero.querySelector('.hero2__word');
+    const stage = hero && hero.querySelector('.hero2__stage');
+    const tapes = [...document.querySelectorAll('.tape')];
+    const parallax = [...document.querySelectorAll('.origin figure, .spot__pack, .occ img')];
+    const onScreen = new Set();
+    const watch = new IntersectionObserver(es => es.forEach(e => {
+      e.isIntersecting ? onScreen.add(e.target) : onScreen.delete(e.target);
+    }), { rootMargin: '10% 0px' });
+    [hero, ...tapes, ...parallax].filter(Boolean).forEach(el => watch.observe(el));
+
+    let ticking = false;
+    const frame = () => {
+      ticking = false;
+      const vh = innerHeight, y = scrollY;
+      if (hero && onScreen.has(hero)) {
+        const p = Math.min(1, y / hero.offsetHeight);            // 0 → 1 as the hero leaves
+        word.style.translate = `0 ${(p * -0.18 * vh).toFixed(1)}px`;
+        word.style.opacity = (1 - p * 0.9).toFixed(3);
+        stage.style.translate = `0 ${(p * -0.32 * vh).toFixed(1)}px`;
+        stage.style.rotate = `${(p * -6).toFixed(2)}deg`;
+      }
+      for (const t of tapes) if (onScreen.has(t)) {
+        const r = t.getBoundingClientRect();
+        const k = (r.top + r.height / 2 - vh / 2) / vh;          // −0.5 … 0.5 across the screen
+        const [a, b] = t.querySelectorAll('p');
+        if (a) a.style.translate = `${(k * 22).toFixed(2)}% 0`;
+        if (b) b.style.translate = `${(k * -22).toFixed(2)}% 0`;
+      }
+      for (const el of parallax) if (onScreen.has(el)) {
+        const r = el.getBoundingClientRect();
+        const k = (r.top + r.height / 2 - vh / 2) / vh;
+        if (el.matches('.occ img')) el.style.translate = `0 ${(k * -18).toFixed(1)}px`;
+        else el.style.translate = `0 ${(k * -40).toFixed(1)}px`;
+      }
+    };
+    const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+    addEventListener('scroll', req, { passive: true });
+    addEventListener('resize', req);
+    frame();
+
+    /* smooth in-page jumps (menu, hero buttons). Native scroll is left alone. */
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a || a.getAttribute('href').length < 2) return;
+      const target = document.querySelector(a.getAttribute('href'));
+      if (!target) return;
+      e.preventDefault();
+      const top = target.getBoundingClientRect().top + scrollY - document.querySelector('.hdr').offsetHeight;
+      scrollTo({ top, behavior: 'smooth' });
+      history.replaceState(null, '', a.getAttribute('href'));
+    });
   }
 })();

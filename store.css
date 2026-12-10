@@ -356,15 +356,24 @@
 }
 
 /* ── reveals ────────────────────────────────────────────────── */
-.rv-in{ opacity:0; transform:translateY(18px); transition:opacity .7s var(--ease-lux), transform .7s var(--ease-lux); }
-.rv-in.in{ opacity:1; transform:none; }
-.no-js .rv-in, .no-js .rise{ opacity:1; transform:none; }
+/* `translate` (not transform) so a reveal never collides with hover lifts */
+.rv-in{ opacity:0; translate:0 28px; transition:opacity .9s var(--ease-lux), translate 1s var(--ease-lux); }
+.rv-in.in{ opacity:1; translate:0 0; }
+.stagger > *{ opacity:0; translate:0 36px; scale:.97;
+  transition:opacity .8s var(--ease-lux), translate .95s var(--ease-lux), scale .95s var(--ease-lux), transform .18s ease, box-shadow .18s ease;
+  transition-delay:calc(var(--i, 0) * 80ms), calc(var(--i, 0) * 80ms), calc(var(--i, 0) * 80ms), 0s, 0s; }
+.stagger.in > *{ opacity:1; translate:0 0; scale:1; }
+.no-js .rv-in, .no-js .rise, .no-js .stagger > *{ opacity:1; translate:none; transform:none; scale:none; }
+/* scroll-linked elements: promote only what moves */
+.hero2__word, .hero2__stage, .tape p, .spot__pack, .origin figure{ will-change:translate; }
+.occ a{ overflow:hidden; } .occ img{ scale:1.08; }
 
 .skip:focus{ left:1rem !important; top:1rem; z-index:2001; background:var(--espresso); color:var(--cream); padding:.6rem 1rem; border-radius:6px; }
 .nav__cart-count[hidden]{ display:none; }
 
 @media (prefers-reduced-motion:reduce){
-  .rise, .rv-in{ opacity:1 !important; transition:none !important; }
+  .stagger > *{ opacity:1 !important; translate:none !important; scale:none !important; transition:none !important; }
+  .rise, .rv-in{ opacity:1 !important; transition:none !important; translate:none !important; }
   .rise:not(.sticker), .rv-in{ transform:none !important; }
   .sticker.rise{ transform:rotate(12deg) !important; }
   .spot.swap .spot__pack, .spot.swap .spot__meta{ animation:none; }
