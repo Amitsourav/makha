@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>स्वsnacks — Makhana flavours</title>
 <meta name="robots" content="noindex, follow">
-<link rel="canonical" href="https://www.swasnacks.com/collection.html">
+<link rel="canonical" href="https://www.swasnacks.com/collection">
 <script>
   /* Old single-template address (product.html?v=…). Each flavour now has its own page;
      vercel.json also redirects these server-side. */
-  var PAGE = { salt: 'himalayan-salt-ghee-makhana.html', peri: 'peri-peri-makhana.html', bbq: 'smoked-bbq-makhana.html',
-    cheese: 'cheese-garlic-makhana.html', choc: 'dark-chocolate-makhana.html', truffle: 'black-truffle-makhana.html' };
-  location.replace(PAGE[new URLSearchParams(location.search).get('v')] || 'collection.html');
+  var PAGE = { salt: '/himalayan-salt-ghee-makhana', peri: '/peri-peri-makhana', bbq: '/smoked-bbq-makhana',
+    cheese: '/cheese-garlic-makhana', choc: '/dark-chocolate-makhana', truffle: '/black-truffle-makhana' };
+  location.replace(PAGE[new URLSearchParams(location.search).get('v')] || '/collection');
 </script>
 </head>
 <body>
-<p><a href="collection.html">See all six makhana flavours</a></p>
+<p><a href="/collection">See all six makhana flavours</a></p>
 </body>
 </html>

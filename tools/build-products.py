@@ -53,7 +53,7 @@ def img_tag(entry, view, name, hero=False):
     return f'<img class="{cls}" src="{e["src"]}" alt="{esc(name)} roasted makhana — {view}" width="{w}" height="{h}"{extra}>'
 
 def build(slug, P, tpl):
-    name, url = P['name'], f'{SITE}/{PAGE[slug]}'
+    name, url = P['name'], f'{SITE}/{PAGE[slug][:-5]}'   # clean URL, no .html
     ings = [i[0] for i in P['ingredients']]
     proper = ('A2', 'Himalayan', 'Guntur', 'Kashmiri', 'Tellicherry')
     mid = [i if i.split()[0] in proper else i[0].lower() + i[1:] for i in ings]
@@ -139,7 +139,7 @@ def build(slug, P, tpl):
                 'returnFees': 'https://schema.org/FreeReturn'}} for key, label, wt, _ in FORMATS]}
     crumbs = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': f'{SITE}/'},
-        {'@type': 'ListItem', 'position': 2, 'name': 'Makhana', 'item': f'{SITE}/collection.html'},
+        {'@type': 'ListItem', 'position': 2, 'name': 'Makhana', 'item': f'{SITE}/collection'},
         {'@type': 'ListItem', 'position': 3, 'name': name, 'item': url}]}
     faq = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
         {'@type': 'Question', 'name': html.unescape(text(q)), 'acceptedAnswer': {'@type': 'Answer', 'text': html.unescape(text(a))}} for q, a in faqs]}

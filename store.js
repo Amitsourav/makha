@@ -12,8 +12,8 @@
 
   /* ── catalogue (prices mirror pdp.js) ── */
   const FORMATS = { tin: ['The Tin', '80g'], jar: ['The Glass Jar', '150g'], pouch: ['The Pouch', '200g'] };
-  const PAGE = { salt: 'himalayan-salt-ghee-makhana.html', peri: 'peri-peri-makhana.html', bbq: 'smoked-bbq-makhana.html',
-    cheese: 'cheese-garlic-makhana.html', choc: 'dark-chocolate-makhana.html', truffle: 'black-truffle-makhana.html' };
+  const PAGE = { salt: '/himalayan-salt-ghee-makhana', peri: '/peri-peri-makhana', bbq: '/smoked-bbq-makhana',
+    cheese: '/cheese-garlic-makhana', choc: '/dark-chocolate-makhana', truffle: '/black-truffle-makhana' };
   const SHELF = [
     { slug:'salt',    no:'01', name:'Himalayan Salt & A2 Ghee',  mood:'The quiet one. For evenings that need nothing added.', fc:'#E8DCC8', prices:{ tin:349, jar:649, pouch:749 },  tag:'Best seller', moods:['chai','desk'] },
     { slug:'peri',    no:'02', name:'Guntur Peri-Peri',          mood:'The loud one. Slow heat that earns its applause.',   fc:'#B0501C', prices:{ tin:349, jar:649, pouch:749 },  moods:['chai','movie'] },

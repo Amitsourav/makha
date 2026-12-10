@@ -112,8 +112,8 @@ const STANDING_OFF = 0.15;
 
 /* ── resolve product ── */
 /* each flavour has its own static page (body[data-slug]); ?v= is the old template URL */
-const PAGE = { salt: 'himalayan-salt-ghee-makhana.html', peri: 'peri-peri-makhana.html', bbq: 'smoked-bbq-makhana.html',
-  cheese: 'cheese-garlic-makhana.html', choc: 'dark-chocolate-makhana.html', truffle: 'black-truffle-makhana.html' };
+const PAGE = { salt: '/himalayan-salt-ghee-makhana', peri: '/peri-peri-makhana', bbq: '/smoked-bbq-makhana',
+  cheese: '/cheese-garlic-makhana', choc: '/dark-chocolate-makhana', truffle: '/black-truffle-makhana' };
 const slug = (() => {
   const v = document.body.dataset.slug || new URLSearchParams(location.search).get('v');
   return PRODUCTS[v] ? v : 'truffle';

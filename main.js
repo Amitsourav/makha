@@ -104,10 +104,10 @@ function initMotion() {
   // so plainly rather than offering a product that does not exist yet.
   const ctaEl = document.querySelector('.story__ctas .btn--cream');
   const CTA = [
-    ['Shop Makhana',       'collection.html'],
-    ['Start with Shelf I', 'collection.html'],
-    ['Start with Shelf I', 'collection.html'],
-    ['Start with Shelf I', 'collection.html'],
+    ['Shop Makhana',       '/collection'],
+    ['Start with Shelf I', '/collection'],
+    ['Start with Shelf I', '/collection'],
+    ['Start with Shelf I', '/collection'],
   ];
   let lastIdx = -1;
   const barEl = document.getElementById('storyBar');

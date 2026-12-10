@@ -1,8 +1,8 @@
 /* स्वsnacks — Collection: the library ledger
    Mood-filtered, house-ordered. Shares cart state via localStorage('sva-cart'). */
 
-const PAGE = { salt: 'himalayan-salt-ghee-makhana.html', peri: 'peri-peri-makhana.html', bbq: 'smoked-bbq-makhana.html',
-  cheese: 'cheese-garlic-makhana.html', choc: 'dark-chocolate-makhana.html', truffle: 'black-truffle-makhana.html' };
+const PAGE = { salt: '/himalayan-salt-ghee-makhana', peri: '/peri-peri-makhana', bbq: '/smoked-bbq-makhana',
+  cheese: '/cheese-garlic-makhana', choc: '/dark-chocolate-makhana', truffle: '/black-truffle-makhana' };
 const VOLUMES = [
   { slug: 'salt', no: '01', name: 'Himalayan Salt & A2 Ghee', photo: 'assets/salt-pouch-480.webp', mood: 'The quiet one. For evenings that need nothing added.',
     moodKey: 'quiet', notes: 'Ghee warmth · Pink salt · Morning-toast roast', heat: 0,

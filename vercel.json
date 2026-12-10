@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
   "trailingSlash": false,
   "headers": [
     {
@@ -64,7 +65,7 @@
       ]
     },
     {
-      "source": "/packaging-board.html",
+      "source": "/packaging-board(\\.html)?",
       "headers": [
         {
           "key": "X-Robots-Tag",
@@ -75,7 +76,7 @@
   ],
   "redirects": [
     {
-      "source": "/product.html",
+      "source": "/product(\\.html)?",
       "has": [
         {
           "type": "query",
@@ -83,11 +84,11 @@
           "value": "salt"
         }
       ],
-      "destination": "/himalayan-salt-ghee-makhana.html",
+      "destination": "/himalayan-salt-ghee-makhana",
       "permanent": true
     },
     {
-      "source": "/product.html",
+      "source": "/product(\\.html)?",
       "has": [
         {
           "type": "query",
@@ -95,11 +96,11 @@
           "value": "peri"
         }
       ],
-      "destination": "/peri-peri-makhana.html",
+      "destination": "/peri-peri-makhana",
       "permanent": true
     },
     {
-      "source": "/product.html",
+      "source": "/product(\\.html)?",
       "has": [
         {
           "type": "query",
@@ -107,11 +108,11 @@
           "value": "bbq"
         }
       ],
-      "destination": "/smoked-bbq-makhana.html",
+      "destination": "/smoked-bbq-makhana",
       "permanent": true
     },
     {
-      "source": "/product.html",
+      "source": "/product(\\.html)?",
       "has": [
         {
           "type": "query",
@@ -119,11 +120,11 @@
           "value": "cheese"
         }
       ],
-      "destination": "/cheese-garlic-makhana.html",
+      "destination": "/cheese-garlic-makhana",
       "permanent": true
     },
     {
-      "source": "/product.html",
+      "source": "/product(\\.html)?",
       "has": [
         {
           "type": "query",
@@ -131,11 +132,11 @@
           "value": "choc"
         }
       ],
-      "destination": "/dark-chocolate-makhana.html",
+      "destination": "/dark-chocolate-makhana",
       "permanent": true
     },
     {
-      "source": "/product.html",
+      "source": "/product(\\.html)?",
       "has": [
         {
           "type": "query",
@@ -143,12 +144,12 @@
           "value": "truffle"
         }
       ],
-      "destination": "/black-truffle-makhana.html",
+      "destination": "/black-truffle-makhana",
       "permanent": true
     },
     {
-      "source": "/product.html",
-      "destination": "/collection.html",
+      "source": "/product(\\.html)?",
+      "destination": "/collection",
       "permanent": true
     }
   ]
