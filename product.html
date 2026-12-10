@@ -8,8 +8,9 @@
 <meta name="theme-color" content="#F8F4EE">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;0,800;1,300;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="store.css">
 <link rel="stylesheet" href="pdp.css">
 <link rel="canonical" href="https://svasnacks.in/product.html">
 
@@ -33,36 +34,56 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="deck.css">
+<link rel="stylesheet" href="pages.css">
 </head>
-<body class="pdp-body">
+<body class="pdp-body st pg pg--product">
 
-<div class="announce"><p>Complimentary shipping over ₹999 · Every order ships from this week's roast</p></div>
+<div class="announce"><p>Free shipping over ₹999 · Every order ships from this week's roast</p></div>
 
-<header class="nav" id="nav">
-  <nav class="nav__inner" aria-label="Primary">
-    <a class="nav__brand" href="index.html" aria-label="स्वsnacks home">
-      <span class="nav__brand-deva">स्व</span><span class="nav__brand-latin">snacks</span>
-    </a>
-    <ul class="nav__links">
-      <li><a href="index.html#collections">Collections</a></li>
-      <li><a href="index.html#flavors">Flavours</a></li>
-      <li><a href="house-of-mithila.html">Our Story</a></li>
-      <li><a href="gifting.html">Gifting</a></li>
-    </ul>
-    <div class="nav__actions">
-      <a class="nav__cta" href="index.html#flavors">Shop</a>
-      <button class="nav__cart" id="cartBtn" aria-label="Open cart">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-          <path d="M4.5 7.5h15l-1.2 12a1.5 1.5 0 0 1-1.5 1.35H7.2a1.5 1.5 0 0 1-1.5-1.35L4.5 7.5Z"/>
-          <path d="M8.5 7.5V6a3.5 3.5 0 0 1 7 0v1.5"/>
-        </svg>
-        <span class="nav__cart-count" id="cartCount">0</span>
-      </button>
+<!-- ═══════════ HEADER ═══════════ -->
+<header class="hdr" id="nav">
+  <div class="hdr__bar">
+    <div class="hdr__left">
+      <button class="hdr__icon hdr__burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+      <ul class="hdr__links">
+        <li><a href="collection.html">Shop all</a></li>
+        <li><a href="index.html#shop">Makhana</a></li>
+        <li><a href="gifting.html">Gifting</a></li>
+        <li><a href="index.html#subscribe">Standing order</a></li>
+        <li><a href="house-of-mithila.html">Our story</a></li>
+      </ul>
     </div>
-  </nav>
+    <a class="hdr__brand" href="index.html" aria-label="स्वsnacks home"><b>स्व</b>snacks</a>
+    <div class="hdr__right">
+      <a class="hdr__icon" href="collection.html" aria-label="Search the shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></a>
+      <a class="hdr__icon" href="gifting.html" aria-label="Gifting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="8.5" width="17" height="12" rx="1.5"/><path d="M2.5 8.5h19M12 8.5v12M12 8.5S10.5 4 8 4.5 7 8.5 12 8.5Zm0 0s1.5-4.5 4-4 1 4-4 4Z"/></svg></a>
+      <button class="hdr__icon nav__cart" id="cartBtn" aria-label="Open cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4.5 7.5h15l-1.2 12a1.5 1.5 0 0 1-1.5 1.35H7.2a1.5 1.5 0 0 1-1.5-1.35L4.5 7.5Z"/><path d="M8.5 7.5V6a3.5 3.5 0 0 1 7 0v1.5"/></svg><span class="nav__cart-count" id="cartCount" hidden>0</span></button>
+    </div>
+  </div>
 </header>
 
-<main class="pdp">
+<!-- mobile menu -->
+<div class="mnav" id="mnav">
+  <div class="mnav__scrim"></div>
+  <nav class="mnav__panel" aria-label="Menu">
+    <div class="mnav__head"><a class="hdr__brand" href="index.html"><b>स्व</b>snacks</a><button class="hdr__icon" id="mnavClose" aria-label="Close menu">✕</button></div>
+    <ul class="mnav__list">
+      <li><a href="collection.html">Shop all <span>6 volumes</span></a></li>
+      <li><a href="index.html#shop">Makhana <span>From ₹349</span></a></li>
+      <li><a href="index.html#bundle">Tasting Library <span>Save ₹325</span></a></li>
+      <li><a href="gifting.html">Gifting <span>Corporate · Festive</span></a></li>
+      <li><a href="index.html#subscribe">Standing order <span>15% off</span></a></li>
+      <li><a href="house-of-mithila.html">Our story</a></li>
+      <li><a href="standards.html">Our standards</a></li>
+      <li><a href="index.html#faq">FAQ</a></li>
+    </ul>
+    <div class="mnav__foot">Questions? <a href="mailto:namaste@svasnacks.in">namaste@svasnacks.in</a> — a human replies within a day.</div>
+  </nav>
+</div>
+
+
+<main id="main" class="pdp">
 
   <!-- ═══ BUY HERO ═══ -->
   <section class="buy">
@@ -110,7 +131,7 @@
           <p class="buybox__vol" id="volLine">Vol. No.— · —</p>
           <h1 class="buybox__name" id="prodName">—</h1>
           <p class="buybox__mood" id="prodMood">—</p>
-          <a class="buybox__rating" href="#reviews" id="ratingLine">★★★★★ <span>— · — reviews</span></a>
+          <a class="buybox__rating" href="#reviews" id="ratingLine">What people say ↓</a>
 
           <div class="buybox__price">
             <p class="buybox__amount" id="priceNow">₹—</p>
@@ -154,6 +175,8 @@
       </div>
     </div>
   </section>
+
+<div class="tape pg-tape" aria-hidden="true"><p class="tape__a">Roasted this week ✦ Hand-graded 6-suta ✦ 30-day taste guarantee ✦ Free shipping over ₹999 ✦ Roasted this week ✦ Hand-graded 6-suta ✦ 30-day taste guarantee ✦ Free shipping over ₹999</p><p class="tape__b">मखाना · Shelf I · मखाना · Shelf I · मखाना · Shelf I · मखाना · Shelf I · मखाना · Shelf I · मखाना · Shelf I</p></div>
 
   <!-- ═══ TASTE ═══ -->
   <section class="taste">
@@ -204,18 +227,10 @@
       <div class="section-head">
         <div>
           <p class="eyebrow eyebrow--copper reveal">In good company</p>
-          <h2 class="section-title reveal d-1" id="revTitle">— reviews. <em>—</em> kept.</h2>
+          <h2 class="section-title reveal d-1" id="revTitle">What people <em>say.</em></h2>
         </div>
       </div>
-      <div class="reviews__grid">
-        <aside class="revsum reveal">
-          <p class="revsum__big" id="revBig">—</p>
-          <p class="stars" id="revStars">★★★★★</p>
-          <p class="revsum__n" id="revCount">— verified reviews</p>
-          <div class="revsum__bars" id="revBars"></div>
-        </aside>
-        <div class="revcards" id="revCards"></div>
-      </div>
+      <div class="revcards" id="revCards"></div>
     </div>
   </section>
 
@@ -259,11 +274,30 @@
   </div>
 </div>
 
-<footer class="footer pdp-footer">
+<footer class="footer">
   <div class="container">
+    <div class="footer__top">
+      <div class="footer__news">
+        <h2>First taste of every new roast.</h2>
+        <p>New flavours, pond stories and early access. One email a month, written by a person.</p>
+        <form class="footer__form" id="newsForm">
+          <input type="email" placeholder="you@example.com" aria-label="Email address" required>
+          <button type="submit" class="btn btn--cream">Subscribe</button>
+        </form>
+        <p class="footer__form-done" id="newsDone">Welcome in. Your first letter arrives with the next roast.</p>
+      </div>
+      <nav class="footer__cols" aria-label="Footer">
+        <div><p class="footer__col-title">Shop</p><a href="collection.html">All makhana</a><a href="index.html#bundle">Tasting Library</a><a href="index.html#subscribe">Standing order</a><a href="gifting.html">Gifting</a><a href="gifting.html#corporate">Corporate orders</a></div>
+        <div><p class="footer__col-title">House</p><a href="house-of-mithila.html">Our story</a><a href="standards.html">Our standards</a><a href="index.html#faq">FAQ</a></div>
+        <div><p class="footer__col-title">Help</p><a href="mailto:namaste@svasnacks.in">namaste@svasnacks.in</a><a href="#">WhatsApp</a><a href="#">Instagram</a><a href="#">Shipping &amp; returns</a></div>
+      </nav>
+    </div>
+    <div class="ft-trust"><span>30-day taste guarantee</span><span>FSSAI certified</span><span>GI-tagged origin</span><span>Secure checkout</span></div>
+    <div class="footer__mark" aria-hidden="true"><span class="deva">स्व</span>snacks</div>
+    <p class="footer__descriptor">Makhana House of Mithila</p>
     <div class="footer__base">
-      <p>© 2026 स्वsnacks · Makhana House of Mithila</p>
-      <p><a href="index.html">Home</a> · <a href="index.html#faq">FAQ</a> · <a href="mailto:namaste@svasnacks.in">namaste@svasnacks.in</a></p>
+      <p>© 2026 स्वsnacks · Crafted in Mithila, enjoyed everywhere</p>
+      <p>FSSAI Lic. 10424999000123 · Made with pride in Bihar, India</p>
     </div>
   </div>
 </footer>
@@ -271,7 +305,7 @@
 <!-- ═══ CART (shared state with homepage) ═══ -->
 <div class="cart-scrim" id="cartScrim"></div>
 <aside class="cart" id="cart" aria-label="Shopping cart">
-  <div class="cart__head"><h2>Your tins</h2><button class="cart__close" id="cartClose" aria-label="Close cart">✕</button></div>
+  <div class="cart__head"><h2>Your cart</h2><button class="cart__close" id="cartClose" aria-label="Close cart">✕</button></div>
   <div class="cart__body" id="cartBody"><p class="cart__empty">Your cart is empty — for now.</p></div>
   <div class="cart__foot">
     <div class="cart__ship" id="cartShip">Free shipping unlocks at ₹999</div>
@@ -350,6 +384,7 @@
 </svg>
 
 <script src="pdp.js" defer></script>
+<script src="chrome.js" defer></script>
 <script src="mobile.js" defer></script>
 </body>
 </html>

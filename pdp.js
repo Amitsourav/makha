@@ -8,7 +8,6 @@ const PRODUCTS = {
     name: 'Himalayan Salt & A2 Ghee', mood: 'The quiet one. For evenings that need nothing added.',
     photos: { front: 'assets/salt-pouch.webp', jar: 'assets/salt-jar.webp', tin: 'assets/salt-tin.webp' },
     cardPhoto: 'assets/salt-pouch.webp',
-    rating: 4.9, count: 812,
     prices: { tin: 349, pouch: 749, jar: 649 },
     tasteTitle: 'Butter, salt, and <em>restraint.</em>',
     story: 'This is the volume we test every new roaster on, because there is nowhere to hide. Slow-roasted in A2 ghee until the seed turns the colour of morning toast, then finished with hand-pounded pink salt — measured by the same three people, every week. It tastes the way quiet feels.',
@@ -30,7 +29,6 @@ const PRODUCTS = {
     name: 'Guntur Peri-Peri', mood: 'The loud one. Slow heat that earns its applause.',
     photos: { front: { src: 'assets/peri-pouch.webp', scene: true }, jar: { src: 'assets/peri-jar.webp', scene: true }, tin: { src: 'assets/peri-tin.webp', scene: true } },
     cardPhoto: 'assets/peri-pouch.webp',
-    rating: 4.8, count: 623,
     prices: { tin: 349, pouch: 749, jar: 649 },
     tasteTitle: 'Heat that <em>arrives,</em> never attacks.',
     story: 'Sun-dried Guntur chillies are ground with a whisper of lime leaf and folded into the roast while it is still warm, so the heat soaks in instead of sitting on top. It builds over three seeds, peaks politely, and leaves you reaching again. Loud, but never rude.',
@@ -53,7 +51,6 @@ const PRODUCTS = {
     name: 'Smoked Paprika BBQ', mood: 'The campfire one. Open fire, politely tinned.',
     photos: { front: { src: 'assets/bbq-pouch.webp', scene: true }, jar: 'assets/bbq-jar.webp', tin: { src: 'assets/bbq-tin.webp', scene: true } },
     cardPhoto: 'assets/bbq-pouch.webp',
-    rating: 4.8, count: 291,
     prices: { tin: 349, pouch: 749, jar: 649 },
     tasteTitle: 'A campfire, <em>domesticated.</em>',
     story: 'Smoked Spanish paprika meets a breath of Kashmiri chilli and the gentlest sweetness — the taste of a fire that somebody responsible is watching. It is the volume people call "the interesting one" before quietly finishing the tin.',
@@ -76,7 +73,6 @@ const PRODUCTS = {
     name: 'Amber Cheese & Garlic', mood: 'The dangerous one. Restraint sold separately.',
     photos: { front: { src: 'assets/cheese-pouch.webp', scene: true }, jar: { src: 'assets/cheese-jar.webp', scene: true }, tin: { src: 'assets/cheese-tin.webp', scene: true } },
     cardPhoto: 'assets/cheese-pouch.webp',
-    rating: 4.7, count: 355,
     prices: { tin: 379, pouch: 819, jar: 699 },
     tasteTitle: 'Sharp cheese, slow garlic, <em>no brakes.</em>',
     story: 'Aged cheese is dried and milled in-house, then folded with slow-toasted garlic that has lost its bite and kept its depth. The result is savoury in the way good rooms are warm — completely, and without announcing it. We print no serving suggestion. There is no serving. There is only the tin.',
@@ -99,7 +95,6 @@ const PRODUCTS = {
     name: 'Dark Chocolate & Sea Salt', mood: 'The midnight one. Dessert, quietly redeemed.',
     photos: { front: { src: 'assets/choc-pouch.webp', scene: true }, jar: { src: 'assets/choc-jar.webp', scene: true }, tin: { src: 'assets/choc-tin.webp', scene: true } },
     cardPhoto: 'assets/choc-pouch.webp',
-    rating: 4.9, count: 502,
     prices: { tin: 399, pouch: 859, jar: 749 },
     tasteTitle: 'Dessert, <em>redeemed.</em>',
     story: 'Single-origin 64% dark chocolate is tempered and folded over the roast in thin coats, then cracked with sea salt while it sets. The seed stays crisp inside the shell — a truffle\'s manners on a roasted grain\'s conscience. This is the volume that converts people who "don\'t really snack".',
@@ -122,7 +117,6 @@ const PRODUCTS = {
     name: 'Black Truffle & Pepper', mood: 'The occasion one. Lives on desks, gets defended.',
     photos: { front: { src: 'assets/truffle-pouch.webp', scene: true }, jar: { src: 'assets/truffle-jar.webp', scene: true }, tin: { src: 'assets/truffle-tin.webp', scene: true } },
     cardPhoto: 'assets/truffle-pouch.webp',
-    rating: 4.9, count: 418,
     prices: { tin: 499, pouch: 1099, jar: 949 },
     tasteTitle: 'The flagship. <em>Earned.</em>',
     story: 'Black truffle is shaved into cultured butter, warmed until the room changes, and folded through the roast with cracked Tellicherry pepper. Nothing about this volume is casual — not the sourcing, not the price, not the way people guard the tin. It is the library\'s closing argument: makhana, in its highest form.',
@@ -164,7 +158,6 @@ $('crumbName').textContent = P.name;
 $('volLine').textContent = `Vol. ${P.vol} · ${P.colorName} · Shelf I`;
 $('prodName').textContent = P.name;
 $('prodMood').textContent = P.mood;
-$('ratingLine').innerHTML = `★★★★★ <span>${P.rating} · ${P.count} reviews</span>`;
 $('svgFlav').textContent = P.name.replace(' & ', ' & ');
 $('svgBand').setAttribute('fill', P.fc);
 $('svgVol').textContent = P.vol; $('svgVol').setAttribute('fill', P.ft);
@@ -190,18 +183,11 @@ $('notesWrap').innerHTML = P.notes.map(([label, val]) =>
 $('ingList').innerHTML = P.ingredients.map(([n, src]) =>
   `<li class="reveal"><b>${n}</b><span>${src}</span></li>`).join('');
 
-/* reviews */
-$('revTitle').innerHTML = `${P.count} reviews. <em>${P.rating}</em> kept.`;
-$('revBig').textContent = P.rating;
-$('revCount').textContent = `${P.count} verified reviews`;
-const dist = [[5, 88], [4, 9], [3, 2], [2, 1], [1, 0]];
-$('revBars').innerHTML = dist.map(([s, pct]) =>
-  `<div class="rbar"><span>${s}★</span><div class="rbar__track"><i style="width:${pct}%"></i></div><span>${pct}%</span></div>`).join('');
+/* reviews — sample quotes until launch reviews arrive; no invented totals */
 $('revCards').innerHTML = P.reviews.map(([stars, quote, name, city]) =>
   `<figure class="revcard reveal">
-     <p class="revcard__stars">${'★'.repeat(stars)}${'☆'.repeat(5 - stars)}</p>
      <blockquote>"${quote}"</blockquote>
-     <figcaption>${name} · ${city} · <b>Verified buyer</b></figcaption>
+     <figcaption><b>${name}</b> · ${city}</figcaption>
    </figure>`).join('');
 
 /* complete the shelf */
@@ -250,7 +236,7 @@ document.querySelectorAll('.fmt__item').forEach(el => el.addEventListener('click
   document.querySelectorAll('.fmt__item').forEach(x => x.classList.remove('is-active'));
   el.classList.add('is-active');
   state.format = el.dataset.format;
-  showView(state.format === 'jar' ? 'jar' : 'front');   // see what you choose
+  showView(state.format === 'jar' ? 'jar' : state.format === 'tin' && document.querySelector('.gallery__view[data-view="tin"]') ? 'tin' : 'front');   // see what you choose
   paintPrice();
 }));
 document.querySelectorAll('.plan__item').forEach(el => el.addEventListener('click', () => {
@@ -283,32 +269,11 @@ if (P.photos) {
   const note = document.querySelector('.gallery__note');
   if (note) note.textContent = 'Shot on the locked packaging system · this is the pack that ships';
 }
+if (P.photos && P.photos.tin) showView('tin');   // the tin is the default format
 
 /* ── gallery ── */
 document.querySelectorAll('.gallery__thumb').forEach(btn =>
   btn.addEventListener('click', () => showView(btn.dataset.view)));
-
-/* pointer tilt on the gallery (desktop only) */
-const TOUCH = matchMedia('(hover: none)').matches;
-const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (!TOUCH && !REDUCED) {
-  const card = $('galleryMain');
-  let raf = null;
-  card.addEventListener('pointermove', e => {
-    if (raf) return;
-    raf = requestAnimationFrame(() => {
-      const r = card.getBoundingClientRect();
-      const rx = ((e.clientY - r.top) / r.height - .5) * -4;
-      const ry = ((e.clientX - r.left) / r.width - .5) * 5;
-      card.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg)`;
-      raf = null;
-    });
-  });
-  card.addEventListener('pointerleave', () => {
-    if (raf) cancelAnimationFrame(raf); raf = null;
-    card.style.transform = '';
-  });
-}
 
 /* ── reveals (IO — the PDP ships zero animation libraries) ── */
 const io = new IntersectionObserver(entries => {
