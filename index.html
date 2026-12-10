@@ -11,6 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;0,800;1,300;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="store.css">
+<link rel="stylesheet" href="deck.css">
 <link rel="canonical" href="https://svasnacks.in/">
 
 <meta property="og:type" content="website">
@@ -34,7 +35,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 </head>
-<body class="st">
+<body class="st dk">
 
 <a class="skip" href="#main" style="position:absolute;left:-999px">Skip to content</a>
 <div class="announce"><p>Free shipping over ₹999 · Every order ships from this week's roast</p></div>
@@ -85,55 +86,72 @@
 
 <main id="main">
 
-<!-- ═══════════ HERO ═══════════ -->
-<section class="hero2" aria-labelledby="heroTitle">
-  <p class="hero2__eyebrow rise">Mithila, Bihar · GI-tagged makhana</p>
-  <p class="hero2__word rise" lang="hi" aria-hidden="true">मखाना</p>
-  <div class="hero2__stage">
-    <img class="hero2__pack rise r2" src="assets/shelf/salt.webp" alt="Himalayan Salt &amp; A2 Ghee pouch" width="516" height="600" fetchpriority="high">
-    <div class="sticker rise r3" aria-label="This week's lot">
-      <span class="sticker__k">This week's</span><b data-lot>Lot</b><span class="sticker__d" data-roasted>Roasted this week</span><span class="sticker__k">Ships Friday</span>
+<!-- ═══════════ STAGE 1 · the six volumes, dealt ═══════════ -->
+<section class="dk-stage" id="s1" style="height:calc(100svh * 3.4)" aria-labelledby="heroTitle">
+  <div class="dk-pin">
+    <div class="dk-hero" id="dkHero">
+      <p class="dk-eyebrow" data-words>Mithila, Bihar · GI-tagged makhana</p>
+      <h1 class="dk-h1" id="heroTitle" data-words="5">Makhana from Mithila,<br><span class="dk-sin">roasted this week.</span></h1>
+      <div class="dk-hero-foot" id="dkHeroFoot">
+        <p class="dk-fade" style="--d:1.9s">The biggest seeds from the ponds of Mithila, roasted in small batches every week — never warehoused, never fried.</p>
+        <div class="dk-btns dk-fade" style="--d:2.05s"><a class="btn btn--pop" href="#shop">Shop the six volumes</a><a class="btn btn--popcream" href="#s3">Send a gift</a></div>
+      </div>
     </div>
-  </div>
-  <h1 class="rise r4" id="heroTitle">Hand-graded.<br><em>Roasted this week.</em></h1>
-  <p class="hero2__sub rise r4">The biggest seeds from the ponds of Mithila, roasted in small batches every week — never warehoused, never fried.</p>
-  <div class="hero2__cta rise r5">
-    <a class="btn btn--pop" href="#shop">Shop the six volumes</a>
-    <a class="btn btn--line" href="gifting.html">Send a gift</a>
-  </div>
-</section>
+    <span class="dk-tag dk-tag--sindoor dk-t1" data-lot>Lot</span>
+    <span class="dk-tag dk-tag--ink dk-t2">Ships Friday</span>
 
-<div class="tape" aria-hidden="true">
-  <p class="tape__a"><span>Roasted, never fried ✦ GI-tagged Mithila ✦ No palm oil, ever ✦ Hand-graded 6-suta ✦ Roasted weekly ✦ Roasted, never fried ✦ GI-tagged Mithila ✦ No palm oil, ever ✦</span></p>
-  <p class="tape__b"><span>मखाना ✦ Makhana ✦ मखाना ✦ Makhana ✦ मखाना ✦ Makhana ✦ मखाना ✦ Makhana ✦ मखाना ✦ Makhana ✦</span></p>
-</div>
+    <div class="dk-show" id="dkShow">
+      <p class="dk-eyebrow" data-words>Shelf I · Six volumes</p>
+      <h2 class="dk-h2" data-words="3">Six moods,<br><span class="dk-sin">one seed,</span><br>roasted weekly.</h2>
+      <p class="dk-body" data-words="9">From the quiet Salt &amp; Ghee to the Black Truffle flagship — every volume is the same 6-suta seed, seasoned its own way.</p>
+      <div class="dk-btns dk-late"><a class="btn btn--pop" href="#shop">Shop the shelf</a><a class="btn btn--popcream" href="collection.html">All six</a></div>
+    </div>
+    <span class="dk-tag dk-tag--copper dk-t3">From ₹349</span>
+    <span class="dk-tag dk-tag--beige dk-t4">No palm oil, ever</span>
 
-<!-- ═══════════ RANGE SPOTLIGHT ═══════════ -->
-<section class="spot" id="spot" aria-roledescription="carousel" aria-label="Our range — six flavours" tabindex="-1">
-  <div class="spot__bg" id="spotBg" aria-hidden="true"></div>
-  <div class="spot__inner st-wrap">
-    <div class="spot__top">
-      <h2 class="spot__title">Our range</h2>
-      <p class="spot__count"><span id="spotNo">01</span> / 06</p>
-    </div>
-    <p class="spot__lead">Six flavours, six moods. Pick one.</p>
-    <div class="spot__stage">
-      <button class="spot__arrow" id="spotPrev" type="button" aria-label="Previous flavour">←</button>
-      <img class="spot__pack" id="spotPack" src="assets/shelf/salt.webp" alt="" width="516" height="600" loading="lazy">
-      <button class="spot__arrow" id="spotNext" type="button" aria-label="Next flavour">→</button>
-    </div>
-    <div class="spot__meta" aria-live="polite">
-      <h3 class="spot__name" id="spotName">Himalayan Salt &amp; A2 Ghee</h3>
-      <p class="spot__mood" id="spotMood"></p>
-      <div class="spot__buy"><span class="spot__price" id="spotPrice">₹349</span><span class="spot__wt">80g tin</span>
-        <button class="btn btn--pop" id="spotAdd" type="button">Add to cart</button><a class="spot__link" id="spotLink" href="product.html?v=salt">Details →</a></div>
-    </div>
-    <div class="spot__thumbs" id="spotThumbs" role="group" aria-label="Choose a flavour"></div>
+    <div class="dk-deck" id="deck1" aria-hidden="true"><div class="dk-card dk-c1 dk-photo" style="--fc:#5C4033"><img src="assets/gift-box.webp" alt="" draggable="false"></div><div class="dk-card dk-c1" style="--fc:#2E2A26"><img src="assets/shelf/truffle.webp" alt="" width="516" height="600" draggable="false"><b>No.06</b><span>Black Truffle</span></div><div class="dk-card dk-c1" style="--fc:#3B2A1E"><img src="assets/shelf/choc.webp" alt="" width="516" height="600" draggable="false"><b>No.05</b><span>Dark Choc</span></div><div class="dk-card dk-c1 is-light" style="--fc:#B98E4A"><img src="assets/shelf/cheese.webp" alt="" width="516" height="600" draggable="false"><b>No.04</b><span>Cheese &amp; Garlic</span></div><div class="dk-card dk-c1" style="--fc:#8A5A3C"><img src="assets/shelf/bbq.webp" alt="" width="516" height="600" draggable="false"><b>No.03</b><span>Smoked BBQ</span></div><div class="dk-card dk-c1" style="--fc:#B0501C"><img src="assets/shelf/peri.webp" alt="" width="516" height="600" draggable="false"><b>No.02</b><span>Peri-Peri</span></div><div class="dk-card dk-c1 dk-photo" style="--fc:#5C4033"><img src="assets/salt-jar.webp" alt="" draggable="false"></div><div class="dk-card dk-c1 is-light" style="--fc:#E8DCC8"><img src="assets/shelf/salt.webp" alt="" width="516" height="600" draggable="false"><b>No.01</b><span>Salt &amp; Ghee</span></div></div>
   </div>
 </section>
 
 <!-- ═══════════ TRUST ═══════════ -->
 <section class="trust" aria-label="Our standards"><ul class="trust__grid"><li><span class="trust__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3c-2.5 3.5-6 5.5-6 10a6 6 0 0 0 12 0c0-4.5-3.5-6.5-6-10Z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></svg></span><span>Roasted, never fried<small>In A2 ghee or cold-pressed oil</small></span></li><li><span class="trust__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span>GI-tagged Mithila<small>From the ponds of Bihar</small></span></li><li><span class="trust__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg></span><span>No palm oil, ever<small>No maltodextrin, no MSG</small></span></li><li><span class="trust__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg></span><span>Hand-graded 6-suta<small>Only the largest seeds</small></span></li></ul></section>
+
+
+<!-- ═══════════ STAGE 2 · the standard, filed into the Library ═══════════ -->
+<section class="dk-stage" id="s2" style="height:calc(100svh * 3.8)" aria-labelledby="visionTitle">
+  <div class="dk-pin">
+    <div class="dk-whether" id="dkWhether">
+      <p class="dk-ink">We buy the <span class="dk-sw dk-sin">largest</span> <span class="dk-sw dk-sin">seeds</span> from the ponds of Mithila <span class="dk-chip dk-sw"><img src="assets/why-seed-journey.webp" alt=""></span> roast them every week <span class="dk-chip dk-sw"><img src="assets/bbq-jar.webp" alt=""></span> and season them with things you can pronounce.</p>
+    </div>
+
+    <div class="dk-folder" id="dkFolder" aria-hidden="true">
+      <div class="dk-folder-tab"><span>The Library</span><b><i></i> Shelf I</b></div>
+      <div class="dk-folder-bar">Makhana · Six volumes</div>
+    </div>
+
+    <div class="dk-vision" id="dkVision">
+      <p class="dk-eyebrow" data-words>Our standard</p>
+      <h2 class="dk-h2" id="visionTitle" data-words="2">Taste first.<br><span class="dk-sin">Then honesty.</span></h2>
+      <p class="dk-body" data-words="5">Hand-graded 6-suta seeds. A2 ghee or cold-pressed oil, never palm. Seasonings you can pronounce in one breath. Every volume is filed on the same shelf, to the same standard.</p>
+      <a class="dk-link dk-late" href="house-of-mithila.html">Read our story →</a>
+    </div>
+    <div class="dk-doodles" aria-hidden="true"><span class="dk-doodle" style="--i:0"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="20" r="11"/><path d="M13 17a8 8 0 0 1 14 0"/></svg></span><span class="dk-doodle" style="--i:1"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 24c4-5 8-5 12 0s8 5 12 0 8-5 8-5"/></svg></span><span class="dk-doodle" style="--i:2"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4v32M4 20h32M9 9l22 22M31 9 9 31"/></svg></span><span class="dk-doodle" style="--i:3"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20c6-8 18-8 24 0-6 8-18 8-24 0Z"/><path d="m30 20 6-5v10Z"/><circle cx="13" cy="19" r="1.5"/></svg></span><span class="dk-doodle" style="--i:4"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="20" cy="20" rx="15" ry="5"/><ellipse cx="20" cy="20" rx="8" ry="2.5"/></svg></span><span class="dk-doodle" style="--i:5"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 34c-7 0-11-5-11-11 0-8 11-19 11-19s11 11 11 19c0 6-4 11-11 11Z"/></svg></span><span class="dk-doodle" style="--i:6"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="20" r="6"/><circle cx="26" cy="15" r="5"/><circle cx="25" cy="27" r="5.5"/></svg></span><span class="dk-doodle" style="--i:7"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 30 30 8M14 8h16v16"/></svg></span><span class="dk-doodle" style="--i:8"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6c3 6 3 10 0 14s-3 8 0 14M12 10c2 4 2 7 0 10M28 10c2 4 2 7 0 10"/></svg></span></div>
+    <span class="dk-tag dk-tag--sindoor dk-t8">GI-tagged · 2022</span>
+
+    <div class="dk-deck" id="deck2" aria-hidden="true"><div class="dk-card dk-c2"><img src="assets/why-seed-journey.webp" alt="" draggable="false"></div><div class="dk-card dk-info"><i></i><small>This week's lot</small><b><span data-lot>Lot</span><br>Darbhanga</b><p><span data-roasted>Roasted this week</span>. Hand-sieved to 6-suta, roasted in small batches, ships Friday.</p></div><div class="dk-card dk-c2"><img src="assets/bbq-jar.webp" alt="" draggable="false"></div><div class="dk-card dk-c2"><img src="assets/salt-tin.webp" alt="" draggable="false"></div><div class="dk-card dk-c2"><img src="assets/cheese-tin.webp" alt="" draggable="false"></div><div class="dk-card dk-c2"><img src="assets/peri-jar.webp" alt="" draggable="false"></div><div class="dk-card dk-c2"><img src="assets/truffle-jar.webp" alt="" draggable="false"></div></div>
+  </div>
+</section>
+
+<!-- ═══════════ BANDS ═══════════ -->
+<section class="dk-bands" id="dkBands" aria-labelledby="bandsTitle">
+  <div class="dk-band" id="bandA" aria-hidden="true"><span class="dk-av dk-cut" style="--y:-24px;--fc:#E8DCC8"><img src="assets/shelf/salt.webp" alt="" loading="lazy"></span><span class="dk-av" style="--y:0px"><img src="assets/salt-tin.webp" alt="" loading="lazy"></span><span class="dk-av" style="--y:24px"><img src="assets/peri-jar.webp" alt="" loading="lazy"></span><span class="dk-av dk-cut" style="--y:-12px;--fc:#B0501C"><img src="assets/shelf/peri.webp" alt="" loading="lazy"></span><span class="dk-av" style="--y:12px"><img src="assets/bbq-pouch.webp" alt="" loading="lazy"></span><span class="dk-av dk-cut" style="--y:-24px;--fc:#8A5A3C"><img src="assets/shelf/bbq.webp" alt="" loading="lazy"></span><span class="dk-av" style="--y:0px"><img src="assets/cheese-tin.webp" alt="" loading="lazy"></span><span class="dk-av dk-cut" style="--y:24px;--fc:#B98E4A"><img src="assets/shelf/cheese.webp" alt="" loading="lazy"></span><span class="dk-av" style="--y:-12px"><img src="assets/choc-jar.webp" alt="" loading="lazy"></span><span class="dk-av dk-cut" style="--y:12px;--fc:#3B2A1E"><img src="assets/shelf/choc.webp" alt="" loading="lazy"></span><span class="dk-av" style="--y:-24px"><img src="assets/truffle-tin.webp" alt="" loading="lazy"></span><span class="dk-av dk-cut" style="--y:0px;--fc:#2E2A26"><img src="assets/shelf/truffle.webp" alt="" loading="lazy"></span><span class="dk-av" style="--y:24px"><img src="assets/gift-box.webp" alt="" loading="lazy"></span><span class="dk-av" style="--y:-12px"><img src="assets/salt-jar.webp" alt="" loading="lazy"></span><span class="dk-av" style="--y:12px"><img src="assets/peri-tin.webp" alt="" loading="lazy"></span><span class="dk-av" style="--y:-24px"><img src="assets/bbq-tin.webp" alt="" loading="lazy"></span></div>
+  <div class="dk-bands-mid" data-rv>
+    <h2 class="dk-h2" id="bandsTitle" data-words>Made for every<br><span class="dk-sin">kind of evening.</span></h2>
+    <p data-words="5">Chai time, movie night, the desk drawer, after dinner. There is a volume for each.</p>
+    <div class="dk-btns dk-late"><a class="btn btn--pop" href="#shop">Find yours</a></div>
+  </div>
+  <div class="dk-band" id="bandB" aria-hidden="true"><span class="dk-av dk-cut" style="--y:-24px;--fc:#2E2A26"><img src="assets/shelf/truffle.webp" alt="" loading="lazy"></span><span class="dk-av" style="--y:12px"><img src="assets/cheese-jar.webp" alt="" loading="lazy"></span><span class="dk-av dk-cut" style="--y:-12px;--fc:#3B2A1E"><img src="assets/shelf/choc.webp" alt="" loading="lazy"></span><span class="dk-av" style="--y:24px"><img src="assets/choc-tin.webp" alt="" loading="lazy"></span><span class="dk-av" style="--y:0px"><img src="assets/truffle-jar.webp" alt="" loading="lazy"></span><span class="dk-av dk-cut" style="--y:-24px;--fc:#E8DCC8"><img src="assets/shelf/salt.webp" alt="" loading="lazy"></span><span class="dk-av" style="--y:12px"><img src="assets/why-seed-journey.webp" alt="" loading="lazy"></span><span class="dk-av dk-cut" style="--y:-12px;--fc:#B0501C"><img src="assets/shelf/peri.webp" alt="" loading="lazy"></span><span class="dk-av" style="--y:24px"><img src="assets/peri-pouch.webp" alt="" loading="lazy"></span><span class="dk-av dk-cut" style="--y:0px;--fc:#8A5A3C"><img src="assets/shelf/bbq.webp" alt="" loading="lazy"></span><span class="dk-av" style="--y:-24px"><img src="assets/cheese-pouch.webp" alt="" loading="lazy"></span><span class="dk-av dk-cut" style="--y:12px;--fc:#B98E4A"><img src="assets/shelf/cheese.webp" alt="" loading="lazy"></span><span class="dk-av" style="--y:-12px"><img src="assets/choc-pouch.webp" alt="" loading="lazy"></span><span class="dk-av" style="--y:24px"><img src="assets/truffle-pouch.webp" alt="" loading="lazy"></span><span class="dk-av" style="--y:0px"><img src="assets/salt-tin.webp" alt="" loading="lazy"></span><span class="dk-av" style="--y:-24px"><img src="assets/peri-jar.webp" alt="" loading="lazy"></span></div>
+</section>
 
 <!-- ═══════════ SHOP ═══════════ -->
 <section class="st-sec" id="shop" aria-labelledby="shopTitle">
@@ -168,69 +186,53 @@
   </div>
 </section>
 
-<!-- ═══════════ GIFTING ═══════════ -->
-<section class="st-sec sec--dark" id="gifting" aria-labelledby="giftTitle">
-  <div class="st-wrap">
-    <div class="st-head">
-      <div><span class="eyebrow">Gifting</span><h2 id="giftTitle">The gift that <em>replaces</em> mithai.</h2></div>
-      <a class="st-more" href="gifting.html">All gifting</a>
-    </div>
-    <div class="occ rv-in">
-      <a href="gifting.html#festive"><img src="assets/gift-box.webp" alt="" width="1340" height="1174" loading="lazy"><div class="occ__txt"><h3>Festive</h3><p>Diwali, Rakhi, New Year</p></div></a>
-      <a href="gifting.html#corporate"><img src="assets/truffle-tin.webp" alt="" width="1226" height="1220" loading="lazy"><div class="occ__txt"><h3>Corporate</h3><p>Branded cards, GST invoice</p></div></a>
-      <a href="gifting.html#wedding"><img src="assets/salt-jar.webp" alt="" width="747" height="1214" loading="lazy"><div class="occ__txt"><h3>Weddings</h3><p>Shagun boxes, guest favours</p></div></a>
-      <a href="gifting.html"><img src="assets/choc-tin.webp" alt="" width="1226" height="1220" loading="lazy"><div class="occ__txt"><h3>Just because</h3><p>Thank-yous and housewarmings</p></div></a>
-    </div>
-    <div class="gift-cta"><a class="btn btn--pop" href="gifting.html">Plan a gift order</a><span>Bulk orders from 10 boxes · doorstep delivery across India</span></div>
-  </div>
-</section>
 
-<!-- ═══════════ ORIGIN ═══════════ -->
-<section class="st-sec sec--beige" id="story" aria-labelledby="originTitle">
-  <div class="st-wrap origin">
-    <figure><img src="assets/why-seed-journey.webp" alt="The journey of makhana — seed pod, raw seeds and popped makhana on stone" width="1619" height="971" loading="lazy"></figure>
-    <div class="rv-in">
-      <span class="eyebrow">From the ponds of Mithila</span>
-      <h2 id="originTitle">We started with <em>taste.</em> Then chose ingredients worthy of it.</h2>
-      <p>Makhana grows in the ponds of Darbhanga and Madhubani. We buy the largest grade, roast it in small batches every week, and season it with things you can pronounce in one breath.</p>
-      <ul class="origin__facts">
-        <li><b>GI</b>Mithila Makhana, tagged 2022</li>
-        <li><b>6-suta</b>The largest sieve grade</li>
-        <li><b>Weekly</b>Roasted Tuesday, ships Friday</li>
-      </ul>
-      <a class="btn btn--pop" href="house-of-mithila.html">Read our story</a>
+<!-- ═══════════ STAGE 3 · the gift, up close ═══════════ -->
+<section class="dk-stage" id="s3" style="height:calc(100svh * 3)" aria-labelledby="giftTitle">
+  <div class="dk-pin">
+    <div class="dk-lead" id="dkLead">
+      <p class="dk-eyebrow">Gifting · Festive &amp; corporate</p>
+      <h2 class="dk-h2" id="giftTitle">The gift that<br><span class="dk-sin">replaces mithai.</span></h2>
+      <p>Letterpressed boxes, tins arranged spine-out like first editions, and a card naming the pond your seeds came from.</p>
     </div>
-  </div>
-</section>
-
-<!-- ═══════════ STANDING ORDER ═══════════ -->
-<section class="st-sec sec--sindoor" id="subscribe" aria-labelledby="subTitle">
-  <div class="st-wrap">
-    <div class="standing rv-in">
-      <div>
-        <span class="eyebrow">The standing order</span>
-        <h2 id="subTitle">Never reach the bottom of the tin.</h2>
-        <p>A monthly delivery from that week's roast, 15% off every time.</p>
-        <ul style="margin-top:.8rem"><li>Pause or swap anytime</li><li>Cancel in two taps</li><li>Free shipping</li></ul>
+    <div class="dk-wall" aria-hidden="true"><img src="assets/salt-tin.webp" alt="" loading="lazy"></div><div class="dk-wall" aria-hidden="true"><img src="assets/peri-jar.webp" alt="" loading="lazy"></div><div class="dk-wall" aria-hidden="true"><img src="assets/bbq-tin.webp" alt="" loading="lazy"></div><div class="dk-wall" aria-hidden="true"><img src="assets/cheese-jar.webp" alt="" loading="lazy"></div><div class="dk-wall" aria-hidden="true"><img src="assets/choc-tin.webp" alt="" loading="lazy"></div><div class="dk-wall" aria-hidden="true"><img src="assets/truffle-jar.webp" alt="" loading="lazy"></div><div class="dk-wall" aria-hidden="true"><img src="assets/salt-jar.webp" alt="" loading="lazy"></div><div class="dk-wall" aria-hidden="true"><img src="assets/peri-tin.webp" alt="" loading="lazy"></div><div class="dk-wall" aria-hidden="true"><img src="assets/bbq-jar.webp" alt="" loading="lazy"></div><div class="dk-wall" aria-hidden="true"><img src="assets/cheese-tin.webp" alt="" loading="lazy"></div><div class="dk-wall" aria-hidden="true"><img src="assets/choc-jar.webp" alt="" loading="lazy"></div><div class="dk-wall" aria-hidden="true"><img src="assets/truffle-tin.webp" alt="" loading="lazy"></div><div class="dk-wall" aria-hidden="true"><img src="assets/why-seed-journey.webp" alt="" loading="lazy"></div><div class="dk-wall" aria-hidden="true"><img src="assets/bbq-pouch.webp" alt="" loading="lazy"></div>
+    <div class="dk-banner" id="dkBanner">
+      <img src="assets/gift-box.webp" alt="The Tasting Library gift box" width="1340" height="1174">
+      <div class="dk-banner-ui">
+        <span class="dk-tag dk-tag--sindoor dk-t10">Save ₹325</span>
+        <h3>The Tasting Library</h3>
+        <p>All six volumes, boxed. Corporate orders from 10 boxes.</p>
+        <div class="dk-row"><span><s>₹2,324</s><b>₹1,999</b></span><button class="btn btn--pop" type="button" data-add="The Tasting Library" data-price="1999">Add the set</button></div>
       </div>
-      <a class="btn btn--popcream" href="collection.html">Start a standing order</a>
     </div>
   </div>
 </section>
 
-<!-- ═══════════ COMING SOON ═══════════ -->
-<section class="st-sec sec--dark" id="soon" aria-labelledby="soonTitle">
-  <div class="st-wrap">
-    <div class="st-head"><div><span class="eyebrow">The library grows</span><h2 id="soonTitle">Three shelves <em>arriving.</em></h2></div></div>
-    <div class="soon rv-in">
-      <article><img src="assets/pack-popcorn.webp" alt="" width="1536" height="1024" loading="lazy"><div><h3>Popcorn</h3><p>Heirloom mushroom kernels, stone-ground seasoning.</p><span>Shelf II · Arriving</span></div></article>
-      <article><img src="assets/pack-protein-puffs.webp" alt="" width="1536" height="1024" loading="lazy"><div><h3>Protein puffs</h3><p>Puffed the slow way — never extruded.</p><span>Shelf III · Arriving</span></div></article>
-      <article><img src="assets/pack-millet.webp" alt="" width="1536" height="1024" loading="lazy"><div><h3>Millet crunch</h3><p>Ragi and jowar, India's oldest grains.</p><span>Shelf IV · Arriving</span></div></article>
+<!-- ═══════════ FORMATS ═══════════ -->
+<section class="st-sec dk-formats" id="formats" aria-labelledby="fmtTitle">
+  <div class="st-wrap dk-fgrid">
+    <div data-rv>
+      <p class="dk-eyebrow" data-words>Tin, jar or pouch</p>
+      <h2 class="dk-h2" id="fmtTitle" data-words="4">Pick your<br><span class="dk-sin">format.</span></h2>
+      <p class="dk-body" data-words="7">Every flavour comes three ways. Start with a tin, keep a jar on the table, refill with the pouch.</p>
+    </div>
+    <div class="dk-plans" data-rv>
+      <a class="dk-plan dk-p1" href="#shop"><small>The Tin · 80g</small><img src="assets/salt-tin.webp" alt="" loading="lazy"><b>₹349</b><em>The way to try a flavour</em></a>
+      <a class="dk-plan dk-p2" href="#shop"><span class="pill">Table favourite</span><small>The Jar · 150g</small><img src="assets/bbq-jar.webp" alt="" loading="lazy"><b>₹649</b><em>Made to stay out</em></a>
+      <a class="dk-plan dk-p3" href="#shop"><small>The Pouch · 200g</small><img src="assets/shelf/peri.webp" alt="" loading="lazy"><b>₹749</b><em>Best value per 100g</em></a>
     </div>
   </div>
 </section>
 
-<div class="tape tape--solo" aria-hidden="true"><p class="tape__a"><span>Snack like you mean it ✦ Taste first ✦ Snack like you mean it ✦ Taste first ✦ Snack like you mean it ✦ Taste first ✦</span></p></div>
+<!-- ═══════════ SINDOOR BAND · makhana fall and pile ═══════════ -->
+<section class="dk-lime" id="dkLime" aria-label="Taste first">
+  <span class="dk-water" aria-hidden="true">स्व</span>
+  <div class="dk-marquee" aria-hidden="true"><div class="dk-mtrack" id="dkTrack">
+    <span class="dk-mrun">Snack like you mean it<span class="dk-mthumbs"><img src="assets/shelf/peri.webp" alt=""><img src="assets/shelf/truffle.webp" alt=""></span>Taste first<span class="dk-mthumbs"><img src="assets/why-seed-journey.webp" alt=""></span>Roasted this week<span class="dk-mthumbs"><img src="assets/gift-box.webp" alt=""></span>मखाना<span class="dk-mthumbs"><img src="assets/shelf/salt.webp" alt=""></span></span>
+    <span class="dk-mrun">Snack like you mean it<span class="dk-mthumbs"><img src="assets/shelf/peri.webp" alt=""><img src="assets/shelf/truffle.webp" alt=""></span>Taste first<span class="dk-mthumbs"><img src="assets/why-seed-journey.webp" alt=""></span>Roasted this week<span class="dk-mthumbs"><img src="assets/gift-box.webp" alt=""></span>मखाना<span class="dk-mthumbs"><img src="assets/shelf/salt.webp" alt=""></span></span>
+  </div></div>
+  <div class="dk-pilebox" id="dkPile" aria-hidden="true"><span class="dk-ball"><img src="assets/seed-a.webp" alt="" width="160" height="160"></span><span class="dk-ball"><img src="assets/seed-b.webp" alt="" width="160" height="160"></span><span class="dk-ball"><img src="assets/seed-a.webp" alt="" width="160" height="160"></span><span class="dk-ball"><img src="assets/seed-b.webp" alt="" width="160" height="160"></span><span class="dk-ball"><img src="assets/seed-a.webp" alt="" width="160" height="160"></span><span class="dk-ball"><img src="assets/seed-b.webp" alt="" width="160" height="160"></span><span class="dk-ball"><img src="assets/seed-a.webp" alt="" width="160" height="160"></span><span class="dk-ball"><img src="assets/seed-b.webp" alt="" width="160" height="160"></span><span class="dk-ball"><img src="assets/seed-a.webp" alt="" width="160" height="160"></span><span class="dk-ball"><img src="assets/seed-b.webp" alt="" width="160" height="160"></span><span class="dk-ball"><img src="assets/seed-a.webp" alt="" width="160" height="160"></span><span class="dk-ball"><img src="assets/seed-b.webp" alt="" width="160" height="160"></span><span class="dk-ball"><img src="assets/seed-a.webp" alt="" width="160" height="160"></span><span class="dk-ball"><img src="assets/seed-b.webp" alt="" width="160" height="160"></span><span class="dk-ball"><img src="assets/seed-a.webp" alt="" width="160" height="160"></span><span class="dk-ball"><img src="assets/seed-b.webp" alt="" width="160" height="160"></span></div>
+</section>
 
 <!-- ═══════════ REVIEWS ═══════════ -->
 <section class="st-sec" id="reviews" aria-labelledby="rvTitle">
@@ -240,6 +242,33 @@
       <figure><blockquote>"The truffle tin lives on my desk and gets defended like office property."</blockquote><figcaption><b>Aditi R. · Bengaluru</b><span>No.06</span></figcaption></figure>
       <figure><blockquote>"Enormous, uniformly crisp, and the tin keeps them that way. Worth every rupee."</blockquote><figcaption><b>Kabir M. · Gurgaon</b><span>No.01</span></figcaption></figure>
       <figure><blockquote>"Sent the Tasting Library instead of mithai. I have created an annual obligation."</blockquote><figcaption><b>Meera S. · Mumbai</b><span>Gift</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ STANDING ORDER ═══════════ -->
+<section class="st-sec sec--dark" id="subscribe" aria-labelledby="subTitle">
+  <div class="st-wrap">
+    <div class="standing rv-in">
+      <div>
+        <span class="eyebrow">The standing order</span>
+        <h2 id="subTitle">Never reach the bottom of the tin.</h2>
+        <p>A monthly delivery from that week's roast, 15% off every time.</p>
+        <ul style="margin-top:.8rem"><li>Pause or swap anytime</li><li>Cancel in two taps</li><li>Free shipping</li></ul>
+      </div>
+      <a class="btn btn--pop" href="collection.html">Start a standing order</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ COMING SOON ═══════════ -->
+<section class="st-sec" id="soon" aria-labelledby="soonTitle">
+  <div class="st-wrap">
+    <div class="st-head"><div><span class="eyebrow">The library grows</span><h2 id="soonTitle">Three shelves <em>arriving.</em></h2></div></div>
+    <div class="soon rv-in">
+      <article><img src="assets/pack-popcorn.webp" alt="" width="1536" height="1024" loading="lazy"><div><h3>Popcorn</h3><p>Heirloom mushroom kernels, stone-ground seasoning.</p><span>Shelf II · Arriving</span></div></article>
+      <article><img src="assets/pack-protein-puffs.webp" alt="" width="1536" height="1024" loading="lazy"><div><h3>Protein puffs</h3><p>Puffed the slow way — never extruded.</p><span>Shelf III · Arriving</span></div></article>
+      <article><img src="assets/pack-millet.webp" alt="" width="1536" height="1024" loading="lazy"><div><h3>Millet crunch</h3><p>Ragi and jowar, India's oldest grains.</p><span>Shelf IV · Arriving</span></div></article>
     </div>
   </div>
 </section>
@@ -309,6 +338,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="store.js" defer></script>
+<script src="deck.js" defer></script>
 <script src="mobile.js" defer></script>
 </body>
 </html>
