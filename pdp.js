@@ -7,7 +7,7 @@ const PRODUCTS = {
     vol: 'No.01', colorName: 'Warm Ivory', fc: '#E8DCC8', ft: '#2C1D18',
     name: 'Himalayan Salt & A2 Ghee', mood: 'The quiet one. For evenings that need nothing added.',
     photos: { front: 'assets/salt-pouch.webp', jar: 'assets/salt-jar.webp', tin: 'assets/salt-tin.webp' },
-    cardPhoto: 'assets/salt-pouch.webp',
+    cardPhoto: 'assets/salt-pouch-480.webp',
     prices: { tin: 349, pouch: 749, jar: 649 },
     tasteTitle: 'Butter, salt, and <em>restraint.</em>',
     story: 'This is the volume we test every new roaster on, because there is nowhere to hide. Slow-roasted in A2 ghee until the seed turns the colour of morning toast, then finished with hand-pounded pink salt — measured by the same three people, every week. It tastes the way quiet feels.',
@@ -18,17 +18,12 @@ const PRODUCTS = {
       ['A2 desi ghee', 'Sitapur dairy co-op · slow-clarified'],
       ['Himalayan pink salt', 'hand-pounded, unrefined'],
     ],
-    reviews: [
-      [5, 'The first snack I\'ve bought where the plain one is the best one. It tastes expensive in a way I can\'t explain to my family.', 'Aditi R.', 'Bengaluru'],
-      [5, 'Enormous, uniformly crisp, and the ghee is real — it perfumes the whole tin. Worth every rupee over the supermarket packet.', 'Kabir M.', 'Gurgaon'],
-      [4, 'Wonderful, though I wish the 80g tin were bigger. It does not survive a single film.', 'Shruti V.', 'Pune'],
-    ],
   },
   peri: {
     vol: 'No.02', colorName: 'Burnt Orange', fc: '#B0501C', ft: '#F8F4EE',
     name: 'Guntur Peri-Peri', mood: 'The loud one. Slow heat that earns its applause.',
     photos: { front: { src: 'assets/peri-pouch.webp', scene: true }, jar: { src: 'assets/peri-jar.webp', scene: true }, tin: { src: 'assets/peri-tin.webp', scene: true } },
-    cardPhoto: 'assets/peri-pouch.webp',
+    cardPhoto: 'assets/peri-pouch-480.webp',
     prices: { tin: 349, pouch: 749, jar: 649 },
     tasteTitle: 'Heat that <em>arrives,</em> never attacks.',
     story: 'Sun-dried Guntur chillies are ground with a whisper of lime leaf and folded into the roast while it is still warm, so the heat soaks in instead of sitting on top. It builds over three seeds, peaks politely, and leaves you reaching again. Loud, but never rude.',
@@ -40,17 +35,12 @@ const PRODUCTS = {
       ['Guntur chillies', 'sun-dried, stone-ground'],
       ['Lime leaf & garlic', 'a whisper of each'],
     ],
-    reviews: [
-      [5, 'Finally a peri-peri that is a flavour and not a dare. The heat curve is genuinely well designed.', 'Rahul D.', 'Hyderabad'],
-      [5, 'My flatmate hides this tin. From me. In my own house.', 'Nikita S.', 'Mumbai'],
-      [4, 'Brilliant, though I\'d take it one notch hotter. Guntur can do more.', 'Arvind K.', 'Vijayawada'],
-    ],
   },
   bbq: {
     vol: 'No.03', colorName: 'Smoked Copper', fc: '#8A5A3C', ft: '#F8F4EE',
     name: 'Smoked Paprika BBQ', mood: 'The campfire one. Open fire, politely tinned.',
     photos: { front: { src: 'assets/bbq-pouch.webp', scene: true }, jar: 'assets/bbq-jar.webp', tin: { src: 'assets/bbq-tin.webp', scene: true } },
-    cardPhoto: 'assets/bbq-pouch.webp',
+    cardPhoto: 'assets/bbq-pouch-480.webp',
     prices: { tin: 349, pouch: 749, jar: 649 },
     tasteTitle: 'A campfire, <em>domesticated.</em>',
     story: 'Smoked Spanish paprika meets a breath of Kashmiri chilli and the gentlest sweetness — the taste of a fire that somebody responsible is watching. It is the volume people call "the interesting one" before quietly finishing the tin.',
@@ -62,17 +52,12 @@ const PRODUCTS = {
       ['Smoked paprika', 'La Vera, oak-smoked'],
       ['Kashmiri chilli & jaggery', 'a breath of each'],
     ],
-    reviews: [
-      [5, 'Tastes like a barbecue that went to design school.', 'Tanya B.', 'Delhi'],
-      [5, 'The smoke is real smoke, not the chemistry-lab kind. You can tell in one seed.', 'Joseph P.', 'Kochi'],
-      [4, 'Excellent, slightly sweet for my taste. Still finished it in two days.', 'Manav G.', 'Jaipur'],
-    ],
   },
   cheese: {
     vol: 'No.04', colorName: 'Muted Gold', fc: '#B98E4A', ft: '#2C1D18',
     name: 'Amber Cheese & Garlic', mood: 'The dangerous one. Restraint sold separately.',
     photos: { front: { src: 'assets/cheese-pouch.webp', scene: true }, jar: { src: 'assets/cheese-jar.webp', scene: true }, tin: { src: 'assets/cheese-tin.webp', scene: true } },
-    cardPhoto: 'assets/cheese-pouch.webp',
+    cardPhoto: 'assets/cheese-pouch-480.webp',
     prices: { tin: 379, pouch: 819, jar: 699 },
     tasteTitle: 'Sharp cheese, slow garlic, <em>no brakes.</em>',
     story: 'Aged cheese is dried and milled in-house, then folded with slow-toasted garlic that has lost its bite and kept its depth. The result is savoury in the way good rooms are warm — completely, and without announcing it. We print no serving suggestion. There is no serving. There is only the tin.',
@@ -84,17 +69,12 @@ const PRODUCTS = {
       ['Aged cheese', 'dried & milled in-house'],
       ['Toasted garlic & black pepper', 'slow-roasted whole'],
     ],
-    reviews: [
-      [5, 'I have a spreadsheet job and this tin is the best part of my Tuesday.', 'Ishaan T.', 'Noida'],
-      [5, 'Real cheese. REAL cheese. Do you understand how rare that is in this country\'s snack aisle?', 'Priya L.', 'Chennai'],
-      [4, 'Dangerously good, as advertised. Docking one star for my own lack of self-control.', 'Rohit N.', 'Indore'],
-    ],
   },
   choc: {
     vol: 'No.05', colorName: 'Deep Cocoa', fc: '#3B2A1E', ft: '#F8F4EE',
     name: 'Dark Chocolate & Sea Salt', mood: 'The midnight one. Dessert, quietly redeemed.',
     photos: { front: { src: 'assets/choc-pouch.webp', scene: true }, jar: { src: 'assets/choc-jar.webp', scene: true }, tin: { src: 'assets/choc-tin.webp', scene: true } },
-    cardPhoto: 'assets/choc-pouch.webp',
+    cardPhoto: 'assets/choc-pouch-480.webp',
     prices: { tin: 399, pouch: 859, jar: 749 },
     tasteTitle: 'Dessert, <em>redeemed.</em>',
     story: 'Single-origin 64% dark chocolate is tempered and folded over the roast in thin coats, then cracked with sea salt while it sets. The seed stays crisp inside the shell — a truffle\'s manners on a roasted grain\'s conscience. This is the volume that converts people who "don\'t really snack".',
@@ -106,17 +86,12 @@ const PRODUCTS = {
       ['Cocoa butter', 'pure-pressed'],
       ['Sea salt', 'hand-cracked flakes'],
     ],
-    reviews: [
-      [5, 'Sent the Tasting Library instead of mithai last Diwali. This tin is why they now expect it annually.', 'Meera S.', 'Mumbai'],
-      [5, 'The chocolate is thin enough that the seed still crunches. Whoever engineered that ratio deserves a raise.', 'Dhruv A.', 'Ahmedabad'],
-      [5, 'My "one a day" rule lasted four days. No regrets, only crumbs.', 'Sana F.', 'Lucknow'],
-    ],
   },
   truffle: {
     vol: 'No.06', colorName: 'Charcoal', fc: '#2E2A26', ft: '#F8F4EE',
     name: 'Black Truffle & Pepper', mood: 'The occasion one. Lives on desks, gets defended.',
     photos: { front: { src: 'assets/truffle-pouch.webp', scene: true }, jar: { src: 'assets/truffle-jar.webp', scene: true }, tin: { src: 'assets/truffle-tin.webp', scene: true } },
-    cardPhoto: 'assets/truffle-pouch.webp',
+    cardPhoto: 'assets/truffle-pouch-480.webp',
     prices: { tin: 499, pouch: 1099, jar: 949 },
     tasteTitle: 'The flagship. <em>Earned.</em>',
     story: 'Black truffle is shaved into cultured butter, warmed until the room changes, and folded through the roast with cracked Tellicherry pepper. Nothing about this volume is casual — not the sourcing, not the price, not the way people guard the tin. It is the library\'s closing argument: makhana, in its highest form.',
@@ -128,11 +103,6 @@ const PRODUCTS = {
       ['Black truffle', 'shaved, never "truffle flavour"'],
       ['Tellicherry pepper', 'cracked to order'],
     ],
-    reviews: [
-      [5, 'The truffle tin lives on my desk and gets defended like office property.', 'Aditi R.', 'Bengaluru'],
-      [5, 'I have paid more for worse truffle things in restaurants with dress codes.', 'Varun M.', 'Delhi'],
-      [4, 'Exceptional. Four stars only because ₹499 keeps it a monthly ritual, not a weekly one — which may be the point.', 'Leah D.', 'Goa'],
-    ],
   },
 };
 const ORDER = ['salt', 'peri', 'bbq', 'cheese', 'choc', 'truffle'];
@@ -141,8 +111,11 @@ const GRAMS = { tin: 80, pouch: 200, jar: 150 };
 const STANDING_OFF = 0.15;
 
 /* ── resolve product ── */
+/* each flavour has its own static page (body[data-slug]); ?v= is the old template URL */
+const PAGE = { salt: 'himalayan-salt-ghee-makhana.html', peri: 'peri-peri-makhana.html', bbq: 'smoked-bbq-makhana.html',
+  cheese: 'cheese-garlic-makhana.html', choc: 'dark-chocolate-makhana.html', truffle: 'black-truffle-makhana.html' };
 const slug = (() => {
-  const v = new URLSearchParams(location.search).get('v');
+  const v = document.body.dataset.slug || new URLSearchParams(location.search).get('v');
   return PRODUCTS[v] ? v : 'truffle';
 })();
 const P = PRODUCTS[slug];
@@ -151,22 +124,24 @@ const rupees = n => '₹' + Math.round(n).toLocaleString('en-IN');
 const unitPrice = () => Math.round(P.prices[state.format] * (state.plan === 'standing' ? 1 - STANDING_OFF : 1));
 
 /* ── static fill ── */
-document.title = `${P.name} — स्वsnacks · ${P.vol}`;
 document.documentElement.style.setProperty('--fc', P.fc);
 const $ = id => document.getElementById(id);
 $('crumbName').textContent = P.name;
-$('volLine').textContent = `Vol. ${P.vol} · ${P.colorName} · Shelf I`;
-$('prodName').textContent = P.name;
-$('prodMood').textContent = P.mood;
-$('svgFlav').textContent = P.name.replace(' & ', ' & ');
-$('svgBand').setAttribute('fill', P.fc);
-$('svgVol').textContent = P.vol; $('svgVol').setAttribute('fill', P.ft);
-$('svgWt').setAttribute('fill', P.ft);
-$('svgJarBand').setAttribute('fill', P.fc);
+const STATIC = !!document.body.dataset.slug;   // static flavour pages already carry the text
+const setText = (id, v) => { const el = $(id); if (el) el.textContent = v; };
+const setFill = (id, v) => { const el = $(id); if (el) el.setAttribute('fill', v); };
+setText('volLine', `Vol. ${P.vol} · ${P.colorName} · Shelf I`);
+if (!STATIC) setText('prodName', P.name);
+setText('prodMood', P.mood);
+setText('svgFlav', P.name);
+setFill('svgBand', P.fc);
+setText('svgVol', P.vol); setFill('svgVol', P.ft);
+setFill('svgWt', P.ft);
+setFill('svgJarBand', P.fc);
 const ingNames = P.ingredients.map(i => i[0]);
-$('svgIng1').textContent = ingNames.slice(0, 2).join(' · ');
-$('svgIng2').textContent = ingNames.slice(2).join(' · ') || '—';
-$('svgIng3').textContent = 'Nothing else.';
+setText('svgIng1', ingNames.slice(0, 2).join(' · '));
+setText('svgIng2', ingNames.slice(2).join(' · ') || '—');
+setText('svgIng3', 'Nothing else.');
 $('tasteTitle').innerHTML = P.tasteTitle;
 $('tasteStory').textContent = P.story;
 $('tasteServe').textContent = P.serve;
@@ -183,19 +158,12 @@ $('notesWrap').innerHTML = P.notes.map(([label, val]) =>
 $('ingList').innerHTML = P.ingredients.map(([n, src]) =>
   `<li class="reveal"><b>${n}</b><span>${src}</span></li>`).join('');
 
-/* reviews — sample quotes until launch reviews arrive; no invented totals */
-$('revCards').innerHTML = P.reviews.map(([stars, quote, name, city]) =>
-  `<figure class="revcard reveal">
-     <blockquote>"${quote}"</blockquote>
-     <figcaption><b>${name}</b> · ${city}</figcaption>
-   </figure>`).join('');
-
 /* complete the shelf */
 $('shelfRail').innerHTML = ORDER.filter(s => s !== slug).map(s => {
   const p = PRODUCTS[s];
   return `<article class="scard reveal">
-    <a href="product.html?v=${s}" aria-label="${p.name}">
-      ${p.cardPhoto ? `<img class="scard__photo" src="${p.cardPhoto}" alt="">` : `<svg viewBox="0 0 200 296"><use href="#pouch-card"/>
+    <a href="${PAGE[s]}" aria-label="${p.name}">
+      ${p.cardPhoto ? `<img class="scard__photo" src="${p.cardPhoto}" alt="${p.name} roasted makhana" loading="lazy">` : `<svg viewBox="0 0 200 296"><use href="#pouch-card"/>
         <rect x="36" y="244" width="128.5" height="26" fill="${p.fc}"/>
         <text x="46" y="264" class="pc-vol" fill="${p.ft}">${p.vol}</text>
       </svg>`}
@@ -253,14 +221,14 @@ paintPrice();
 if (P.photos) {
   const main = $('galleryMain');
   const norm = e => (typeof e === 'string' ? { src: e } : e);
-  const imgTag = (e, view) => `<img class="gallery__img${e.scene ? ' gallery__img--scene' : ''}" src="${e.src}" alt="${P.name} — ${view}">`;
+  const imgTag = (e, view) => `<img class="gallery__img${e.scene ? ' gallery__img--scene' : ''}" src="${e.src}" alt="${P.name} roasted makhana — ${view}">`;
   const setPhoto = (view, entry) => {
     const v = main.querySelector(`.gallery__view[data-view="${view}"]`);
     if (v && entry) v.innerHTML = imgTag(norm(entry), view);
   };
   setPhoto('front', P.photos.front);
   setPhoto('jar', P.photos.jar);
-  if (P.photos.tin) {
+  if (P.photos.tin && !main.querySelector('.gallery__view[data-view="tin"]')) {
     main.insertAdjacentHTML('beforeend',
       `<div class="gallery__view" data-view="tin">${imgTag(norm(P.photos.tin), 'tin')}</div>`);
     document.querySelector('.gallery__thumbs').insertAdjacentHTML('beforeend',

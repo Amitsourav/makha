@@ -181,7 +181,7 @@
     /* stage 1: the hero copy sits under the fanned hand */
     if (s1 && heroFoot) {
       const h = G.st.s1.pinH, n = deck.length, f = fanPose(0, n, w, h);
-      heroFoot.style.top = (fanPose(Math.floor(n / 2), n, w, h).y + 141 * f.s + 22 - heroText.offsetTop).toFixed(1) + 'px';
+      heroFoot.style.transform = `translate3d(0,${(fanPose(Math.floor(n / 2), n, w, h).y + 141 * f.s + 22 - heroText.offsetTop).toFixed(1)}px,0)`;   // transform, not top: no layout shift
     }
     /* stage 2: the folder is placed once; only its opacity/transform animate */
     if (s2) {

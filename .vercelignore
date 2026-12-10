@@ -1,0 +1,7 @@
+# internal working files — not part of the public site
+brand/
+prototypes/
+reports/
+research_notes/
+tools/
+*.md

@@ -237,3 +237,7 @@
 .pg--house-of-mithila .closing__seal, .pg--house-of-mithila .closing__sig{ color:var(--espresso); }
 .pg--product .buybox__mood{ font-style:normal; }
 @media (max-width:767px){ .pf{ --cw:108px; --step:50px; } }
+
+/* product H1 carries the search phrase under the flavour name */
+.pg--product .buybox__kind{ display:block; margin-top:.35rem; font-family:var(--font-body); font-size:.78rem; font-weight:800;
+  letter-spacing:.16em; text-transform:uppercase; color:var(--sindoor); }

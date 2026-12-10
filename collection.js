@@ -1,23 +1,25 @@
 /* स्वsnacks — Collection: the library ledger
    Mood-filtered, house-ordered. Shares cart state via localStorage('sva-cart'). */
 
+const PAGE = { salt: 'himalayan-salt-ghee-makhana.html', peri: 'peri-peri-makhana.html', bbq: 'smoked-bbq-makhana.html',
+  cheese: 'cheese-garlic-makhana.html', choc: 'dark-chocolate-makhana.html', truffle: 'black-truffle-makhana.html' };
 const VOLUMES = [
-  { slug: 'salt', no: '01', name: 'Himalayan Salt & A2 Ghee', photo: 'assets/salt-pouch.webp', mood: 'The quiet one. For evenings that need nothing added.',
+  { slug: 'salt', no: '01', name: 'Himalayan Salt & A2 Ghee', photo: 'assets/salt-pouch-480.webp', mood: 'The quiet one. For evenings that need nothing added.',
     moodKey: 'quiet', notes: 'Ghee warmth · Pink salt · Morning-toast roast', heat: 0,
     price: 349, fc: '#E8DCC8', ft: '#2C1D18', tag: 'Best seller' },
-  { slug: 'peri', no: '02', name: 'Guntur Peri-Peri', photo: 'assets/peri-pouch.webp', mood: 'The loud one. Slow heat that earns its applause.',
+  { slug: 'peri', no: '02', name: 'Guntur Peri-Peri', photo: 'assets/peri-pouch-480.webp', mood: 'The loud one. Slow heat that earns its applause.',
     moodKey: 'loud', notes: 'Guntur chilli · Lime leaf · Slow-building heat', heat: 3,
     price: 349, fc: '#B0501C', ft: '#F8F4EE' },
-  { slug: 'bbq', no: '03', name: 'Smoked Paprika BBQ', photo: 'assets/bbq-pouch.webp', mood: 'The campfire one. Open fire, politely tinned.',
+  { slug: 'bbq', no: '03', name: 'Smoked Paprika BBQ', photo: 'assets/bbq-pouch-480.webp', mood: 'The campfire one. Open fire, politely tinned.',
     moodKey: 'loud', notes: 'Oak smoke · Kashmiri chilli · Gentle sweetness', heat: 2,
     price: 349, fc: '#8A5A3C', ft: '#F8F4EE' },
-  { slug: 'cheese', no: '04', name: 'Amber Cheese & Garlic', photo: 'assets/cheese-pouch.webp', mood: 'The dangerous one. Restraint sold separately.',
+  { slug: 'cheese', no: '04', name: 'Amber Cheese & Garlic', photo: 'assets/cheese-pouch-480.webp', mood: 'The dangerous one. Restraint sold separately.',
     moodKey: 'loud', notes: 'Aged cheese · Toasted garlic · Black pepper', heat: 1,
     price: 379, fc: '#B98E4A', ft: '#2C1D18' },
-  { slug: 'choc', no: '05', name: 'Dark Chocolate & Sea Salt', photo: 'assets/choc-pouch.webp', mood: 'The midnight one. Dessert, quietly redeemed.',
+  { slug: 'choc', no: '05', name: 'Dark Chocolate & Sea Salt', photo: 'assets/choc-pouch-480.webp', mood: 'The midnight one. Dessert, quietly redeemed.',
     moodKey: 'sweet', notes: 'Idukki cacao 64% · Sea salt · Crisp centre', heat: 0,
     price: 399, fc: '#3B2A1E', ft: '#F8F4EE' },
-  { slug: 'truffle', no: '06', name: 'Black Truffle & Pepper', photo: 'assets/truffle-pouch.webp', mood: 'The occasion one. Lives on desks, gets defended.',
+  { slug: 'truffle', no: '06', name: 'Black Truffle & Pepper', photo: 'assets/truffle-pouch-480.webp', mood: 'The occasion one. Lives on desks, gets defended.',
     moodKey: 'occasion', notes: 'Shaved truffle · Cultured butter · Tellicherry', heat: 1,
     price: 499, fc: '#2E2A26', ft: '#F8F4EE', tag: 'Flagship', tagDark: true },
 ];
@@ -28,11 +30,11 @@ const $ = id => document.getElementById(id);
 /* ── render the ledger ── */
 $('libRows').innerHTML = VOLUMES.map(v => `
   <article class="vol reveal" id="row-${v.slug}" data-mood="${v.moodKey}">
-    <a class="vol__link" href="product.html?v=${v.slug}" aria-label="${v.name} — view volume ${v.no}"></a>
+    <a class="vol__link" href="${PAGE[v.slug]}" aria-label="${v.name} — view volume ${v.no}"></a>
     ${v.tag ? `<span class="vol__tag ${v.tagDark ? 'vol__tag--dark' : ''}">${v.tag}</span>` : ''}
     <span class="vol__no">${v.no}</span>
     <div class="vol__pack" aria-hidden="true">
-      ${v.photo ? `<img src="${v.photo}" alt="">` : `<svg viewBox="0 0 200 296"><use href="#pouch-card"/>
+      ${v.photo ? `<img src="${v.photo}" alt="${v.name} roasted makhana" loading="lazy">` : `<svg viewBox="0 0 200 296"><use href="#pouch-card"/>
         <rect x="36" y="244" width="128.5" height="26" fill="${v.fc}"/>
         <text x="46" y="264" class="pc-vol" fill="${v.ft}">No.${v.no}</text>
         <text x="156" y="262" text-anchor="end" class="pc-wt" fill="${v.ft}">80g</text>

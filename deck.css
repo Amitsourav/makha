@@ -60,7 +60,7 @@
 .dk-h1{ font-family:var(--font-display); font-weight:400; text-align:center; color:var(--espresso);
   font-size:clamp(2.5rem, 6.4vw, 5.6rem); line-height:1; letter-spacing:-.01em; }
 .dk-h1 .dk-sin, .dk-h2 .dk-sin{ color:var(--sindoor); }
-.dk-hero-foot{ position:absolute; left:0; right:0; display:flex; flex-direction:column; align-items:center; gap:16px; text-align:center; padding:0 20px; }
+.dk-hero-foot{ position:absolute; left:0; right:0; top:0; display:flex; flex-direction:column; align-items:center; gap:16px; text-align:center; padding:0 20px; }
 .dk-hero-foot p{ font-size:.92rem; color:var(--ink-70); max-width:420px; }
 .dk-btns{ display:flex; gap:.7rem; flex-wrap:wrap; justify-content:center; }
 .dk-show{ position:absolute; left:clamp(18px, 7vw, 102px); top:clamp(26px, 8vh, 96px); max-width:min(600px, 90vw); z-index:2; }

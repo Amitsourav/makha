@@ -12,6 +12,8 @@
 
   /* ── catalogue (prices mirror pdp.js) ── */
   const FORMATS = { tin: ['The Tin', '80g'], jar: ['The Glass Jar', '150g'], pouch: ['The Pouch', '200g'] };
+  const PAGE = { salt: 'himalayan-salt-ghee-makhana.html', peri: 'peri-peri-makhana.html', bbq: 'smoked-bbq-makhana.html',
+    cheese: 'cheese-garlic-makhana.html', choc: 'dark-chocolate-makhana.html', truffle: 'black-truffle-makhana.html' };
   const SHELF = [
     { slug:'salt',    no:'01', name:'Himalayan Salt & A2 Ghee',  mood:'The quiet one. For evenings that need nothing added.', fc:'#E8DCC8', prices:{ tin:349, jar:649, pouch:749 },  tag:'Best seller', moods:['chai','desk'] },
     { slug:'peri',    no:'02', name:'Guntur Peri-Peri',          mood:'The loud one. Slow heat that earns its applause.',   fc:'#B0501C', prices:{ tin:349, jar:649, pouch:749 },  moods:['chai','movie'] },
@@ -34,14 +36,14 @@
   if (grid) {
     grid.innerHTML = SHELF.map(p => `
       <article class="pcard${['salt','cheese'].includes(p.slug) ? ' pcard--light' : ''}" data-slug="${p.slug}" data-moods="${p.moods.join(' ')}" style="--fc:${p.fc}">
-        <a class="pcard__media" href="product.html?v=${p.slug}" tabindex="-1" aria-hidden="true">
+        <a class="pcard__media" href="${PAGE[p.slug]}" tabindex="-1" aria-hidden="true">
           ${p.tag ? `<span class="pcard__tag${p.dark ? ' pcard__tag--dark' : ''}">${p.tag}</span>` : ''}
           <span class="pcard__no">${p.no}</span>
-          <img src="assets/shelf/${p.slug}.webp" alt="" width="516" height="600" loading="lazy" decoding="async">
+          <img src="assets/shelf/${p.slug}.webp" alt="${p.name} roasted makhana pouch" width="516" height="600" loading="lazy" decoding="async">
         </a>
         <div class="pcard__body">
           <p class="pcard__vol">Vol. No.${p.no}</p>
-          <h3 class="pcard__name"><a href="product.html?v=${p.slug}">${p.name}</a></h3>
+          <h3 class="pcard__name"><a href="${PAGE[p.slug]}">${p.name}</a></h3>
           <p class="pcard__mood">${p.mood}</p>
           <div class="pcard__fmt" role="group" aria-label="Format">
             ${Object.entries(FORMATS).map(([k, [, wt]], i) =>
@@ -111,7 +113,7 @@
     const layers = $('spotBg'), thumbs = $('spotThumbs');
     layers.innerHTML = SHELF.map(p => `<span style="background:${p.fc}"></span>`).join('');
     thumbs.innerHTML = SHELF.map((p, i) =>
-      `<button type="button" aria-label="${p.name}" aria-pressed="${i === 0}" style="--fc:${p.fc}"><img src="assets/shelf/${p.slug}.webp" alt="" width="516" height="600" loading="lazy"></button>`).join('');
+      `<button type="button" aria-label="${p.name}" aria-pressed="${i === 0}" style="--fc:${p.fc}"><img src="assets/shelf/${p.slug}.webp" alt="${p.name} roasted makhana pouch" width="516" height="600" loading="lazy"></button>`).join('');
     const L = [...layers.children], T = [...thumbs.children];
     const img = $('spotPack'), add1 = $('spotAdd');
     let cur = -1;
@@ -127,7 +129,7 @@
       $('spotName').textContent = p.name;
       $('spotMood').textContent = p.mood;
       $('spotPrice').textContent = rupees(p.prices.tin);
-      $('spotLink').href = `product.html?v=${p.slug}`;
+      $('spotLink').href = `${PAGE[p.slug]}`;
       add1.dataset.slug = p.slug;
     };
     T.forEach((t, k) => t.addEventListener('click', () => show(k)));
