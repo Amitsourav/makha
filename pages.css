@@ -130,7 +130,8 @@
 .pg--product .plan__item em{ background:var(--sindoor); color:var(--cream); font-style:normal; }
 .pg--product .qty{ border:2px solid var(--espresso); border-radius:99px; background:var(--white); }
 .pg--product .buybox__atc{ background:var(--sindoor); color:var(--cream); }
-.pg--product .buybox .chips li{ border:2px solid var(--espresso); border-radius:99px; background:var(--white); font-weight:800; font-size:.64rem; }
+.pg--product .buybox .chips{ gap:.5rem; }
+.pg--product .buybox .chips li{ border:2px solid var(--espresso); border-radius:99px; background:var(--white); font-weight:800; font-size:.68rem; padding:.42rem .8rem; line-height:1.2; }
 .pg--product .taste{ background:var(--beige); border-block:2px solid var(--espresso); }
 .pg--product .notes{ background:var(--white); }
 .pg--product .note__bar{ background:var(--beige); border:1.5px solid var(--espresso); border-radius:99px; }
@@ -153,6 +154,12 @@
 .pg--product .scard{ background:var(--white); overflow:hidden; }
 .pg--product .scard h3{ font-family:var(--font-display); font-weight:400; }
 .pg--product .sticky-bar, .pg--product .stickybar{ border-top:2px solid var(--espresso); }
+@media (max-width: 480px){
+  .pg--product .stickybar__meta{ flex-direction:column; align-items:flex-start; gap:.1rem; }
+  .pg--product .stickybar__meta b{ white-space:normal; line-height:1.15; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+  .pg--product .stickybar__meta span{ font-size:.8rem; }
+  .pg--product .stickybar__btn{ padding:.8rem 1.2rem; flex:none; }
+}
 
 /* ═══ GIFTING ═══ */
 .pg--gifting .ghero{ background:var(--cream); padding-bottom:1rem; }
@@ -213,7 +220,7 @@
 .pg--standards .rsec{ background:var(--white); padding:clamp(16px, 3.4vw, 28px); margin-bottom:1.3rem; }
 .pg--standards .rsec:nth-child(odd){ rotate:-.4deg; } .pg--standards .rsec:nth-child(even){ rotate:.4deg; }
 .pg--standards .rsec__head{ border-bottom:2px solid var(--espresso); }
-.pg--standards .rsec__head span{ background:var(--sindoor); color:var(--cream); border:2px solid var(--espresso); border-radius:99px; padding:.1rem .55rem; font-weight:800; }
+.pg--standards .rsec__head > span{ background:var(--sindoor); color:var(--cream); border:2px solid var(--espresso); border-radius:99px; padding:.1rem .55rem; font-weight:800; }
 .pg--standards .rsec__head h2{ font-size:clamp(1.6rem, 5vw, 2.3rem); }
 
 /* ═══ 404 ═══ */
@@ -241,3 +248,9 @@
 /* product H1 carries the search phrase under the flavour name */
 .pg--product .buybox__kind{ display:block; margin-top:.35rem; font-family:var(--font-body); font-size:.78rem; font-weight:800;
   letter-spacing:.16em; text-transform:uppercase; color:var(--sindoor); }
+
+/* mobile tap targets: grow the touch area without moving anything */
+.pg .crumb a{ display:inline-block; padding:12px 0; margin:-12px 0; }
+.dk-link{ padding:12px 0; margin-bottom:-12px; }
+.pg--gifting .summary__opt{ padding:6px 0; }
+.pg--gifting .summary__opt input{ width:22px; height:22px; }
