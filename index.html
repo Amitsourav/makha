@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="store.css">
 <link rel="canonical" href="https://svasnacks.in/">
 
 <meta property="og:type" content="website">
@@ -33,462 +34,196 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 </head>
-<body>
+<body class="st">
 
-<!-- ═══════════ ANNOUNCE ═══════════ -->
-<div class="announce"><p>Complimentary shipping over ₹999 · Every order ships from this week's roast</p></div>
+<a class="skip" href="#main" style="position:absolute;left:-999px">Skip to content</a>
+<div class="announce"><p>Free shipping over ₹999 · Every order ships from this week's roast</p></div>
 
-<!-- ═══════════ NAV ═══════════ -->
-<header class="nav" id="nav">
-  <nav class="nav__inner" aria-label="Primary">
-    <a class="nav__brand" href="#top" aria-label="स्वsnacks home">
-      <span class="nav__brand-deva">स्व</span><span class="nav__brand-latin">snacks</span>
-    </a>
-    <ul class="nav__links">
-      <li><a href="collection.html">Collections</a></li>
-      <li><a href="#flavors">Flavours</a></li>
-      <li><a href="house-of-mithila.html">Our Story</a></li>
-      <li><a href="gifting.html">Gifting</a></li>
-    </ul>
-    <div class="nav__actions">
-      <a class="nav__cta" href="#flavors">Shop</a>
-      <button class="nav__cart" id="cartBtn" aria-label="Open cart">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-          <path d="M4.5 7.5h15l-1.2 12a1.5 1.5 0 0 1-1.5 1.35H7.2a1.5 1.5 0 0 1-1.5-1.35L4.5 7.5Z"/>
-          <path d="M8.5 7.5V6a3.5 3.5 0 0 1 7 0v1.5"/>
-        </svg>
-        <span class="nav__cart-count" id="cartCount">0</span>
-      </button>
+<!-- ═══════════ HEADER ═══════════ -->
+<header class="hdr" id="nav">
+  <div class="hdr__bar">
+    <div class="hdr__left">
+      <button class="hdr__icon hdr__burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+      <ul class="hdr__links">
+        <li><a href="collection.html">Shop all</a></li>
+        <li><a href="#shop">Makhana</a></li>
+        <li><a href="gifting.html">Gifting</a></li>
+        <li><a href="#subscribe">Standing order</a></li>
+        <li><a href="house-of-mithila.html">Our story</a></li>
+      </ul>
     </div>
-  </nav>
+    <a class="hdr__brand" href="index.html" aria-label="स्वsnacks home"><b>स्व</b>snacks</a>
+    <div class="hdr__right">
+      <a class="hdr__icon" href="collection.html" aria-label="Search the shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></a>
+      <a class="hdr__icon" href="gifting.html" aria-label="Gifting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="8.5" width="17" height="12" rx="1.5"/><path d="M2.5 8.5h19M12 8.5v12M12 8.5S10.5 4 8 4.5 7 8.5 12 8.5Zm0 0s1.5-4.5 4-4 1 4-4 4Z"/></svg></a>
+      <button class="hdr__icon nav__cart" id="cartBtn" aria-label="Open cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4.5 7.5h15l-1.2 12a1.5 1.5 0 0 1-1.5 1.35H7.2a1.5 1.5 0 0 1-1.5-1.35L4.5 7.5Z"/><path d="M8.5 7.5V6a3.5 3.5 0 0 1 7 0v1.5"/></svg><span class="nav__cart-count" id="cartCount" hidden>0</span></button>
+    </div>
+  </div>
 </header>
 
-<main id="top">
-
-<!-- ═══════════ HERO ═══════════ -->
-<section class="hero hero--shelf" id="hero">
-  <div class="hero__inner">
-   <div class="hero__copy">
-    <p class="eyebrow hero-rise">Mithila, Bihar · GI-tagged origin · Roasted weekly</p>
-    <h1 class="hero__title">
-      <span class="hero__line hero-rise d-1">Taste <em>first.</em></span>
-      <span class="hero__line hero-rise d-2">Better <em>ingredients.</em></span>
-      <span class="hero__line hero-rise d-3">Extraordinary <em>snacking.</em></span>
-    </h1>
-    <p class="hero__sub hero-rise d-4">Crafted from makhana, popcorn, millets and more — hand-graded, small-batch roasted, and unreasonable about both.</p>
-    <div class="hero__actions hero-rise d-5">
-      <a class="btn btn--dark" href="#flavors">Shop Collection</a>
-      <a class="btn btn--ghost" href="#why">Explore Our Story</a>
-    </div>
-    <div class="hero__proof hero-rise d-6">
-      <span class="stars">★★★★★</span><span>4.9 · 2,400+ reviews</span>
-      <span class="dot-div"></span><span>FSSAI certified</span>
-      <span class="dot-div"></span><span>No palm oil, ever</span>
-    </div>
-   </div>
-
-   <!-- Shelf I: the six volumes stand spine-out; one turns to face front.
-        Plain links without JS (shelf.js adds the turning). -->
-   <div class="shelf hero-rise d-6" id="shelf" role="group" aria-label="Shelf I — the six volumes" aria-describedby="shelfCaption">
-    <div class="shelf__stage" id="shelfStage">
-      <a class="vol" href="product.html?v=salt" data-no="01" data-price="349" data-mood="The quiet one. For evenings that need nothing added." data-aspect=".706" style="--fc:#E8DCC8">
-        <span class="vol__shadow" aria-hidden="true"></span>
-        <span class="vol__spine" aria-hidden="true"><b>No.01</b><i></i></span>
-        <img class="vol__front" src="assets/shelf/salt.webp" alt="Himalayan Salt &amp; A2 Ghee pouch" width="516" height="600" decoding="async">
-      </a>
-      <a class="vol" href="product.html?v=peri" data-no="02" data-price="349" data-mood="The loud one. Slow heat that earns its applause." data-aspect=".709" style="--fc:#B0501C">
-        <span class="vol__shadow" aria-hidden="true"></span>
-        <span class="vol__spine" aria-hidden="true"><b>No.02</b><i></i></span>
-        <img class="vol__front" src="assets/shelf/peri.webp" alt="Guntur Peri-Peri pouch" width="516" height="600" decoding="async">
-      </a>
-      <a class="vol" href="product.html?v=bbq" data-no="03" data-price="349" data-mood="The campfire one. Open fire, politely tinned." data-aspect=".706" style="--fc:#8A5A3C">
-        <span class="vol__shadow" aria-hidden="true"></span>
-        <span class="vol__spine" aria-hidden="true"><b>No.03</b><i></i></span>
-        <img class="vol__front" src="assets/shelf/bbq.webp" alt="Smoked Paprika BBQ pouch" width="516" height="600" decoding="async">
-      </a>
-      <a class="vol" href="product.html?v=cheese" data-no="04" data-price="379" data-mood="The dangerous one. Restraint sold separately." data-aspect=".806" style="--fc:#B98E4A">
-        <span class="vol__shadow" aria-hidden="true"></span>
-        <span class="vol__spine" aria-hidden="true"><b>No.04</b><i></i></span>
-        <img class="vol__front" src="assets/shelf/cheese.webp" alt="Amber Cheese &amp; Garlic pouch" width="516" height="600" decoding="async">
-      </a>
-      <a class="vol" href="product.html?v=choc" data-no="05" data-price="399" data-mood="The midnight one. Dessert, quietly redeemed." data-aspect=".792" style="--fc:#3B2A1E">
-        <span class="vol__shadow" aria-hidden="true"></span>
-        <span class="vol__spine" aria-hidden="true"><b>No.05</b><i></i></span>
-        <img class="vol__front" src="assets/shelf/choc.webp" alt="Dark Chocolate &amp; Sea Salt pouch" width="516" height="600" decoding="async">
-      </a>
-      <a class="vol" href="product.html?v=truffle" data-no="06" data-price="499" data-mood="The occasion one. Lives on desks, gets defended." data-aspect=".845" data-dark style="--fc:#2E2A26">
-        <span class="vol__shadow" aria-hidden="true"></span>
-        <span class="vol__spine" aria-hidden="true"><b>No.06</b><i></i></span>
-        <img class="vol__front" src="assets/shelf/truffle.webp" alt="Black Truffle &amp; Pepper pouch" width="516" height="600" decoding="async">
-      </a>
-      <span class="shelf__plank" aria-hidden="true"></span>
-    </div>
-    <p class="shelf__caption" id="shelfCaption" aria-live="polite"></p>
-   </div>
-  </div>
-  <div class="hero__stamp" aria-hidden="true">
-    <svg viewBox="0 0 120 120">
-      <defs><path id="stampPath" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
-      <text class="stamp__text"><textPath href="#stampPath">ROAST WEEK 29 · SMALL BATCH · MITHILA · TASTE FIRST ·&#160;</textPath></text>
-      <text x="60" y="73" text-anchor="middle" class="stamp__deva">स्व</text>
-    </svg>
-  </div>
-  <a class="hero__cue" href="#story" aria-label="Scroll to story"><span></span></a>
-</section>
-
-<!-- ═══════════ TICKER ═══════════ -->
-<div class="ticker" aria-hidden="true">
-  <div class="ticker__track">
-    <span>Roasted, never fried ✦ 6-suta lawa grade ✦ GI-tagged Mithila makhana ✦ No palm oil, ever ✦ Small batches, weekly ✦ Nitrogen-locked freshness ✦&nbsp;</span>
-    <span>Roasted, never fried ✦ 6-suta lawa grade ✦ GI-tagged Mithila makhana ✦ No palm oil, ever ✦ Small batches, weekly ✦ Nitrogen-locked freshness ✦&nbsp;</span>
-  </div>
+<!-- mobile menu -->
+<div class="mnav" id="mnav">
+  <div class="mnav__scrim"></div>
+  <nav class="mnav__panel" aria-label="Menu">
+    <div class="mnav__head"><a class="hdr__brand" href="index.html"><b>स्व</b>snacks</a><button class="hdr__icon" id="mnavClose" aria-label="Close menu">✕</button></div>
+    <ul class="mnav__list">
+      <li><a href="collection.html">Shop all <span>6 volumes</span></a></li>
+      <li><a href="#shop">Makhana <span>From ₹349</span></a></li>
+      <li><a href="#bundle">Tasting Library <span>Save ₹325</span></a></li>
+      <li><a href="gifting.html">Gifting <span>Corporate · Festive</span></a></li>
+      <li><a href="#subscribe">Standing order <span>15% off</span></a></li>
+      <li><a href="house-of-mithila.html">Our story</a></li>
+      <li><a href="standards.html">Our standards</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <div class="mnav__foot">Questions? <a href="mailto:namaste@svasnacks.in">namaste@svasnacks.in</a> — a human replies within a day.</div>
+  </nav>
 </div>
 
-<!-- ═══════════ SCROLL STORY ═══════════ -->
-<section class="story" id="story">
-  <div class="story__pin">
-    <div class="story__figures" aria-hidden="true">
-      <svg class="story__fig is-active" data-step="0" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid meet"><use href="#cmp-makhana"/></svg>
-      <svg class="story__fig" data-step="1" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid meet"><use href="#cmp-popcorn"/></svg>
-      <svg class="story__fig" data-step="2" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid meet"><use href="#cmp-puffs"/></svg>
-      <svg class="story__fig" data-step="3" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid meet"><use href="#cmp-millet"/></svg>
-    </div>
-    <div class="story__overlay">
-      <p class="story__eyebrow eyebrow">One standard, expanding</p>
-      <div class="story__words">
-        <div class="story__word is-active" data-step="0"><span class="story__no">01 <i>/ 04 · Shelf I · Open</i></span><h2>Makhana</h2><p>Where we begin. The lotus seed, graded like coffee, roasted like craft.</p></div>
-        <div class="story__word" data-step="1"><span class="story__no">02 <i>/ 04 · Shelf II · Arriving</i></span><h2>Popcorn</h2><p>Heirloom mushroom kernels, stone-ground seasoning. Coming soon.</p></div>
-        <div class="story__word" data-step="2"><span class="story__no">03 <i>/ 04 · Shelf III · Arriving</i></span><h2>Protein Puffs</h2><p>Puffed the slow way — never extruded into cardboard. Coming soon.</p></div>
-        <div class="story__word" data-step="3"><span class="story__no">04 <i>/ 04 · Shelf IV · Arriving</i></span><h2>Millet Crunch</h2><p>India's oldest grains, treated like its newest luxury. Coming soon.</p></div>
-      </div>
-      <ul class="story__proof">
-        <li>Hand-graded 24mm+ seeds</li>
-        <li>Roasted weekly, never warehoused</li>
-        <li>GI-tagged Mithila origin</li>
-      </ul>
-      <div class="story__ctas">
-        <a class="btn btn--cream" href="collection.html">Shop Makhana</a>
-        <a class="btn btn--outline" href="house-of-mithila.html">Our Story</a>
-      </div>
-      <div class="story__meter" aria-hidden="true">
-        <span class="story__idx" id="storyIdx">01</span><span class="story__bar"><i id="storyBar"></i></span><span>04</span>
-      </div>
-    </div>
+<!-- ═══════════ CATEGORY RAIL ═══════════ -->
+<nav class="rail" aria-label="Shop by format"><ul class="rail__list"><li><a href="collection.html"><span class="rail__img"><img src="assets/shelf/salt.webp" alt="" width="64" height="64" loading="lazy"></span><span class="rail__label">Makhana</span></a></li><li><a href="#shop"><span class="rail__img rail__img--cover"><img src="assets/salt-tin.webp" alt="" width="64" height="64" loading="lazy"></span><span class="rail__label">Tins</span></a></li><li><a href="#shop"><span class="rail__img rail__img--cover"><img src="assets/bbq-jar.webp" alt="" width="64" height="64" loading="lazy"></span><span class="rail__label">Glass jars</span></a></li><li><a href="#bundle"><span class="rail__img rail__img--cover"><img src="assets/gift-box.webp" alt="" width="64" height="64" loading="lazy"></span><span class="rail__label">Tasting Library</span></a></li><li><a href="gifting.html"><span class="rail__img rail__img--cover"><img src="assets/gift-box.webp" alt="" width="64" height="64" loading="lazy"></span><span class="rail__label">Gifting</span></a></li><li><a href="#subscribe"><span class="rail__img"><img src="assets/shelf/truffle.webp" alt="" width="64" height="64" loading="lazy"></span><span class="rail__label">Standing order</span></a></li><li><a href="#soon"><span class="rail__img"><img src="assets/pack-popcorn.webp" alt="" width="64" height="64" loading="lazy"></span><span class="rail__label">Popcorn<span class=rail__soon>Soon</span></span></a></li><li><a href="#soon"><span class="rail__img"><img src="assets/pack-protein-puffs.webp" alt="" width="64" height="64" loading="lazy"></span><span class="rail__label">Protein puffs<span class=rail__soon>Soon</span></span></a></li><li><a href="#soon"><span class="rail__img"><img src="assets/pack-millet.webp" alt="" width="64" height="64" loading="lazy"></span><span class="rail__label">Millet<span class=rail__soon>Soon</span></span></a></li></ul></nav>
+
+<main id="main">
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero2" aria-labelledby="heroTitle">
+  <p class="eyebrow hero2__eyebrow rise">Mithila, Bihar · GI-tagged makhana</p>
+  <p class="hero2__word rise" lang="hi" aria-hidden="true">मखाना</p>
+  <img class="hero2__pack rise r2" src="assets/shelf/salt.webp" alt="Himalayan Salt &amp; A2 Ghee pouch" width="516" height="600" fetchpriority="high">
+  <div class="hero2__lot rise r3"><i></i><span>This week's lot</span><b data-lot>Lot</b><span data-roasted>Roasted this week</span><span>Ships Friday</span></div>
+  <h1 class="rise r4" id="heroTitle">Hand-graded. Roasted this week.</h1>
+  <p class="hero2__sub rise r4">The largest seeds from the ponds of Mithila, roasted in small batches and shipped from this week's lot — never warehoused.</p>
+  <div class="hero2__cta rise r5">
+    <a class="btn btn--dark" href="#shop">Shop the six volumes</a>
+    <a class="btn btn--ghost" href="gifting.html">Send a gift</a>
   </div>
 </section>
 
-<!-- ═══════════ WHY WE EXIST ═══════════ -->
-<section class="why" id="why">
-  <div class="container">
-    <div class="why__grid">
-      <div class="why__copy">
-        <p class="eyebrow eyebrow--copper reveal">Why we exist</p>
-        <div class="why__editorial" id="whyText">
-          <p class="why__line">We never started with health.</p>
-          <p class="why__line">We started with <em>taste.</em></p>
-          <p class="why__line">Then we chose ingredients <em>worthy</em> of it.</p>
-        </div>
-        <div class="why__footnote reveal">
-          <p>Hand-graded 24mm lotus seeds. A2 ghee, never palm oil. Seasonings you can pronounce in one breath. Health was never the pitch — it is simply what honesty tastes like.</p>
-          <a class="link-arrow" href="#flavors">Taste the difference →</a>
-        </div>
-      </div>
-      <figure class="why__figure reveal d-1">
-        <img src="assets/why-seed-journey.webp" alt="The journey of makhana — lotus seed pod, raw green seeds, and roasted popped makhana on travertine stone" loading="lazy" width="1619" height="971">
-        <figcaption>Pod · seed · roast — the whole journey, one stone.</figcaption>
-      </figure>
-    </div>
-    <div class="rootline reveal" aria-label="The name is the philosophy">
-      <p class="rootline__intro">In Sanskrit, <span class="deva">स्व</span> means one's own self — the root of every word we hold ourselves to:</p>
-      <div class="rootline__words">
-        <span><em class="deva">स्व</em>ad <i>— taste</i></span>
-        <span><em class="deva">स्व</em>asth <i>— health</i></span>
-        <span><em class="deva">स्व</em>deshi <i>— our own soil</i></span>
-      </div>
-    </div>
-  </div>
-</section>
+<!-- ═══════════ TRUST ═══════════ -->
+<section class="trust" aria-label="Our standards"><ul class="trust__grid"><li><span class="trust__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3c-2.5 3.5-6 5.5-6 10a6 6 0 0 0 12 0c0-4.5-3.5-6.5-6-10Z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></svg></span><span>Roasted, never fried<small>In A2 ghee or cold-pressed oil</small></span></li><li><span class="trust__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span>GI-tagged Mithila<small>From the ponds of Bihar</small></span></li><li><span class="trust__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg></span><span>No palm oil, ever<small>No maltodextrin, no MSG</small></span></li><li><span class="trust__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg></span><span>Hand-graded 6-suta<small>Only the largest seeds</small></span></li></ul></section>
 
-<!-- ═══════════ COLLECTIONS ═══════════ -->
-<section class="collections" id="collections">
-  <div class="container">
-    <div class="section-head">
+<!-- ═══════════ SHOP ═══════════ -->
+<section class="st-sec" id="shop" aria-labelledby="shopTitle">
+  <div class="st-wrap">
+    <div class="st-head">
+      <div><span class="eyebrow">Shelf I · Makhana</span><h2 id="shopTitle">Six moods. <em>One</em> seed.</h2></div>
+      <a class="st-more" href="collection.html">View all</a>
+    </div>
+    <div class="chips" role="group" aria-label="Filter by mood">
+      <button class="chip" type="button" data-mood="all" aria-pressed="true">All six</button>
+      <button class="chip" type="button" data-mood="chai" aria-pressed="false">Chai time</button>
+      <button class="chip" type="button" data-mood="movie" aria-pressed="false">Movie night</button>
+      <button class="chip" type="button" data-mood="desk" aria-pressed="false">Desk drawer</button>
+      <button class="chip" type="button" data-mood="sweet" aria-pressed="false">After dinner</button>
+    </div>
+    <div class="grid" id="grid"></div>
+
+    <aside class="bundle rv-in" id="bundle">
       <div>
-        <p class="eyebrow eyebrow--copper reveal">The collections</p>
-        <h2 class="section-title reveal d-1">Built like a <em>library.</em></h2>
+        <span class="eyebrow" style="color:var(--copper-2)">The Tasting Library</span>
+        <h3>All six volumes, boxed.</h3>
+        <p>Every flavour in an 80g tin, spine-out in a letterpressed box. The easiest way to find your favourite.</p>
       </div>
-      <p class="section-note reveal d-2">Every format shares one standard: this week's roast, graded by hand, sealed under nitrogen.</p>
-    </div>
-    <div class="collections__grid">
-      <a class="colcard colcard--wide reveal" href="collection.html">
-        <div class="colcard__art colcard__art--tins" aria-hidden="true">
-          <img class="mini-pouch mp-1" src="assets/salt-tin.webp" alt="" loading="lazy" width="1226" height="1220">
-          <img class="mini-pouch mp-2" src="assets/salt-pouch.webp" alt="" loading="lazy" width="884" height="1230">
-          <img class="mini-pouch mp-3" src="assets/salt-jar.webp" alt="" loading="lazy" width="747" height="1214">
-        </div>
-        <div class="colcard__meta">
-          <h3>The Makhana Collection</h3>
-          <p>Six flavours. One grading standard. From ₹349.</p>
-          <span class="colcard__cta">Shop now →</span>
-        </div>
-      </a>
-      <a class="colcard reveal d-1" href="#packaging">
-        <div class="colcard__art" aria-hidden="true"><img class="colcard__jar" src="assets/salt-jar.webp" alt="" loading="lazy" width="747" height="1214"></div>
-        <div class="colcard__meta">
-          <h3>Premium Jars</h3>
-          <p>Glass ritual jars &amp; everyday jars.</p>
-          <span class="colcard__cta">Discover →</span>
-        </div>
-      </a>
-      <a class="colcard reveal d-2" href="#gifting">
-        <div class="colcard__art" aria-hidden="true"><img class="colcard__gift colcard__gift--photo" src="assets/gift-box.webp" alt="" loading="lazy" width="1340" height="1174"></div>
-        <div class="colcard__meta">
-          <h3>The Gift Collection</h3>
-          <p>Letterpressed boxes that replace mithai.</p>
-          <span class="colcard__cta">Explore →</span>
-        </div>
-      </a>
-      <div class="colcard colcard--soon reveal d-3">
-        <div class="colcard__art" aria-hidden="true"><img class="colcard__soon-photo" src="assets/shelf-popcorn-puffs.webp" alt="" loading="lazy" width="1402" height="1122"></div>
-        <div class="colcard__meta">
-          <h3>Popcorn &amp; Protein Puffs</h3>
-          <p>The library grows. Two shelves arriving soon.</p>
-          <span class="colcard__badge">Coming soon</span>
-        </div>
+      <div class="bundle__packs" aria-hidden="true">
+        <img src="assets/shelf/salt.webp" alt="" width="516" height="600" loading="lazy"><img src="assets/shelf/peri.webp" alt="" width="516" height="600" loading="lazy"><img src="assets/shelf/bbq.webp" alt="" width="516" height="600" loading="lazy"><img src="assets/shelf/cheese.webp" alt="" width="516" height="600" loading="lazy"><img src="assets/shelf/choc.webp" alt="" width="516" height="600" loading="lazy"><img src="assets/shelf/truffle.webp" alt="" width="516" height="600" loading="lazy">
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════ FLAVOR EXPERIENCE ═══════════ -->
-<section class="flavors" id="flavors">
-  <div class="container">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow eyebrow--copper reveal">Shelf I — The Makhana Library</p>
-        <h2 class="section-title reveal d-1">Six moods. <em>One</em> seed.</h2>
-      </div>
-      <div class="section-note reveal d-2">
-        <p>80g tins from this week's roast. Free shipping over ₹999.</p>
-        <p class="roast-line"><span class="pulse"></span>Roast No. 29 ships Friday</p>
-      </div>
-    </div>
-    <div class="flavors__grid">
-
-      <article class="fcard reveal" data-tilt style="--fc:#E8DCC8; --ft:#2C1D18">
-        <a class="fcard__link" href="product.html?v=salt" aria-label="Himalayan Salt & A2 Ghee — view product"></a>
-        <span class="fcard__tag">Best seller</span>
-        <div class="fcard__spark" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-        <div class="fcard__visual"><img class="pouch pouch--photo" src="assets/salt-pouch.webp" alt="Himalayan Salt &amp; A2 Ghee pouch" loading="lazy" width="884" height="1230"></div>
-        <p class="fcard__index">Vol. No.01 · Warm Ivory</p>
-        <h3>Himalayan Salt &amp; A2 Ghee</h3>
-        <p class="fcard__mood">The quiet one. For evenings that need nothing added.</p>
-        <p class="fcard__rating">★★★★★ <span>4.9 · 812</span></p>
-        <div class="fcard__row">
-          <p class="fcard__price">₹349</p>
-          <button class="btn-add" data-name="Himalayan Salt & A2 Ghee" data-price="349">Add to cart</button>
-        </div>
-      </article>
-
-      <article class="fcard reveal d-1" data-tilt style="--fc:#B0501C; --ft:#F8F4EE">
-        <a class="fcard__link" href="product.html?v=peri" aria-label="Guntur Peri-Peri — view product"></a>
-        <div class="fcard__spark" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-        <div class="fcard__visual fcard__visual--scene"><img class="pouch pouch--scene" src="assets/peri-pouch.webp" alt="Guntur Peri-Peri pouch" loading="lazy" width="1254" height="1254"></div>
-        <p class="fcard__index">Vol. No.02 · Burnt Orange</p>
-        <h3>Guntur Peri-Peri</h3>
-        <p class="fcard__mood">The loud one. Slow heat that earns its applause.</p>
-        <p class="fcard__rating">★★★★★ <span>4.8 · 623</span></p>
-        <div class="fcard__row">
-          <p class="fcard__price">₹349</p>
-          <button class="btn-add" data-name="Guntur Peri-Peri" data-price="349">Add to cart</button>
-        </div>
-      </article>
-
-      <article class="fcard reveal d-2" data-tilt style="--fc:#8A5A3C; --ft:#F8F4EE">
-        <a class="fcard__link" href="product.html?v=bbq" aria-label="Smoked Paprika BBQ — view product"></a>
-        <div class="fcard__spark" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-        <div class="fcard__visual fcard__visual--scene"><img class="pouch pouch--scene" src="assets/bbq-pouch.webp" alt="Smoked Paprika BBQ pouch" loading="lazy" width="1254" height="1254"></div>
-        <p class="fcard__index">Vol. No.03 · Smoked Copper</p>
-        <h3>Smoked Paprika BBQ</h3>
-        <p class="fcard__mood">The campfire one. Open fire, politely tinned.</p>
-        <p class="fcard__rating">★★★★★ <span>4.8 · 291</span></p>
-        <div class="fcard__row">
-          <p class="fcard__price">₹349</p>
-          <button class="btn-add" data-name="Smoked Paprika BBQ" data-price="349">Add to cart</button>
-        </div>
-      </article>
-
-      <article class="fcard reveal" data-tilt style="--fc:#B98E4A; --ft:#2C1D18">
-        <a class="fcard__link" href="product.html?v=cheese" aria-label="Amber Cheese & Garlic — view product"></a>
-        <div class="fcard__spark" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-        <div class="fcard__visual fcard__visual--scene"><img class="pouch pouch--scene" src="assets/cheese-pouch.webp" alt="Amber Cheese &amp; Garlic pouch" loading="lazy" width="1536" height="1024"></div>
-        <p class="fcard__index">Vol. No.04 · Muted Gold</p>
-        <h3>Amber Cheese &amp; Garlic</h3>
-        <p class="fcard__mood">The dangerous one. Restraint sold separately.</p>
-        <p class="fcard__rating">★★★★★ <span>4.7 · 355</span></p>
-        <div class="fcard__row">
-          <p class="fcard__price">₹379</p>
-          <button class="btn-add" data-name="Amber Cheese & Garlic" data-price="379">Add to cart</button>
-        </div>
-      </article>
-
-      <article class="fcard reveal d-1" data-tilt style="--fc:#3B2A1E; --ft:#F8F4EE">
-        <a class="fcard__link" href="product.html?v=choc" aria-label="Dark Chocolate & Sea Salt — view product"></a>
-        <div class="fcard__spark" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-        <div class="fcard__visual fcard__visual--scene"><img class="pouch pouch--scene" src="assets/choc-pouch.webp" alt="Dark Chocolate &amp; Sea Salt pouch" loading="lazy" width="1402" height="1122"></div>
-        <p class="fcard__index">Vol. No.05 · Deep Cocoa</p>
-        <h3>Dark Chocolate &amp; Sea Salt</h3>
-        <p class="fcard__mood">The midnight one. Dessert, quietly redeemed.</p>
-        <p class="fcard__rating">★★★★★ <span>4.9 · 502</span></p>
-        <div class="fcard__row">
-          <p class="fcard__price">₹399</p>
-          <button class="btn-add" data-name="Dark Chocolate & Sea Salt" data-price="399">Add to cart</button>
-        </div>
-      </article>
-
-      <article class="fcard reveal d-2" data-tilt style="--fc:#2E2A26; --ft:#F8F4EE">
-        <a class="fcard__link" href="product.html?v=truffle" aria-label="Black Truffle & Pepper — view product"></a>
-        <span class="fcard__tag fcard__tag--dark">Flagship</span>
-        <div class="fcard__spark" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-        <div class="fcard__visual fcard__visual--scene"><img class="pouch pouch--scene" src="assets/truffle-pouch.webp" alt="Black Truffle &amp; Pepper pouch" loading="lazy" width="1536" height="1024"></div>
-        <p class="fcard__index">Vol. No.06 · Charcoal</p>
-        <h3>Black Truffle &amp; Pepper</h3>
-        <p class="fcard__mood">The occasion one. Lives on desks, gets defended.</p>
-        <p class="fcard__rating">★★★★★ <span>4.9 · 418</span></p>
-        <div class="fcard__row">
-          <p class="fcard__price">₹499</p>
-          <button class="btn-add" data-name="Black Truffle & Pepper" data-price="499">Add to cart</button>
-        </div>
-      </article>
-    </div>
-
-    <aside class="tasting reveal">
-      <div>
-        <p class="eyebrow eyebrow--copper">The Tasting Library</p>
-        <h3>All six tins, boxed for gifting.</h3>
-        <p>Every flavour, spine-out in a letterpressed box. Save ₹325.</p>
-      </div>
-      <div class="tasting__buy">
-        <p class="tasting__price"><s>₹2,324</s> ₹1,999</p>
-        <button class="btn btn--dark btn-add" data-name="The Tasting Library" data-price="1999">Add the set</button>
+      <div class="bundle__buy">
+        <div><p class="bundle__price"><s>₹2,324</s>₹1,999</p><p class="bundle__save">You save ₹325 vs six tins</p></div>
+        <button class="btn btn--cream" type="button" data-add="The Tasting Library" data-price="1999">Add the set</button>
       </div>
     </aside>
   </div>
 </section>
 
-<!-- ═══════════ PACKAGING SHOWCASE ═══════════ -->
-<section class="packaging" id="packaging">
-  <div class="container">
-    <div class="section-head section-head--center">
-      <p class="eyebrow reveal">The vessels</p>
-      <h2 class="section-title section-title--cream reveal d-1">Made to be left <em>on the table.</em></h2>
-    </div>
-    <div class="packaging__grid">
-      <figure class="vessel reveal" data-tilt>
-        <div class="vessel__stage"><img class="vessel__svg vessel__photo" src="assets/peri-pouch-cut.webp" alt="Guntur Peri-Peri pouch" loading="lazy" width="1252" height="1108"></div>
-        <figcaption>
-          <h3>The Pouch</h3>
-          <p>Soft-touch matte, roast-stamped by hand, volume numbered. The everyday format.</p>
-        </figcaption>
-      </figure>
-      <figure class="vessel reveal d-1" data-tilt>
-        <div class="vessel__stage"><img class="vessel__svg vessel__photo" src="assets/bbq-jar.webp" alt="Glass jar of makhana" loading="lazy" width="1024" height="1024"></div>
-        <figcaption>
-          <h3>The Glass Jar</h3>
-          <p>Clear flint glass, 35% belly band, printed lid-top. The grade is the front.</p>
-        </figcaption>
-      </figure>
-      <figure class="vessel reveal d-2" data-tilt>
-        <div class="vessel__stage"><img class="vessel__svg vessel__photo" src="assets/salt-tin.webp" alt="Everyday tin of makhana" loading="lazy" width="1226" height="1220"></div>
-        <figcaption>
-          <h3>The Tin</h3>
-          <p>Powder-coated steel, printed lid, 80g of this week's roast. The gifting-shelf regular.</p>
-        </figcaption>
-      </figure>
-    </div>
-    <p class="packaging__note reveal">The jars arrive with the winter roast — <a href="#newsForm">first taste goes to the letter</a>.</p>
-  </div>
-</section>
-
 <!-- ═══════════ GIFTING ═══════════ -->
-<section class="gifting" id="gifting">
-  <div class="container gifting__inner">
-    <div class="gifting__copy">
-      <p class="eyebrow eyebrow--copper reveal">Festive &amp; corporate gifting</p>
-      <h2 class="section-title reveal d-1">The gift that <em>replaces</em> mithai.</h2>
-      <p class="gifting__sub reveal d-2">Letterpressed boxes, tins arranged spine-out like first editions, and a provenance card naming the pond your seeds came from. For Diwali, weddings, and boardrooms that notice details.</p>
-      <ul class="gifting__list">
-        <li class="reveal d-2"><strong>Corporate gifting</strong> — branded cards, GST invoicing, doorstep delivery across India.</li>
-        <li class="reveal d-3"><strong>Festival editions</strong> — copper-foil geometry, no clichés, sindoor ribbon pull.</li>
-        <li class="reveal d-4"><strong>The Tasting Library</strong> — six tins, ₹1,999. The expected gift, upgraded.</li>
-      </ul>
-      <a class="btn btn--dark reveal d-5" href="gifting.html">Plan a gift order</a>
+<section class="st-sec gift-sec" id="gifting" aria-labelledby="giftTitle">
+  <div class="st-wrap">
+    <div class="st-head">
+      <div><span class="eyebrow">Gifting</span><h2 id="giftTitle">The gift that <em>replaces</em> mithai.</h2></div>
+      <a class="st-more" href="gifting.html">All gifting</a>
     </div>
-    <div class="gifting__visual reveal d-2" aria-hidden="true">
-      <figure class="giftbox giftbox--photo" id="giftbox">
-        <img src="assets/gift-box.webp" alt="स्वsnacks gift box — three makhana jars in a letterpressed box" loading="lazy" width="1340" height="1174">
-      </figure>
+    <div class="occ rv-in">
+      <a href="gifting.html#festive"><img src="assets/gift-box.webp" alt="" width="1340" height="1174" loading="lazy"><div class="occ__txt"><h3>Festive</h3><p>Diwali, Rakhi, New Year</p></div></a>
+      <a href="gifting.html#corporate"><img src="assets/truffle-tin.webp" alt="" width="1226" height="1220" loading="lazy"><div class="occ__txt"><h3>Corporate</h3><p>Branded cards, GST invoice</p></div></a>
+      <a href="gifting.html#wedding"><img src="assets/salt-jar.webp" alt="" width="747" height="1214" loading="lazy"><div class="occ__txt"><h3>Weddings</h3><p>Shagun boxes, guest favours</p></div></a>
+      <a href="gifting.html"><img src="assets/choc-tin.webp" alt="" width="1226" height="1220" loading="lazy"><div class="occ__txt"><h3>Just because</h3><p>Thank-yous and housewarmings</p></div></a>
     </div>
+    <div class="gift-cta"><a class="btn btn--dark" href="gifting.html">Plan a gift order</a><span>Bulk orders from 10 boxes · doorstep delivery across India</span></div>
   </div>
 </section>
 
-<!-- ═══════════ SOCIAL PROOF ═══════════ -->
-<section class="social" id="social">
-  <div class="container">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow eyebrow--copper reveal">In good company</p>
-        <h2 class="section-title reveal d-1">2,400 tins reviewed. <em>4.9</em> kept.</h2>
-      </div>
-    </div>
-    <div class="social__grid">
-      <figure class="vcard reveal" style="--vc:#3B2A1E">
-        <button class="vcard__play" aria-label="Play video review (demo placeholder)"><span></span></button>
-        <blockquote>"The truffle tin lives on my desk and gets defended like office property."</blockquote>
-        <figcaption>Aditi R. · Bengaluru</figcaption>
-      </figure>
-      <figure class="vcard reveal d-1" style="--vc:#8A5A3C">
-        <button class="vcard__play" aria-label="Play video review (demo placeholder)"><span></span></button>
-        <blockquote>"Enormous, uniformly crisp, and the tin keeps them that way. Worth every rupee."</blockquote>
-        <figcaption>Kabir M. · Gurgaon</figcaption>
-      </figure>
-      <figure class="vcard reveal d-2" style="--vc:#B0501C">
-        <button class="vcard__play" aria-label="Play video review (demo placeholder)"><span></span></button>
-        <blockquote>"Sent the Tasting Library instead of mithai. I have created an annual obligation."</blockquote>
-        <figcaption>Meera S. · Mumbai</figcaption>
-      </figure>
-    </div>
-    <div class="trustbar reveal">
-      <span>30-day taste guarantee</span><span>FSSAI certified</span><span>GI-tagged origin</span><span>45-day freshness window</span>
+<!-- ═══════════ ORIGIN ═══════════ -->
+<section class="st-sec" id="story" aria-labelledby="originTitle">
+  <div class="st-wrap origin">
+    <figure><img src="assets/why-seed-journey.webp" alt="The journey of makhana — seed pod, raw seeds and popped makhana on stone" width="1619" height="971" loading="lazy"></figure>
+    <div class="rv-in">
+      <span class="eyebrow">From the ponds of Mithila</span>
+      <h2 id="originTitle">We started with <em>taste.</em> Then chose ingredients worthy of it.</h2>
+      <p>Makhana grows in the ponds of Darbhanga and Madhubani. We buy the largest grade, roast it in small batches every week, and season it with things you can pronounce in one breath.</p>
+      <ul class="origin__facts">
+        <li><b>GI</b>Mithila Makhana, tagged 2022</li>
+        <li><b>6-suta</b>The largest sieve grade</li>
+        <li><b>Weekly</b>Roasted Tuesday, ships Friday</li>
+      </ul>
+      <a class="btn btn--ghost" href="house-of-mithila.html">Read our story</a>
     </div>
   </div>
 </section>
 
 <!-- ═══════════ STANDING ORDER ═══════════ -->
-<section class="subscribe" id="subscribe">
-  <div class="container subscribe__inner">
-    <div>
-      <p class="eyebrow eyebrow--copper reveal">The standing order</p>
-      <h2 class="section-title section-title--cream reveal d-1">Never reach the bottom <em>unprepared.</em></h2>
-      <p class="subscribe__sub reveal d-2">A monthly delivery from that week's roast. 15% off, always. Pause, swap or cancel in two taps.</p>
+<section class="st-sec" id="subscribe" style="padding-top:0" aria-labelledby="subTitle">
+  <div class="st-wrap">
+    <div class="standing rv-in">
+      <div>
+        <span class="eyebrow" style="color:var(--cream)">The standing order</span>
+        <h2 id="subTitle">Never reach the bottom of the tin.</h2>
+        <p>A monthly delivery from that week's roast, 15% off every time.</p>
+        <ul style="margin-top:.8rem"><li>Pause or swap anytime</li><li>Cancel in two taps</li><li>Free shipping</li></ul>
+      </div>
+      <a class="btn btn--cream" href="collection.html">Start a standing order</a>
     </div>
-    <a class="btn btn--cream reveal d-2" href="#flavors">Build your standing order</a>
+  </div>
+</section>
+
+<!-- ═══════════ COMING SOON ═══════════ -->
+<section class="st-sec" id="soon" style="padding-top:0" aria-labelledby="soonTitle">
+  <div class="st-wrap">
+    <div class="st-head"><div><span class="eyebrow">The library grows</span><h2 id="soonTitle">Three shelves <em>arriving.</em></h2></div></div>
+    <div class="soon rv-in">
+      <article><img src="assets/pack-popcorn.webp" alt="" width="1536" height="1024" loading="lazy"><div><h3>Popcorn</h3><p>Heirloom mushroom kernels, stone-ground seasoning.</p><span>Shelf II · Arriving</span></div></article>
+      <article><img src="assets/pack-protein-puffs.webp" alt="" width="1536" height="1024" loading="lazy"><div><h3>Protein puffs</h3><p>Puffed the slow way — never extruded.</p><span>Shelf III · Arriving</span></div></article>
+      <article><img src="assets/pack-millet.webp" alt="" width="1536" height="1024" loading="lazy"><div><h3>Millet crunch</h3><p>Ragi and jowar, India's oldest grains.</p><span>Shelf IV · Arriving</span></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ REVIEWS ═══════════ -->
+<section class="st-sec" id="reviews" style="padding-top:0" aria-labelledby="rvTitle">
+  <div class="st-wrap">
+    <div class="st-head"><div><span class="eyebrow">In good company</span><h2 id="rvTitle">What people <em>say.</em></h2></div></div>
+    <div class="rv rv-in">
+      <figure><blockquote>"The truffle tin lives on my desk and gets defended like office property."</blockquote><figcaption><b>Aditi R. · Bengaluru</b><span>No.06</span></figcaption></figure>
+      <figure><blockquote>"Enormous, uniformly crisp, and the tin keeps them that way. Worth every rupee."</blockquote><figcaption><b>Kabir M. · Gurgaon</b><span>No.01</span></figcaption></figure>
+      <figure><blockquote>"Sent the Tasting Library instead of mithai. I have created an annual obligation."</blockquote><figcaption><b>Meera S. · Mumbai</b><span>Gift</span></figcaption></figure>
+    </div>
   </div>
 </section>
 
 <!-- ═══════════ FAQ ═══════════ -->
-<section class="faq" id="faq">
-  <div class="container faq__inner">
-    <div class="faq__head">
-      <p class="eyebrow eyebrow--copper reveal">Questions, answered</p>
-      <h2 class="section-title reveal d-1">The fine print, in <em>plain</em> ink.</h2>
-      <p class="faq__note reveal d-2">Anything else — <a href="mailto:namaste@svasnacks.in">namaste@svasnacks.in</a>. A human replies within a day.</p>
+<section class="st-sec" id="faq" style="padding-top:0" aria-labelledby="faqTitle">
+  <div class="st-wrap faq2">
+    <div>
+      <span class="eyebrow">Questions, answered</span>
+      <h2 id="faqTitle">The fine print, in plain ink.</h2>
+      <p class="note">Anything else — <a href="mailto:namaste@svasnacks.in">namaste@svasnacks.in</a>. A human replies within a day.</p>
     </div>
-    <div class="faq__list">
-      <details class="faq__item reveal"><summary>Why is स्वsnacks more expensive than supermarket makhana?</summary><p>You are paying for the top 7% of the harvest — 6-suta lawa grade, hand-popped, roasted in A2 ghee, tinned under nitrogen the same day. Commodity packets are a mixed sack, months old by the time they reach a shelf.</p></details>
-      <details class="faq__item reveal d-1"><summary>How fresh is my order when it arrives?</summary><p>Every order ships from the current week's roast — never warehouse stock. The roast date is stamped on the base, and crispness holds 45 days after opening if resealed.</p></details>
-      <details class="faq__item reveal d-2"><summary>What exactly is inside?</summary><p>Lotus seeds, a named roasting fat, and seasonings you can pronounce. No palm oil, no maltodextrin, no "nature-identical" anything. Ever.</p></details>
-      <details class="faq__item reveal d-3"><summary>What if I don't love it?</summary><p>Tell us within 30 days and your first order is refunded in full — no return shipping, no questionnaire. Fewer than 1 in 200 customers ever ask.</p></details>
+    <div class="qa">
+      <details><summary>Why does it cost more than supermarket makhana?</summary><p>You are paying for the largest grade of the harvest (6-suta), roasted in A2 ghee or cold-pressed oil and packed the same week. Commodity packets are a mixed sack, often months old by the time they reach a shelf.</p></details>
+      <details><summary>How fresh is my order?</summary><p>Every order ships from the current week's roast — never warehouse stock. The roast date is printed on the base of every tin, jar and pouch.</p></details>
+      <details><summary>Tin, jar or pouch — which should I buy?</summary><p>The 80g tin is the everyday size and the best way to try a flavour. The 150g glass jar is made to stay on the table. The 200g pouch is the best value per 100g for the flavour you already love.</p></details>
+      <details><summary>What exactly is inside?</summary><p>Makhana, a named roasting fat, and seasonings you can pronounce. No palm oil, no maltodextrin, no "nature-identical" anything.</p></details>
+      <details><summary>Do you deliver across India?</summary><p>Yes, to every serviceable PIN code. Orders over ₹999 ship free.</p></details>
+      <details><summary>What if I don't love it?</summary><p>Tell us within 30 days and your first order is refunded in full — no return shipping, no questionnaire.</p></details>
     </div>
   </div>
 </section>
@@ -501,7 +236,7 @@
     <div class="footer__top">
       <div class="footer__news">
         <h2>First taste of every new roast.</h2>
-        <p>Seasonal flavours, pond stories, early access. One email a month, written by a person.</p>
+        <p>New flavours, pond stories and early access. One email a month, written by a person.</p>
         <form class="footer__form" id="newsForm">
           <input type="email" placeholder="you@example.com" aria-label="Email address" required>
           <button type="submit" class="btn btn--cream">Subscribe</button>
@@ -509,25 +244,17 @@
         <p class="footer__form-done" id="newsDone">Welcome in. Your first letter arrives with the next roast.</p>
       </div>
       <nav class="footer__cols" aria-label="Footer">
-        <div>
-          <p class="footer__col-title">Shop</p>
-          <a href="#flavors">The Collection</a><a href="#flavors">Tasting Library</a><a href="#subscribe">Standing Order</a><a href="#gifting">Gifting</a>
-        </div>
-        <div>
-          <p class="footer__col-title">House</p>
-          <a href="house-of-mithila.html">The House of Mithila</a><a href="standards.html">Our Standards</a><a href="#why">Why we exist</a><a href="#packaging">The vessels</a><a href="#faq">FAQ</a>
-        </div>
-        <div>
-          <p class="footer__col-title">Reach us</p>
-          <a href="mailto:namaste@svasnacks.in">namaste@svasnacks.in</a><a href="#">Instagram</a><a href="#">WhatsApp concierge</a>
-        </div>
+        <div><p class="footer__col-title">Shop</p><a href="collection.html">All makhana</a><a href="#bundle">Tasting Library</a><a href="#subscribe">Standing order</a><a href="gifting.html">Gifting</a><a href="gifting.html#corporate">Corporate orders</a></div>
+        <div><p class="footer__col-title">House</p><a href="house-of-mithila.html">Our story</a><a href="standards.html">Our standards</a><a href="#faq">FAQ</a></div>
+        <div><p class="footer__col-title">Help</p><a href="mailto:namaste@svasnacks.in">namaste@svasnacks.in</a><a href="#">WhatsApp</a><a href="#">Instagram</a><a href="#">Shipping &amp; returns</a></div>
       </nav>
     </div>
+    <div class="ft-trust"><span>30-day taste guarantee</span><span>FSSAI certified</span><span>GI-tagged origin</span><span>Secure checkout</span></div>
     <div class="footer__mark" aria-hidden="true"><span class="deva">स्व</span>snacks</div>
     <p class="footer__descriptor">Makhana House of Mithila</p>
     <div class="footer__base">
       <p>© 2026 स्वsnacks · Crafted in Mithila, enjoyed everywhere</p>
-      <p>FSSAI Lic. 10424999000123 · GI-tagged Mithila Makhana · Made with pride in Bihar, India</p>
+      <p>FSSAI Lic. 10424999000123 · Made with pride in Bihar, India</p>
     </div>
   </div>
 </footer>
@@ -535,7 +262,7 @@
 <!-- ═══════════ CART ═══════════ -->
 <div class="cart-scrim" id="cartScrim"></div>
 <aside class="cart" id="cart" aria-label="Shopping cart">
-  <div class="cart__head"><h2>Your tins</h2><button class="cart__close" id="cartClose" aria-label="Close cart">✕</button></div>
+  <div class="cart__head"><h2>Your cart</h2><button class="cart__close" id="cartClose" aria-label="Close cart">✕</button></div>
   <div class="cart__body" id="cartBody"><p class="cart__empty">Your cart is empty — for now.</p></div>
   <div class="cart__foot">
     <div class="cart__ship" id="cartShip">Free shipping unlocks at ₹999</div>
@@ -546,205 +273,7 @@
 </aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<!-- ═══════════ SVG DEFS ═══════════ -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <linearGradient id="lidMetal" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#8C6844"/><stop offset=".5" stop-color="#C9A578"/><stop offset="1" stop-color="#8C6844"/>
-    </linearGradient>
-    <linearGradient id="bodyShade" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#000" stop-opacity=".25"/><stop offset=".2" stop-color="#000" stop-opacity="0"/>
-      <stop offset=".55" stop-color="#fff" stop-opacity=".16"/><stop offset=".85" stop-color="#000" stop-opacity="0"/>
-      <stop offset="1" stop-color="#000" stop-opacity=".28"/>
-    </linearGradient>
-
-    <!-- Shelf I pouch chassis — locked packaging system v1.1 -->
-    <g id="pouch-card">
-      <ellipse cx="100" cy="284" rx="66" ry="7" fill="#2C1D18" opacity=".14"/>
-      <path d="M42 40 Q38 26 50 26 L150 26 Q162 26 158 40 L164 258 Q165 278 144 278 L56 278 Q35 278 36 258 Z" fill="#2C1D18"/>
-      <path d="M42 40 Q38 26 50 26 L150 26 Q162 26 158 40 L164 258 Q165 278 144 278 L56 278 Q35 278 36 258 Z" fill="url(#bodyShade)" opacity=".5"/>
-      <rect x="46" y="32" width="108" height="8" rx="3" fill="#4A362B"/>
-      <circle cx="100" cy="66" r="17" fill="none" stroke="#A97C50" stroke-width="1"/>
-      <text x="100" y="71" text-anchor="middle" class="pc-seal">स्व</text>
-      <rect x="52" y="96" width="96" height="118" rx="5" fill="#F8F4EE"/>
-      <g fill="none" stroke="#2C1D18" stroke-width="1.5" transform="translate(100,112)">
-        <circle r="6.5"/><path d="M-4 -2 a6.5 6.5 0 0 1 8 0"/><circle cx="8" cy="-6" r="2.2"/>
-      </g>
-      <text x="100" y="140" text-anchor="middle" class="pc-cat">MAKHANA</text>
-      <line x1="72" y1="168" x2="128" y2="168" stroke="#2C1D18" stroke-width=".6" opacity=".3"/>
-      <text x="100" y="182" text-anchor="middle" class="pc-grade" textLength="94" lengthAdjust="spacingAndGlyphs">ROASTED LOTUS SEED · 24MM+</text>
-      <rect x="66" y="222" width="68" height="16" rx="2" fill="none" stroke="#B0501C" stroke-width=".9" stroke-dasharray="2 1.6"/>
-      <text x="100" y="232.5" text-anchor="middle" class="pc-stamp">ROAST WK 29</text>
-      <text x="24" y="200" class="pc-edge" transform="rotate(-90 24 200)">SHELF I</text>
-    </g>
-    <g id="pouch-mini">
-      <ellipse cx="100" cy="284" rx="60" ry="7" fill="#000" opacity=".2"/>
-      <path d="M42 40 Q38 26 50 26 L150 26 Q162 26 158 40 L164 258 Q165 278 144 278 L56 278 Q35 278 36 258 Z" fill="#38281E"/>
-      <path d="M42 40 Q38 26 50 26 L150 26 Q162 26 158 40 L164 258 Q165 278 144 278 L56 278 Q35 278 36 258 Z" fill="url(#bodyShade)" opacity=".5"/>
-      <rect x="46" y="32" width="108" height="8" rx="3" fill="#4A362B"/>
-      <circle cx="100" cy="66" r="16" fill="none" stroke="#A97C50" stroke-width="1"/>
-      <text x="100" y="71" text-anchor="middle" class="pc-seal">स्व</text>
-      <rect x="52" y="96" width="96" height="118" rx="5" fill="#F8F4EE"/>
-      <text x="100" y="146" text-anchor="middle" class="pc-cat" style="font-size:15px">MAKHANA</text>
-      <rect x="36" y="244" width="128.5" height="26" class="pm-band"/>
-    </g>
-
-    <!-- pouch -->
-    <g id="pouch">
-      <ellipse cx="100" cy="266" rx="70" ry="8" fill="#2C1D18" opacity=".16" style="filter:blur(5px)"/>
-      <path d="M40 44 Q36 30 48 30 L152 30 Q164 30 160 44 L166 240 Q167 260 146 260 L54 260 Q33 260 34 240 Z" fill="#2C1D18"/>
-      <path d="M40 44 Q36 30 48 30 L152 30 Q164 30 160 44 L166 240 Q167 260 146 260 L54 260 Q33 260 34 240 Z" fill="url(#bodyShade)" opacity=".5"/>
-      <rect x="44" y="36" width="112" height="10" rx="3" fill="#4A362B"/>
-      <rect x="52" y="92" width="96" height="104" rx="6" fill="#F8F4EE"/>
-      <text x="100" y="138" text-anchor="middle" class="pack-deva">स्व</text>
-      <line x1="76" y1="152" x2="124" y2="152" stroke="#2C1D18" stroke-width=".8" opacity=".4"/>
-      <text x="101" y="170" text-anchor="middle" class="pack-word">MAKHANA</text>
-      <rect x="52" y="182" width="96" height="7" fill="#B0501C"/>
-      <text x="100" y="222" text-anchor="middle" class="pack-micro">6-SUTA LAWA · 24MM+</text>
-    </g>
-
-    <!-- glass jar small (collection card) -->
-    <g id="jar-glass">
-      <ellipse cx="100" cy="246" rx="62" ry="8" fill="#2C1D18" opacity=".15" style="filter:blur(5px)"/>
-      <rect x="46" y="60" width="108" height="184" rx="18" fill="#FFFFFF" opacity=".38"/>
-      <rect x="46" y="60" width="108" height="184" rx="18" fill="none" stroke="#2C1D18" stroke-width="1.4" opacity=".55"/>
-      <g fill="#EFE5D3">
-        <circle cx="72" cy="216" r="9"/><circle cx="94" cy="224" r="10"/><circle cx="118" cy="218" r="9"/>
-        <circle cx="132" cy="226" r="8"/><circle cx="82" cy="198" r="8"/><circle cx="108" cy="200" r="9"/>
-        <circle cx="128" cy="196" r="7"/><circle cx="66" cy="232" r="8"/><circle cx="116" cy="236" r="9"/><circle cx="92" cy="240" r="8"/>
-      </g>
-      <rect x="42" y="34" width="116" height="26" rx="8" fill="#2C1D18"/>
-      <rect x="58" y="118" width="84" height="56" rx="4" fill="#F8F4EE" stroke="#2C1D18" stroke-opacity=".12"/>
-      <text x="100" y="146" text-anchor="middle" class="pack-deva pack-deva--sm">स्व</text>
-      <text x="100" y="164" text-anchor="middle" class="pack-micro">MAKHANA</text>
-    </g>
-
-    <!-- glass jar large (vessel) -->
-    <g id="jar-glass-lg">
-      <ellipse cx="100" cy="266" rx="66" ry="8" fill="#2C1D18" opacity=".15" style="filter:blur(5px)"/>
-      <rect x="42" y="66" width="116" height="198" rx="20" fill="#FFFFFF" opacity=".4"/>
-      <rect x="42" y="66" width="116" height="198" rx="20" fill="none" stroke="#2C1D18" stroke-width="1.4" opacity=".55"/>
-      <path d="M52 76 q0 90 0 178" stroke="#fff" stroke-width="7" opacity=".5" fill="none" stroke-linecap="round"/>
-      <g fill="#EFE5D3">
-        <circle cx="70" cy="232" r="10"/><circle cx="94" cy="240" r="11"/><circle cx="120" cy="234" r="10"/>
-        <circle cx="138" cy="242" r="8"/><circle cx="80" cy="212" r="9"/><circle cx="108" cy="214" r="10"/>
-        <circle cx="132" cy="210" r="8"/><circle cx="64" cy="250" r="8"/><circle cx="118" cy="252" r="9"/><circle cx="92" cy="256" r="8"/>
-      </g>
-      <rect x="38" y="38" width="124" height="28" rx="9" fill="#2C1D18"/>
-      <g fill="#EFE5D3"><circle cx="74" cy="96" r="9"/><circle cx="100" cy="102" r="10"/><circle cx="127" cy="97" r="9"/></g>
-      <rect x="56" y="128" width="88" height="56" rx="4" fill="#F8F4EE" stroke="#2C1D18" stroke-opacity=".12"/>
-      <text x="100" y="156" text-anchor="middle" class="pack-deva pack-deva--sm">स्व</text>
-      <text x="100" y="174" text-anchor="middle" class="pack-micro">MAKHANA</text>
-      <rect x="56" y="178" width="88" height="6" fill="#E8DCC8"/>
-    </g>
-
-    <!-- everyday PET jar — espresso sleeve, grade-slit reveal -->
-    <g id="jar-pet">
-      <ellipse cx="100" cy="266" rx="60" ry="8" fill="#2C1D18" opacity=".18" style="filter:blur(5px)"/>
-      <path d="M52 76 Q52 62 66 62 L134 62 Q148 62 148 76 L148 240 Q148 262 126 262 L74 262 Q52 262 52 240 Z" fill="#2C1D18"/>
-      <path d="M52 76 Q52 62 66 62 L134 62 Q148 62 148 76 L148 240 Q148 262 126 262 L74 262 Q52 262 52 240 Z" fill="url(#bodyShade)" opacity=".55"/>
-      <rect x="118" y="74" width="16" height="180" rx="8" fill="#F8F4EE" opacity=".9"/>
-      <g fill="#E4D6BC"><circle cx="126" cy="94" r="5"/><circle cx="126" cy="114" r="5.5"/><circle cx="126" cy="136" r="5"/><circle cx="126" cy="158" r="5.5"/><circle cx="126" cy="180" r="5"/><circle cx="126" cy="202" r="5.5"/><circle cx="126" cy="224" r="5"/><circle cx="126" cy="242" r="4.5"/></g>
-      <rect x="48" y="40" width="104" height="24" rx="10" fill="#2C1D18"/>
-      <circle cx="86" cy="112" r="13" fill="none" stroke="#A97C50" stroke-width=".9"/>
-      <text x="86" y="117" text-anchor="middle" class="pc-seal" style="font-size:11px">स्व</text>
-      <text x="86" y="146" text-anchor="middle" class="pc-cat" style="font-size:11px;fill:#F8F4EE">MAKHANA</text>
-      <text x="83" y="160" text-anchor="middle" class="pack-micro pack-micro--copper" textLength="58" lengthAdjust="spacingAndGlyphs">GRADE IN THE SLIT</text>
-      <rect x="62" y="228" width="48" height="20" fill="#B98E4A"/>
-      <text x="70" y="242" class="pc-vol" style="font-size:11px" fill="#2C1D18">No.04</text>
-    </g>
-
-    <!-- gift box -->
-    <g id="gift-base">
-      <ellipse cx="110" cy="118" rx="92" ry="8" fill="#2C1D18" opacity=".16" style="filter:blur(5px)"/>
-      <rect x="24" y="10" width="172" height="104" rx="6" fill="#2C1D18"/>
-      <rect x="24" y="10" width="172" height="104" rx="6" fill="url(#bodyShade)" opacity=".4"/>
-      <rect x="100" y="10" width="20" height="104" fill="#B0501C"/>
-      <text x="62" y="70" text-anchor="middle" class="pack-deva" style="fill:#C9A578">स्व</text>
-      <text x="158" y="66" text-anchor="middle" class="pack-micro pack-micro--copper">TASTING</text>
-      <text x="158" y="80" text-anchor="middle" class="pack-micro pack-micro--copper">LIBRARY</text>
-    </g>
-    <g id="gift-lid">
-      <rect x="14" y="24" width="192" height="40" rx="6" fill="#3B2A1E"/>
-      <rect x="14" y="24" width="192" height="40" rx="6" fill="url(#bodyShade)" opacity=".4"/>
-      <rect x="98" y="24" width="24" height="40" fill="#B0501C"/>
-      <path d="M110 24 q-12 -18 -22 -6 q-6 8 10 8 Z M110 24 q12 -18 22 -6 q6 8 -10 8 Z" fill="#B0501C"/>
-    </g>
-
-    <!-- story chapters — hero product renders on the locked chassis -->
-    <radialGradient id="g-plate" cx=".5" cy=".5" r=".5">
-      <stop offset="0" stop-color="#C9A578" stop-opacity=".22"/><stop offset="1" stop-color="#C9A578" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="g-photo-fade" cx=".5" cy=".5" r=".5">
-      <stop offset="0" stop-color="#2C1D18" stop-opacity="0"/>
-      <stop offset=".58" stop-color="#2C1D18" stop-opacity="0"/>
-      <stop offset=".8" stop-color="#2C1D18" stop-opacity=".6"/>
-      <stop offset="1" stop-color="#2C1D18" stop-opacity="1"/>
-    </radialGradient>
-    <g id="ch-pouch">
-      <path d="M42 40 Q38 26 50 26 L150 26 Q162 26 158 40 L164 258 Q165 278 144 278 L56 278 Q35 278 36 258 Z" fill="#2C1D18"/>
-      <path d="M42 40 Q38 26 50 26 L150 26 Q162 26 158 40 L164 258 Q165 278 144 278 L56 278 Q35 278 36 258 Z" fill="url(#bodyShade)" opacity=".5"/>
-      <rect x="46" y="32" width="108" height="8" rx="3" fill="#4A362B"/>
-      <circle cx="100" cy="66" r="17" fill="none" stroke="#A97C50" stroke-width="1"/>
-      <text x="100" y="71" text-anchor="middle" class="pc-seal">स्व</text>
-      <rect x="52" y="96" width="96" height="118" rx="5" fill="#F8F4EE"/>
-      <rect x="66" y="222" width="68" height="16" rx="2" fill="none" stroke="#B0501C" stroke-width=".9" stroke-dasharray="2 1.6"/>
-    </g>
-    <g id="gl-mak" fill="none" stroke="#2C1D18" stroke-width="1.5">
-      <circle r="6.5"/><path d="M-4 -2 a6.5 6.5 0 0 1 8 0"/><circle cx="8" cy="-6" r="2.2"/>
-    </g>
-    <g id="gl-corn" fill="none" stroke="#2C1D18" stroke-width="1.5">
-      <circle cx="-3.4" cy="-1.5" r="4"/><circle cx="3.4" cy="-2.2" r="3.4"/><circle cx="0" cy="3" r="4"/>
-    </g>
-    <g id="gl-puf" fill="none" stroke="#2C1D18" stroke-width="1.5">
-      <rect x="-8" y="-6" width="16" height="6" rx="3"/><rect x="-5" y="2" width="16" height="6" rx="3"/>
-    </g>
-    <g id="gl-mil" fill="none" stroke="#2C1D18" stroke-width="1.5">
-      <path d="M0 8 L0 -2"/><circle cx="0" cy="-6" r="2.4"/><circle cx="-5" cy="-2" r="2.4"/><circle cx="5" cy="-2" r="2.4"/><circle cx="-4" cy="4" r="2.4"/><circle cx="4" cy="4" r="2.4"/>
-    </g>
-
-    <g id="cmp-makhana">
-      <ellipse cx="1090" cy="400" rx="600" ry="430" fill="url(#g-plate)"/>
-      <text x="60" y="700" class="cmp-num">01</text>
-      <ellipse cx="1090" cy="712" rx="300" ry="30" fill="#0F0A07" opacity=".32" style="filter:blur(7px)"/>
-      <image href="assets/pack-makhana.webp" x="610" y="100" width="960" height="640"/>
-      <line x1="1160" y1="740" x2="1396" y2="740" stroke="#F8F4EE" stroke-opacity=".18"/>
-      <text x="1396" y="768" text-anchor="end" class="cmp-cap">EURYALE FEROX · THE LOTUS SEED · GRADED 24MM+</text>
-    </g>
-
-    <g id="cmp-popcorn">
-      <ellipse cx="1090" cy="400" rx="600" ry="430" fill="url(#g-plate)"/>
-      <text x="60" y="700" class="cmp-num">02</text>
-      <ellipse cx="1090" cy="712" rx="300" ry="30" fill="#0F0A07" opacity=".32" style="filter:blur(7px)"/>
-      <image href="assets/pack-popcorn.webp" x="610" y="100" width="960" height="640"/>
-      <line x1="1160" y1="740" x2="1396" y2="740" stroke="#F8F4EE" stroke-opacity=".18"/>
-      <text x="1396" y="768" text-anchor="end" class="cmp-cap">ZEA MAYS EVERTA · HEIRLOOM KERNEL · ARRIVING</text>
-    </g>
-
-    <g id="cmp-puffs">
-      <ellipse cx="1090" cy="400" rx="600" ry="430" fill="url(#g-plate)"/>
-      <text x="60" y="700" class="cmp-num">03</text>
-      <ellipse cx="1090" cy="712" rx="300" ry="30" fill="#0F0A07" opacity=".32" style="filter:blur(7px)"/>
-      <image href="assets/pack-protein-puffs.webp" x="610" y="100" width="960" height="640"/>
-      <line x1="1160" y1="740" x2="1396" y2="740" stroke="#F8F4EE" stroke-opacity=".18"/>
-      <text x="1396" y="768" text-anchor="end" class="cmp-cap">THE SLOW PUFF · NEVER EXTRUDED · ARRIVING</text>
-    </g>
-
-    <g id="cmp-millet">
-      <ellipse cx="1090" cy="400" rx="600" ry="430" fill="url(#g-plate)"/>
-      <text x="60" y="700" class="cmp-num">04</text>
-      <ellipse cx="1090" cy="712" rx="300" ry="30" fill="#0F0A07" opacity=".32" style="filter:blur(7px)"/>
-      <image href="assets/pack-millet.webp" x="610" y="100" width="960" height="640"/>
-      <line x1="1160" y1="740" x2="1396" y2="740" stroke="#F8F4EE" stroke-opacity=".18"/>
-      <text x="1396" y="768" text-anchor="end" class="cmp-cap">RAGI &amp; JOWAR · THE OLD GRAINS · ARRIVING</text>
-    </g>
-  </defs>
-</svg>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
-<script src="main.js" defer></script>
-<script src="shelf.js" defer></script>
+<script src="store.js" defer></script>
 <script src="mobile.js" defer></script>
 </body>
 </html>
