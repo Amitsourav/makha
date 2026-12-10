@@ -1,5 +1,5 @@
 /* स्वsnacks — motion engine & commerce
-   Native scroll · GSAP ScrollTrigger · canvas particle field
+   Native scroll · GSAP ScrollTrigger · hero shelf lives in shelf.js
    Degrades gracefully: no GSAP → IO reveals + stacked story; reduced motion honored. */
 
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -13,134 +13,8 @@ requestAnimationFrame(() => document.body.classList.add('is-loaded'));
 const nav = document.getElementById('nav');
 addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40), { passive: true });
 
-/* ══════════════════════════════════════════
-   HERO CANVAS — floating makhana, depth parallax,
-   scroll-driven flavor tinting
-   ══════════════════════════════════════════ */
-(function heroField() {
-  const canvas = document.getElementById('heroCanvas');
-  const ctx = canvas.getContext('2d');
-  if (REDUCED || CAPTURE) { canvas.remove(); return; }
-
-  // A 3x phone rasterises 9x the pixels of a 1x screen for what is a
-  // soft, out-of-focus background. 1.5 is indistinguishable here and
-  // cuts the fill cost by more than half on modern handsets.
-  const DPR = Math.min(devicePixelRatio || 1, innerWidth < 760 ? 1.5 : 2);
-  const COUNT = innerWidth < 700 ? 12 : 22;
-  // flavor tints the field drifts toward as you scroll (loop-2 architecture)
-  const TINTS = [[232, 220, 200], [176, 80, 28], [185, 142, 74], [59, 42, 30]];
-  const BASE = [239, 231, 218];
-  let w, h, mx = 0, my = 0, tmx = 0, tmy = 0, scrollP = 0, running = true;
-
-  // Piece radius is authored for a desktop field. Held at that size on a
-  // phone the spheres crowd the headline instead of sitting behind it, so
-  // scale with the viewport — floored at .5 so they stay legible as objects.
-  const RSCALE = Math.max(.5, Math.min(1, innerWidth / 1100));
-
-  const rnd = (a, b) => a + Math.random() * (b - a);
-  const pieces = Array.from({ length: COUNT }, () => ({
-    x: Math.random(), y: Math.random(),
-    r: rnd(10, 34) * RSCALE, z: rnd(.25, 1),  // z = depth: nearer moves more
-    vx: rnd(-.012, .012), vy: rnd(-.008, .008),
-    rot: rnd(0, Math.PI * 2), vr: rnd(-.0012, .0012),
-    tint: Math.floor(Math.random() * TINTS.length),
-    wob: rnd(0, Math.PI * 2),
-  }));
-
-  function size() {
-    w = canvas.clientWidth; h = canvas.clientHeight;
-    canvas.width = w * DPR; canvas.height = h * DPR;
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-  }
-  size(); addEventListener('resize', size);
-
-  addEventListener('pointermove', e => {
-    tmx = (e.clientX / innerWidth - .5); tmy = (e.clientY / innerHeight - .5);
-  }, { passive: true });
-  addEventListener('scroll', () => {
-    scrollP = Math.min(1, scrollY / (innerHeight * .9));
-  }, { passive: true });
-
-  const lerp = (a, b, t) => a + (b - a) * t;
-
-  /* ── Sprite cache ───────────────────────────────────────────────
-     Each piece was built from scratch every frame: a radial gradient
-     constructed per piece, plus a shadow ellipse, a filled arc and a
-     stroked arc. That is ~12 gradient objects and ~36 path operations
-     per frame, and gradient construction is the expensive part.
-
-     A makhana puff only ever differs by tint and size, so each tint is
-     rendered once into a small offscreen canvas and then blitted with
-     drawImage(). Scroll tinting is a blend between the base cream and
-     four flavour tints, so we bake a short ramp per tint and pick the
-     nearest step — indistinguishable at 3% steps, and it turns the hot
-     path into a single texture copy per piece. */
-  const RAMP = 12;                     // tint steps baked per flavour
-  const SPRITE_R = 44;                 // sprite is drawn once at this radius
-  const sprites = TINTS.map((tint, ti) =>
-    Array.from({ length: RAMP }, (_, si) => {
-      const k = si / (RAMP - 1);
-      const c = tint.map((v, i) => Math.round(lerp(BASE[i], v, k)));
-      // Body only. The ground shadow must NOT be baked in: the original
-      // draws it before ctx.rotate() so it always stays below the piece,
-      // and baking it here would spin it with the sprite.
-      const pad = 4, size = (SPRITE_R + pad) * 2;
-      const off = document.createElement('canvas');
-      off.width = off.height = size * DPR;
-      const o = off.getContext('2d');
-      o.scale(DPR, DPR);
-      o.translate(size / 2, size / 2);
-      const R = SPRITE_R;
-      const g = o.createRadialGradient(-R * .35, -R * .4, R * .1, 0, 0, R * 1.15);
-      g.addColorStop(0, `rgba(${Math.min(c[0] + 16, 255)},${Math.min(c[1] + 14, 255)},${Math.min(c[2] + 12, 255)},.95)`);
-      g.addColorStop(.75, `rgba(${c[0]},${c[1]},${c[2]},.92)`);
-      g.addColorStop(1, `rgba(${c[0] - 24},${c[1] - 22},${c[2] - 20},.9)`);
-      o.fillStyle = g;
-      o.beginPath(); o.arc(0, 0, R, 0, 7); o.fill();
-      o.strokeStyle = 'rgba(44,29,24,.16)'; o.lineWidth = Math.max(1, R * .06);
-      o.beginPath(); o.arc(0, R * .1, R * .62, Math.PI * 1.15, Math.PI * 1.85); o.stroke();
-      return { cv: off, size };
-    }));
-
-  function drawPiece(p, t) {
-    const px = p.x * w + mx * 46 * p.z;
-    const py = p.y * h + my * 30 * p.z + Math.sin(t * .0006 + p.wob) * 8 * p.z;
-    const R = p.r * (0.8 + p.z * .4);
-    const step = Math.min(RAMP - 1, Math.round(scrollP * .85 * (RAMP - 1)));
-    const sp = sprites[p.tint][step];
-    const draw = (R / SPRITE_R) * sp.size;
-    ctx.save();
-    ctx.translate(px, py);
-    // shadow first, unrotated — a plain ellipse fill, which is cheap;
-    // the gradient was the part worth caching, not this.
-    ctx.fillStyle = 'rgba(44,29,24,.05)';
-    ctx.beginPath(); ctx.ellipse(3, R * 1.28, R * .8, R * .26, 0, 0, 7); ctx.fill();
-    ctx.rotate(p.rot);
-    ctx.drawImage(sp.cv, -draw / 2, -draw / 2, draw, draw);
-    ctx.restore();
-  }
-
-  let raf;
-  function frame(t) {
-    if (!running) return;
-    mx = lerp(mx, tmx, .045); my = lerp(my, tmy, .045);
-    ctx.clearRect(0, 0, w, h);
-    for (const p of pieces) {
-      p.x += p.vx / 100; p.y += p.vy / 100; p.rot += p.vr;
-      if (p.x < -.08) p.x = 1.08; if (p.x > 1.08) p.x = -.08;
-      if (p.y < -.1) p.y = 1.1; if (p.y > 1.1) p.y = -.1;
-      drawPiece(p, t);
-    }
-    raf = requestAnimationFrame(frame);
-  }
-  raf = requestAnimationFrame(frame);
-
-  // pause when hero offscreen — free the main thread
-  new IntersectionObserver(([e]) => {
-    if (e.isIntersecting && !running) { running = true; raf = requestAnimationFrame(frame); }
-    else if (!e.isIntersecting) { running = false; cancelAnimationFrame(raf); }
-  }).observe(canvas);
-})();
+/* The hero's floating-makhana canvas was replaced by the Shelf I
+   volumes (shelf.js) — one motion focus per viewport, 06-cut-list.md #7. */
 
 /* ══════════════════════════════════════════
    MOTION — GSAP on native scroll, graceful fallback

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hero shelf — four concepts (prototype)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<style>
+/* Prototype page only. Palette = existing tokens from styles.css. */
+body{ background:var(--cream); }
+.proto{ width:min(1160px, 94vw); margin:0 auto; padding:3rem 0 6rem; }
+.proto__head h1{ font-family:var(--font-display); font-weight:400; font-size:clamp(2rem,4vw,3rem); line-height:1.1; }
+.proto__head p{ margin-top:.6rem; color:var(--ink-70); max-width:46rem; }
+.proto__nav{ display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1.4rem; }
+.proto__nav a{ font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; font-weight:600; text-decoration:none;
+  padding:.55rem 1rem; border:1px solid var(--ink-12); border-radius:99px; color:var(--espresso); }
+.proto__nav a:hover{ border-color:var(--copper); }
+
+.concept{ margin-top:3.5rem; padding:2.2rem clamp(1rem,3vw,2.4rem) 2rem; background:var(--white);
+  border-radius:var(--r-l); box-shadow:var(--shadow-1); scroll-margin-top:1.5rem; }
+.concept__label{ display:flex; align-items:baseline; gap:.8rem; flex-wrap:wrap; }
+.concept__label b{ font-family:var(--font-display); font-weight:400; font-size:1.7rem; }
+.concept__label span{ font-size:.72rem; letter-spacing:.22em; text-transform:uppercase; color:var(--copper); font-weight:600; }
+.concept__why{ margin-top:.4rem; color:var(--ink-70); font-size:.95rem; max-width:44rem; }
+.concept__try{ margin-top:.3rem; color:var(--ink-50); font-size:.82rem; }
+.concept__frame{ margin-top:1.6rem; }
+
+/* ── shared shelf (concepts 1–3) ───────────────────────────── */
+.stage{ position:relative; height:calc(var(--h) * 1.12 + 10px); touch-action:pan-y; -webkit-tap-highlight-color:transparent; }
+.plank{ position:absolute; left:2%; right:2%; bottom:0; height:max(6px, calc(var(--h) * .03)); border-radius:2px;
+  background:linear-gradient(to bottom, var(--copper-2), var(--copper) 55%, var(--cocoa));
+  box-shadow:0 12px 20px -10px rgba(44,29,24,.45); z-index:1; }
+.vol{ position:absolute; left:0; bottom:max(6px, calc(var(--h) * .03)); width:calc(var(--h) * .86); height:var(--h);
+  transform:translate3d(calc(var(--x, 0px) - 50%), 0, 0); pointer-events:none; color:inherit; z-index:2; }
+.ready .vol{ transition:transform .8s var(--ease-lux); }
+.vol__body{ position:absolute; inset:0; transform-origin:50% 100%; }
+.ready .vol__body{ transition:transform .8s var(--ease-lux); }
+.vol__front{ position:absolute; left:0; bottom:calc(var(--h) * -.02); width:100%; height:auto; opacity:0;
+  transform:perspective(1100px) rotateY(-70deg); pointer-events:none; user-select:none; -webkit-user-drag:none; }
+.vol__spine{ display:block; position:absolute; bottom:0; left:50%; width:calc(var(--h) * .15); height:calc(var(--h) * .96);
+  margin-left:calc(var(--h) * -.075); border-radius:calc(var(--h) * .012) calc(var(--h) * .012) 3px 3px;
+  background:linear-gradient(to bottom, var(--beige) 0 71%, var(--espresso) 71%); overflow:hidden; cursor:pointer; pointer-events:auto; }
+.vol[data-dark] .vol__spine{ background:linear-gradient(to bottom, #2E2A26 0 71%, var(--beige) 71%); }
+.vol__spine::after{ content:""; position:absolute; inset:0;
+  background:linear-gradient(90deg, rgba(44,29,24,.24), rgba(44,29,24,0) 32%, rgba(255,255,255,.12) 55%, rgba(44,29,24,.28)); }
+.vol__spine::before{ content:""; position:absolute; left:0; right:0; top:0; height:5%;
+  background:repeating-linear-gradient(to bottom, rgba(44,29,24,.14) 0 1px, transparent 1px 3px); }
+.vol__spine b{ position:absolute; left:50%; top:12%; transform:translateX(-50%); writing-mode:vertical-rl;
+  font-family:var(--font-display); font-weight:400; font-size:calc(var(--h) * .072); line-height:1; color:var(--espresso); white-space:nowrap; }
+.vol[data-dark] .vol__spine b{ color:var(--cream); }
+.vol__spine i{ position:absolute; left:50%; top:60%; width:calc(var(--h) * .04); aspect-ratio:1; transform:translateX(-50%);
+  border-radius:50%; background:var(--fc); box-shadow:0 0 0 1px rgba(44,29,24,.28); }
+.vol.is-front .vol__front{ opacity:1; transform:perspective(1100px) rotateY(0); pointer-events:auto; cursor:pointer; }
+.vol.is-front .vol__spine{ opacity:0; transform:perspective(1100px) rotateY(80deg); pointer-events:none; }
+.ready .vol__front{ transition:transform .9s var(--ease-lux), opacity .3s ease; }
+.ready .vol__spine{ transition:transform .9s var(--ease-lux), opacity .35s ease .15s; }
+.ready .vol.is-front .vol__front{ transition:transform .9s var(--ease-lux), opacity .35s ease .12s; }
+.ready .vol.is-front .vol__spine{ transition:transform .9s var(--ease-lux), opacity .25s ease; }
+.vol.is-front{ z-index:3; }
+.caption{ margin-top:1rem; min-height:3rem; text-align:center; }
+.caption b{ display:block; font-family:var(--font-display); font-weight:400; font-size:1.1rem; }
+.caption span{ display:block; margin-top:.15rem; font-size:.84rem; color:var(--ink-50); }
+
+/* ── 1 · Pull a volume ─────────────────────────────────────── */
+.c-pull .stage{ height:calc(var(--h) * 1.2 + 10px); }
+.c-pull .vol.is-front .vol__body{ transform:translateY(calc(var(--h) * -.09)) rotate(-3deg); }
+.c-pull .vol.is-front .vol__front{ filter:drop-shadow(0 calc(var(--h) * .06) calc(var(--h) * .05) rgba(44,29,24,.28)); }
+.libcard{ position:relative; z-index:0; width:min(25rem, 100%); margin:-.4rem auto 0; padding:1.1rem 1.3rem 1.2rem;
+  background:var(--cream); border:1px solid var(--beige-2); border-radius:6px;
+  background-image:repeating-linear-gradient(to bottom, transparent 0 27px, rgba(169,124,80,.22) 27px 28px);
+  background-position:0 2.4rem; box-shadow:var(--shadow-2);
+  transform:translateY(-34px); opacity:0; transition:transform .7s var(--ease-lux), opacity .4s ease; }
+.libcard.in{ transform:none; opacity:1; }
+.libcard__head{ display:flex; justify-content:space-between; font-size:.62rem; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--copper); font-weight:600; padding-bottom:.55rem; border-bottom:1px solid var(--sindoor); }
+.libcard__title{ font-family:var(--font-display); font-size:1.3rem; margin-top:.55rem; line-height:1.2; }
+.libcard dl{ display:grid; grid-template-columns:auto 1fr; gap:.12rem 1rem; margin-top:.45rem; font-size:.82rem; line-height:28px; }
+.libcard dt{ color:var(--ink-50); text-transform:uppercase; letter-spacing:.14em; font-size:.62rem; font-weight:600; }
+.libcard__row{ display:flex; align-items:center; justify-content:space-between; margin-top:.6rem; }
+.libcard__price{ font-family:var(--font-display); font-size:1.4rem; }
+.libcard .btn{ padding:.7rem 1.2rem; font-size:.7rem; }
+
+/* ── 2 · Roast stamp ───────────────────────────────────────── */
+.stampmark{ position:absolute; right:9%; top:24%; z-index:4; pointer-events:none;
+  padding:calc(var(--h) * .016) calc(var(--h) * .03); border:3px solid var(--sindoor); outline:1.5px solid var(--sindoor); outline-offset:3px;
+  color:var(--sindoor); font-weight:700; letter-spacing:.16em; text-transform:uppercase; text-align:center; line-height:1.15;
+  font-size:calc(var(--h) * .042); border-radius:3px;
+  opacity:0; transform:rotate(-9deg) scale(1.7);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.5 1.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/100% 100%;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.5 1.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/100% 100%; }
+.stampmark small{ display:block; font-size:.62em; letter-spacing:.2em; font-weight:600; }
+.vol.is-front.stamped .stampmark{ opacity:1; transform:rotate(-9deg) scale(1);
+  transition:transform .32s cubic-bezier(.5,0,.75,0), opacity .12s linear; }
+.vol.is-front.stamped .vol__body{ animation:press .32s linear .3s; }
+@keyframes press{ 0%,100%{ transform:none; } 40%{ transform:translateY(2px) scaleY(.994); } }
+
+/* ── 3 · What's inside ─────────────────────────────────────── */
+.seed{ position:absolute; bottom:max(6px, calc(var(--h) * .03)); left:0; width:calc(var(--h) * .085); aspect-ratio:1; z-index:5;
+  border-radius:47% 53% 50% 46% / 52% 46% 54% 48%; pointer-events:none; opacity:0;
+  background:
+    radial-gradient(ellipse 22% 14% at 64% 34%, var(--cocoa) 0 60%, transparent 100%),
+    radial-gradient(ellipse 12% 18% at 34% 62%, var(--cocoa) 0 55%, transparent 100%),
+    radial-gradient(ellipse 16% 10% at 72% 72%, var(--copper) 0 60%, transparent 100%),
+    radial-gradient(ellipse 8% 6% at 46% 46%, var(--cocoa) 0 60%, transparent 100%),
+    radial-gradient(circle at 32% 28%, var(--white), var(--cream) 28%, var(--beige) 58%, var(--beige-2) 78%, var(--copper-2));
+  box-shadow:0 3px 4px -2px rgba(44,29,24,.4), inset -2px -3px 5px rgba(92,64,51,.18);
+  transform:translate3d(var(--sx0), 0, 0) rotate(0) scale(.6);
+  transition:transform 1s var(--ease-lux), opacity .3s ease; }
+.seed.out{ opacity:1; transform:translate3d(var(--sx1), 0, 0) rotate(var(--rot)) scale(1); }
+.seed.big{ width:calc(var(--h) * .1); }
+
+/* ── 4 · Revolving library ─────────────────────────────────── */
+.ring-stage{ position:relative; height:calc(var(--h) * 1.32); perspective:calc(var(--h) * 4); touch-action:pan-y; cursor:grab; }
+.ring-stage:active{ cursor:grabbing; }
+.ring{ position:absolute; left:50%; bottom:calc(var(--h) * .2); width:0; height:var(--h); transform-style:preserve-3d;
+  transition:transform 1.1s var(--ease-lux); }
+.ring.dragging{ transition:none; }
+.ring__item{ position:absolute; left:calc(var(--h) * -.43); bottom:0; width:calc(var(--h) * .86); height:var(--h);
+  transform:rotateY(var(--a)) translateZ(var(--r)); backface-visibility:hidden; transition:opacity .9s ease, filter .9s ease; }
+.ring__item img{ position:absolute; left:0; bottom:calc(var(--h) * -.02); width:100%; height:auto; pointer-events:none; user-select:none; -webkit-user-drag:none; }
+.ring__item.dim{ opacity:.55; filter:saturate(.7) brightness(.9); }
+.plinth{ position:absolute; left:50%; bottom:calc(var(--h) * .1); width:calc(var(--h) * 2.15); height:calc(var(--h) * .34);
+  transform:translateX(-50%); border-radius:50%;
+  background:radial-gradient(closest-side, var(--beige) 0 86%, var(--copper) 88%, var(--cocoa) 96%, transparent 100%);
+  box-shadow:0 calc(var(--h) * .05) calc(var(--h) * .06) -2px rgba(44,29,24,.28); }
+.plinth::after{ content:""; position:absolute; inset:18% 12%; border-radius:50%; border:1px solid rgba(169,124,80,.35); }
+.ring-ctrl{ display:flex; justify-content:center; gap:.6rem; margin-top:.4rem; }
+.ring-ctrl button{ width:44px; height:44px; border-radius:50%; border:1px solid var(--ink-12); background:var(--white); font-size:1.1rem; }
+.ring-ctrl button:hover{ border-color:var(--copper); }
+
+@media (prefers-reduced-motion: reduce){ .seed.out{ opacity:1; } }
+</style>
+</head>
+<body>
+<main class="proto">
+  <header class="proto__head">
+    <p class="eyebrow">Prototype · not linked from the site</p>
+    <h1>Four ways the hero shelf could move</h1>
+    <p>Same six real packs, same palette, same one-motion-per-screen rule. Each demo turns through the shelf by itself until you touch it: hover or tap a spine, swipe, or use the arrow keys after clicking into it.</p>
+    <nav class="proto__nav">
+      <a href="#pull">1 · Pull a volume</a><a href="#stamp">2 · Roast stamp</a><a href="#inside">3 · What's inside</a><a href="#ring">4 · Revolving library</a>
+    </nav>
+  </header>
+
+  <section class="concept c-pull" id="pull" data-mode="pull">
+    <div class="concept__label"><span>Concept 1</span><b>Pull a volume</b></div>
+    <p class="concept__why">The chosen pack lifts out of the row and leans toward you, like a book taken off the shelf. A library card slides out from behind the shelf with the facts and an Add to cart button: browse and buy in the same place.</p>
+    <p class="concept__try">Try: hover along the spines · tap a spine on touch</p>
+    <div class="concept__frame"></div>
+  </section>
+
+  <section class="concept c-stamp" id="stamp" data-mode="stamp">
+    <div class="concept__label"><span>Concept 2</span><b>Roast stamp</b></div>
+    <p class="concept__why">Every pack that turns to face you gets this week's sindoor roast stamp pressed onto it, the hand-stamp ritual from the roastery. The week number is live, so it is always the real roast week.</p>
+    <p class="concept__try">Try: hover along the spines · watch the stamp land</p>
+    <div class="concept__frame"></div>
+  </section>
+
+  <section class="concept c-inside" id="inside" data-mode="inside">
+    <div class="concept__label"><span>Concept 3</span><b>What's inside</b></div>
+    <p class="concept__why">When a pack faces front, a few makhana roll out onto the shelf in front of it, then roll back as it turns away. It shows the seed as well as the pouch, and quietly says "big, whole, graded".</p>
+    <p class="concept__try">Try: hover along the spines · the seeds follow the pack</p>
+    <div class="concept__frame"></div>
+  </section>
+
+  <section class="concept c-ring" id="ring" data-mode="ring">
+    <div class="concept__label"><span>Concept 4</span><b>Revolving library</b></div>
+    <p class="concept__why">The six packs stand on a slow turntable. Drag or swipe to spin it; the pack that comes round to the front is the one on offer. The most cinematic, and the furthest from "calm".</p>
+    <p class="concept__try">Try: drag sideways · tap a side pack · arrow buttons</p>
+    <div class="concept__frame"></div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const DATA = [
+    { slug:'salt',    no:'01', name:'Himalayan Salt & A2 Ghee',  mood:'The quiet one.',     price:349, fc:'#E8DCC8', aspect:.706 },
+    { slug:'peri',    no:'02', name:'Guntur Peri-Peri',          mood:'The loud one.',      price:349, fc:'#B0501C', aspect:.709 },
+    { slug:'bbq',     no:'03', name:'Smoked Paprika BBQ',        mood:'The campfire one.',  price:349, fc:'#8A5A3C', aspect:.706 },
+    { slug:'cheese',  no:'04', name:'Amber Cheese & Garlic',     mood:'The dangerous one.', price:379, fc:'#B98E4A', aspect:.806 },
+    { slug:'choc',    no:'05', name:'Dark Chocolate & Sea Salt', mood:'The midnight one.',  price:399, fc:'#3B2A1E', aspect:.792 },
+    { slug:'truffle', no:'06', name:'Black Truffle & Pepper',    mood:'The occasion one.',  price:499, fc:'#2E2A26', aspect:.845, dark:true },
+  ];
+  const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const MOUSE = matchMedia('(hover: hover) and (pointer: fine)');
+  // live ISO week — the stamp is always this week's roast
+  const isoWeek = (d => { d = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    const day = d.getUTCDay() || 7; d.setUTCDate(d.getUTCDate() + 4 - day);
+    return Math.ceil(((d - new Date(Date.UTC(d.getUTCFullYear(), 0, 1))) / 864e5 + 1) / 7); })(new Date());
+  const rupees = n => '₹' + n.toLocaleString('en-IN');
+  const N = DATA.length;
+
+  /* Autoplay that only runs while its demo is on screen, and stops for
+     good on the first interaction inside that demo. */
+  function autoplay(root, next) {
+    let on = !REDUCED, vis = false, t = 0;
+    new IntersectionObserver(([e]) => { vis = e.isIntersecting; }, { threshold: .4 }).observe(root);
+    const loop = () => { if (!on) return; if (vis && !document.hidden) next(); t = setTimeout(loop, 2800); };
+    t = setTimeout(loop, 1400);
+    const stop = () => { on = false; clearTimeout(t); };
+    for (const ev of ['pointerdown', 'keydown', 'wheel']) root.addEventListener(ev, stop, { passive: true });
+    root.addEventListener('pointerover', e => { if (e.pointerType === 'mouse') stop(); });
+    return stop;
+  }
+
+  /* ── concepts 1–3: the shelf ───────────────────────────────── */
+  function shelf(section) {
+    const mode = section.dataset.mode;
+    const frame = section.querySelector('.concept__frame');
+    frame.innerHTML = `<div class="stage" tabindex="0" aria-label="Shelf I — use arrow keys">
+      ${DATA.map(d => `<a class="vol" href="../product.html?v=${d.slug}" ${d.dark ? 'data-dark' : ''} style="--fc:${d.fc}">
+        <span class="vol__body">
+          <span class="vol__spine"><b>No.${d.no}</b><i></i></span>
+          <img class="vol__front" src="../assets/shelf/${d.slug}.webp" alt="${d.name}" width="516" height="600">
+          ${mode === 'stamp' ? `<span class="stampmark">Roast wk ${isoWeek}<small>Small batch</small></span>` : ''}
+        </span></a>`).join('')}
+      <span class="plank"></span></div>
+      ${mode === 'pull' ? '<div class="libcard"></div>' : '<p class="caption"></p>'}`;
+    const stage = frame.querySelector('.stage');
+    const vols = [...stage.querySelectorAll('.vol')];
+    const card = frame.querySelector('.libcard'), cap = frame.querySelector('.caption');
+    const SPINE = .15, GAP = .014, SLOT = Math.max(...DATA.map(d => d.aspect * .96)) + .1;
+    let h = 0, w = 0, active = 0, seeds = [];
+
+    function layout() {
+      w = stage.clientWidth;
+      h = Math.round(Math.max(150, Math.min(330, w / (SLOT + (N - 1) * (SPINE + GAP)))));
+      stage.style.setProperty('--h', h + 'px');
+      place(false);
+    }
+    function place(changed) {
+      const feet = DATA.map((_, i) => (i === active ? SLOT : SPINE) * h);
+      let x = (w - feet.reduce((a, b) => a + b, 0) - (N - 1) * GAP * h) / 2;
+      vols.forEach((v, i) => {
+        v.style.setProperty('--x', (x + feet[i] / 2) + 'px');
+        v.classList.toggle('is-front', i === active);
+        if (i === active) v.dataset.cx = x + feet[i] / 2;
+        x += feet[i] + GAP * h;
+      });
+      const d = DATA[active];
+      if (cap) cap.innerHTML = `<b>No.${d.no} · ${d.name}</b><span>${d.mood} From ${rupees(d.price)}</span>`;
+      if (card) {
+        const fill = () => { card.innerHTML = `
+          <div class="libcard__head"><span>Shelf I · Library card</span><span>Vol. No.${d.no}</span></div>
+          <p class="libcard__title">${d.name}</p>
+          <dl><dt>Grade</dt><dd>6-suta lawa · 24mm+</dd><dt>Roasted</dt><dd>Week ${isoWeek}, small batch</dd><dt>Mood</dt><dd>${d.mood}</dd></dl>
+          <div class="libcard__row"><span class="libcard__price">${rupees(d.price)}</span><button class="btn btn--dark" type="button">Add to cart</button></div>`;
+          card.classList.add('in'); };
+        if (changed) { card.classList.remove('in'); setTimeout(fill, 260); } else fill();
+      }
+      if (mode === 'stamp') {
+        vols.forEach(v => v.classList.remove('stamped'));
+        // stamp lands once the pack has finished turning to face you
+        clearTimeout(place.st); place.st = setTimeout(() => vols[active].classList.add('stamped'), changed ? 650 : 300);
+      }
+      if (mode === 'inside') rollSeeds(changed);
+    }
+    function rollSeeds(changed) {
+      seeds.forEach(s => { s.style.setProperty('--sx1', s.style.getPropertyValue('--sx0')); s.classList.remove('out');
+        setTimeout(() => s.remove(), 1000); });
+      const cx = +vols[active].dataset.cx, half = DATA[active].aspect * .96 * h / 2;
+      const spots = [[-1.18, 'big'], [-1.38, ''], [1.12, ''], [1.3, 'big'], [1.5, '']];
+      seeds = spots.map(([k, cls], i) => {
+        const s = document.createElement('span');
+        s.className = 'seed ' + cls;
+        const size = (cls ? .1 : .085) * h, from = cx - size / 2, to = cx + k * half - size / 2;
+        s.style.setProperty('--sx0', from + 'px'); s.style.setProperty('--sx1', to + 'px');
+        // rolling without slipping: angle = distance / radius
+        s.style.setProperty('--rot', ((to - from) / (size / 2) * 57.3).toFixed(0) + 'deg');
+        s.style.transitionDelay = (changed ? 550 : 200) + i * 70 + 'ms';
+        stage.appendChild(s);
+        requestAnimationFrame(() => requestAnimationFrame(() => s.classList.add('out')));
+        return s;
+      });
+    }
+    const choose = i => { i = (i + N) % N; if (i === active) return; active = i; place(true); };
+
+    stage.addEventListener('pointerover', e => {
+      if (e.pointerType !== 'mouse' || !MOUSE.matches) return;
+      const v = e.target.closest('.vol'); if (v) choose(vols.indexOf(v));
+    });
+    stage.addEventListener('click', e => {
+      const v = e.target.closest('.vol'); if (!v) return;
+      e.preventDefault();             // prototype: never navigate away
+      choose(vols.indexOf(v));
+    });
+    let sx = 0;
+    stage.addEventListener('pointerdown', e => { sx = e.clientX; });
+    stage.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse' && Math.abs(e.clientX - sx) > 40) choose(active + (e.clientX < sx ? 1 : -1)); });
+    stage.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); choose(active + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); choose(active - 1); }
+    });
+    new ResizeObserver(layout).observe(stage);
+    layout();
+    requestAnimationFrame(() => requestAnimationFrame(() => frame.classList.add('ready')));
+    autoplay(section, () => choose(active + 1));
+  }
+
+  /* ── concept 4: the revolving library ─────────────────────── */
+  function ring(section) {
+    const frame = section.querySelector('.concept__frame');
+    frame.innerHTML = `<div class="ring-stage" tabindex="0" aria-label="Revolving library — use arrow keys">
+        <div class="plinth"></div><div class="ring">
+        ${DATA.map((d, i) => `<div class="ring__item" style="--a:${i * 360 / N}deg"><img src="../assets/shelf/${d.slug}.webp" alt="${d.name}" width="516" height="600"></div>`).join('')}
+        </div></div>
+      <p class="caption"></p>
+      <div class="ring-ctrl"><button type="button" aria-label="Previous">←</button><button type="button" aria-label="Next">→</button></div>`;
+    const stage = frame.querySelector('.ring-stage'), ringEl = frame.querySelector('.ring');
+    const items = [...frame.querySelectorAll('.ring__item')], cap = frame.querySelector('.caption');
+    const STEP = 360 / N;
+    let h = 0, turn = 0; // turn counts steps, unbounded, so the ring always takes the short way round
+
+    function layout() {
+      h = Math.round(Math.max(170, Math.min(300, stage.clientWidth / 2.4)));
+      stage.style.setProperty('--h', h + 'px');
+      ringEl.style.setProperty('--r', (h * .62) + 'px');
+      paint();
+    }
+    function paint(drag = 0) {
+      ringEl.style.transform = `translateZ(${-h * .62}px) rotateY(${-turn * STEP + drag}deg)`;
+      const front = ((Math.round(turn - drag / STEP) % N) + N) % N;
+      items.forEach((it, i) => it.classList.toggle('dim', i !== front));
+      const d = DATA[front];
+      cap.innerHTML = `<b>No.${d.no} · ${d.name}</b><span>${d.mood} From ${rupees(d.price)}</span>`;
+    }
+    const go = k => { turn += k; paint(); };
+    const [prev, next] = frame.querySelectorAll('.ring-ctrl button');
+    prev.addEventListener('click', () => go(-1)); next.addEventListener('click', () => go(1));
+    stage.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });
+
+    // drag: the ring follows the finger 1:1-ish, then settles on the nearest pack
+    let down = null;
+    stage.addEventListener('pointerdown', e => { down = { x: e.clientX, moved: false }; stage.setPointerCapture(e.pointerId); });
+    stage.addEventListener('pointermove', e => {
+      if (!down) return;
+      const dx = e.clientX - down.x;
+      if (Math.abs(dx) > 4) { down.moved = true; ringEl.classList.add('dragging'); paint(dx * .35); }
+    });
+    stage.addEventListener('pointerup', e => {
+      if (!down) return;
+      const dx = e.clientX - down.x;
+      ringEl.classList.remove('dragging');
+      if (down.moved) turn = Math.round(turn - dx * .35 / STEP);
+      else {
+        // a tap on a side pack brings it round
+        const r = stage.getBoundingClientRect(), side = e.clientX < r.left + r.width * .38 ? -1 : e.clientX > r.left + r.width * .62 ? 1 : 0;
+        turn += side;
+      }
+      down = null; paint();
+    });
+    new ResizeObserver(layout).observe(stage);
+    layout();
+    autoplay(section, () => go(1));
+  }
+
+  document.querySelectorAll('.concept').forEach(s => (s.dataset.mode === 'ring' ? ring : shelf)(s));
+})();
+</script>
+</body>
+</html>

@@ -203,6 +203,138 @@ body::after{
 .d-1{ transition-delay:.09s; } .d-2{ transition-delay:.18s; } .d-3{ transition-delay:.27s; }
 .d-4{ transition-delay:.36s; } .d-5{ transition-delay:.45s; } .d-6{ transition-delay:.54s; }
 
+/* ═══ HERO SHELF — Shelf I, six volumes (shelf.js) ═══
+   The packs stand spine-out on a copper plank; one turns to face front.
+   JS writes three custom properties and two classes; CSS does the moving:
+     --h   stage height   --x  a volume's centre   --sx  shadow width
+     .is-live (JS running)   .is-front (the volume facing the room)
+   Transform + opacity only, one easing, no bounce (07-motion-spec §0). */
+.hero__copy{ display:flex; flex-direction:column; align-items:center; }
+.hero--shelf .hero__inner{ display:grid; gap:2.4rem; padding-bottom:4.5rem; }
+/* clip, not hidden: the edge volumes' boxes overhang the hero, and a
+   hidden-overflow box can still be scrolled sideways by focus() or
+   scrollIntoView — Tab onto No.06 would shove the whole hero left. */
+.hero--shelf{ overflow:clip; }
+
+.shelf{ width:100%; min-width:0; }
+/* without JS: a quiet row of six packs, each a link to its product */
+.shelf__stage{ position:relative; display:flex; justify-content:center; align-items:flex-end; gap:.6rem; }
+.vol{ display:block; color:inherit; text-decoration:none; }
+.vol__front{ width:clamp(64px, 12vw, 120px); height:auto; }
+.vol__spine, .vol__shadow{ display:none; }
+.shelf__plank{
+  position:absolute; left:2%; right:2%; bottom:-6px; height:6px; border-radius:2px;
+  background:linear-gradient(to bottom, var(--copper-2), var(--copper) 55%, var(--cocoa));
+  box-shadow:0 12px 20px -10px rgba(44,29,24,.45);
+}
+
+/* with JS: an absolutely positioned stage */
+.shelf.is-live .shelf__stage{
+  display:block; height:calc(var(--h, 300px) + 10px); touch-action:pan-y;
+  -webkit-tap-highlight-color:transparent;
+}
+.shelf.is-live .shelf__plank{ bottom:0; height:max(6px, calc(var(--h) * .03)); }
+.shelf.is-live .vol{
+  position:absolute; left:0; bottom:max(6px, calc(var(--h) * .03));
+  width:calc(var(--h) * .86); height:var(--h);
+  transform:translate3d(calc(var(--x, 0px) - 50%), 0, 0);
+  border-radius:var(--r-s); outline-offset:6px;
+}
+.shelf.is-live .vol:not(.is-front){ cursor:pointer; }
+/* Each volume's box is as wide as a front-facing pack, so neighbours'
+   boxes overlap and the later sibling would win every tap. Only what is
+   visible takes the pointer: the spine while shelved, the face when
+   turned. Events from either still land inside the link. */
+.shelf.is-live .vol{ pointer-events:none; }
+.shelf.is-live .vol:not(.is-front) .vol__spine,
+.shelf.is-live .vol.is-front .vol__front{ pointer-events:auto; }
+/* the pack art sits 2% above its canvas floor; drop it onto the plank */
+.shelf.is-live .vol__front{
+  position:absolute; left:0; bottom:calc(var(--h) * -.02); width:100%; height:auto;
+  opacity:0; transform:perspective(1100px) rotateY(-70deg);
+  pointer-events:none; user-select:none; -webkit-user-drag:none;
+}
+.shelf.is-live .vol__spine{
+  display:block; position:absolute; bottom:0; left:50%;
+  width:calc(var(--h) * .15); height:calc(var(--h) * .96); margin-left:calc(var(--h) * -.075);
+  border-radius:calc(var(--h) * .012) calc(var(--h) * .012) 3px 3px;
+  /* the pouch's own two-tone: cream body, espresso foot band */
+  background:linear-gradient(to bottom, var(--beige) 0 71%, var(--espresso) 71%);
+  box-shadow:inset 0 0 0 1px rgba(44,29,24,.08);
+  overflow:hidden;
+}
+.vol[data-dark] .vol__spine{ background:linear-gradient(to bottom, var(--fc) 0 71%, var(--beige) 71%); }
+/* roundness: a gusseted pouch catches light in the middle, falls off at the edges */
+.vol__spine::after{
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(90deg, rgba(44,29,24,.24), rgba(44,29,24,0) 32%, rgba(255,255,255,.12) 55%, rgba(44,29,24,.28));
+}
+/* heat-sealed top */
+.vol__spine::before{
+  content:""; position:absolute; left:0; right:0; top:0; height:5%;
+  background:repeating-linear-gradient(to bottom, rgba(44,29,24,.14) 0 1px, transparent 1px 3px);
+}
+.vol__spine b{
+  position:absolute; left:50%; top:12%; transform:translateX(-50%);
+  writing-mode:vertical-rl; font-family:var(--font-display); font-weight:400;
+  font-size:calc(var(--h) * .072); letter-spacing:.04em; line-height:1; color:var(--espresso); white-space:nowrap;
+}
+.vol[data-dark] .vol__spine b{ color:var(--cream); }
+/* flavour mark, the only place a volume's colour shows while shelved */
+.vol__spine i{
+  position:absolute; left:50%; top:60%; width:calc(var(--h) * .04); aspect-ratio:1; transform:translateX(-50%);
+  border-radius:50%; background:var(--fc); box-shadow:0 0 0 1px rgba(44,29,24,.28);
+}
+.vol[data-dark] .vol__spine i{ box-shadow:0 0 0 1px rgba(248,244,238,.4); }
+.shelf.is-live .vol__shadow{
+  display:block; position:absolute; left:6%; right:6%; bottom:-2px; height:10px; border-radius:50%;
+  background:radial-gradient(closest-side, rgba(44,29,24,.28), transparent);
+  transform:scaleX(var(--sx, .2));
+}
+
+/* turned to the front */
+.shelf.is-live .vol.is-front .vol__front{ opacity:1; transform:perspective(1100px) rotateY(0deg); }
+.shelf.is-live .vol.is-front .vol__spine{ opacity:0; transform:perspective(1100px) rotateY(80deg); }
+
+/* motion — switched on only after the first layout is painted */
+.shelf.is-ready .vol{ transition:transform .8s var(--ease-lux); }
+.shelf.is-ready .vol__shadow{ transition:transform .8s var(--ease-lux); }
+.shelf.is-ready .vol__front{ transition:transform .9s var(--ease-lux), opacity .3s ease; }
+.shelf.is-ready .vol__spine{ transition:transform .9s var(--ease-lux), opacity .35s ease .15s; }
+.shelf.is-ready .vol.is-front .vol__front{ transition:transform .9s var(--ease-lux), opacity .35s ease .12s; }
+.shelf.is-ready .vol.is-front .vol__spine{ transition:transform .9s var(--ease-lux), opacity .25s ease; }
+
+.shelf__caption{ margin-top:1.1rem; min-height:3.4rem; text-align:center; }
+.shelf__caption b{ display:block; font-family:var(--font-display); font-weight:400; font-size:1.12rem; color:var(--espresso); }
+.shelf__caption span{ display:block; margin-top:.2rem; font-size:.84rem; color:var(--ink-50); }
+.shelf:not(.is-live) .shelf__caption{ display:none; }
+
+/* phones and tablets: the product belongs on the first screen, so the
+   shelf moves up under the headline and the sub-copy and CTAs follow it.
+   .hero__copy dissolves (display:contents) so its children can be
+   re-ordered around the shelf without duplicating markup. */
+@media (max-width: 1019px){
+  .hero--shelf .hero__inner{ display:flex; flex-direction:column; align-items:center; gap:0; padding:2.2rem 0 4.5rem; }
+  .hero--shelf .hero__copy{ display:contents; }
+  .hero--shelf .shelf{ order:1; margin-top:2rem; }
+  .hero--shelf .hero__sub{ order:2; margin-top:1.2rem; }
+  .hero--shelf .hero__actions{ order:3; }
+  .hero--shelf .hero__proof{ order:4; }
+}
+
+/* desktop: copy left, shelf right */
+@media (min-width: 1020px){
+  .hero--shelf .hero__inner{
+    grid-template-columns:minmax(0, 1.08fr) minmax(0, 1fr); align-items:center;
+    gap:clamp(2rem, 4vw, 4rem); text-align:left; padding:3.5rem 0 5rem;
+  }
+  .hero--shelf .hero__copy{ align-items:flex-start; }
+  .hero--shelf .hero__title{ font-size:clamp(2.9rem, 5.2vw, 5rem); }
+  .hero--shelf .hero__actions, .hero--shelf .hero__proof{ justify-content:flex-start; }
+  /* the roast stamp moves up out of the shelf's way */
+  .hero--shelf .hero__stamp{ top:clamp(1.5rem, 5vh, 3rem); bottom:auto; }
+}
+
 /* ═══ TICKER ═══ */
 .ticker{ background:var(--espresso); overflow:hidden; padding:.72rem 0; }
 .ticker__track{ display:flex; width:max-content; animation:tick 30s linear infinite; }

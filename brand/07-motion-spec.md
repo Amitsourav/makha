@@ -66,6 +66,9 @@ Pin rule: exactly ONE pinned section per page. Anchors jump past it.
 
 ## 3. Parallax system
 
+> **2026-12-09:** the hero particle field below was replaced by the Shelf I
+> hero (`shelf.js`, §6). It is kept here as the record of what it was.
+
 Only true parallax: the hero particle field (canvas, not DOM).
 - Pointer target → lerp factor **0.045** per frame (≈600ms settle): liquid,
   never twitchy. Depth `z ∈ [0.25, 1]` scales offset (±46px x, ±30px y),
@@ -109,7 +112,14 @@ One entrance for everything: **opacity 0→1 + translateY 28px→0, 900ms lux**.
 
 - **Tins (SVG)**: never animate internally; they move only with their
   surface (card tilt/fan). Product = still life; the stage moves. **Premium**
-- **Hero particle field**: the product floating in air — the desire engine.
+- **Hero shelf (Shelf I)** — replaces the particle field. Six packs stand
+  spine-out; one turns to the front (rotateY −70°→0, spine rotates away to
+  80° and crossfades), neighbours slide aside, 0.8s lux, no bounce, no
+  swing. Slots are fixed-width so the row never re-centres under the
+  pointer. Autoplay: one pass (3s per volume, starts at 2.6s), rests on
+  No.01, stops for good on any hover/tap/swipe/focus; paused off-screen
+  and in hidden tabs; caption `aria-live` stays off until the visitor
+  interacts. Reduced motion: no autoplay, no transitions. **Desire**
 - **Story figures**: crossfade + scale .82→1 + rotate −4°→0, 700ms — new
   chapter "settles into place." **Desire**
 - **Gift box**: lid `translateY(-46px) rotate(-7deg)`, 1.1s lux — slow enough

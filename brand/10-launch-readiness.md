@@ -162,6 +162,11 @@ That decision is worth making before writing any more code.
 - **Compliance:** a real FSSAI licence and real reviews are said to exist;
   both still need to be supplied and wired in.
 
+**2026-12-09 — hero:** particle canvas replaced by the Shelf I hero
+(`shelf.js`, pack cut-outs in `assets/shelf/`). Note for Phase 2: the hero
+volumes carry `data-price` — one more price location for `products.js` to
+absorb (gap #15).
+
 ## Status by gap
 
 | # | Gap | Phase | Status |

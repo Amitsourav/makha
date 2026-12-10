@@ -17,12 +17,14 @@ section (e.g. `index.html?jump=gifting`).
 ## Pages
 | File | Purpose |
 |---|---|
-| `index.html` / `main.js` | Homepage — particle hero, pinned scroll story, cart |
+| `index.html` / `main.js` / `shelf.js` | Homepage — Shelf I hero (six volumes, spine-out), pinned scroll story, cart |
 | `collection.html` / `collection.js` | Shelf I, the six volumes, mood filters |
 | `product.html` / `pdp.js` | PDP, `?v=<slug>` (salt, peri, bbq, cheese, choc, truffle) |
 | `gifting.html` / `gifting.js` | Gift box builder |
 | `standards.html`, `house-of-mithila.html` / `editorial.js` | Editorial |
 | `packaging-board.html` | Internal packaging system board (not linked in nav) |
+
+Hero pack cut-outs live in `assets/shelf/` (516×600, transparent, all six on one canvas and baseline — keep it that way or the shelf goes uneven).
 
 `styles.css` is the shared design system; each page adds its own stylesheet.
 Cart state is shared across pages via `localStorage('sva-cart')`.

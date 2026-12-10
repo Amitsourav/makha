@@ -10,9 +10,9 @@ place by doing one of four jobs: (1) building desire, (2) proving craft,
 | # | Interaction | Spec | Why it exists |
 |---|---|---|---|
 | 1 | Hero load choreography | 6 elements rise 28px/1s, 90ms stagger | First impression = composed, unhurried. Confidence is the message. |
-| 2 | Makhana particle field | ≤22 canvas spheres, depth-layered, 2×DPR cap | The "3D floating makhana" brief, honestly: it puts the product in the air without fake WebGL renders. Desire. |
-| 3 | Mouse parallax on field | lerp 0.045, ±46px by depth | Depth = physical presence. Slow lerp keeps it liquid, never twitchy. |
-| 4 | Scroll flavor-tinting | field lerps cream→flavor hues over first viewport | The brief's "makhana becomes flavor particles" — foreshadows the gallery. Poetic, nearly free. |
+| 2 | ~~Makhana particle field~~ (replaced 2026-12-09 by #23) | ≤22 canvas spheres, depth-layered, 2×DPR cap | The "3D floating makhana" brief, honestly: it puts the product in the air without fake WebGL renders. Desire. |
+| 3 | ~~Mouse parallax on field~~ (replaced 2026-12-09 by #23) | lerp 0.045, ±46px by depth | Depth = physical presence. Slow lerp keeps it liquid, never twitchy. |
+| 4 | ~~Scroll flavor-tinting~~ (replaced 2026-12-09 by #23) | field lerps cream→flavor hues over first viewport | The brief's "makhana becomes flavor particles" — foreshadows the gallery. Poetic, nearly free. |
 | 5 | Rotating roast stamp | 26s/revolution | Provenance as a living seal. 26s is watch-movement slow — luxury pace. |
 | 6 | Scroll cue | 2.2s repeating drop | Guides the journey; full-screen heroes need an exit signpost. |
 | 7 | Ticker marquee | 30s loop, one direction | Brand rhythm + fact repetition (grade, no palm oil). Proof by drumbeat. |
@@ -30,6 +30,7 @@ place by doing one of four jobs: (1) building desire, (2) proving craft,
 | 19 | Free-ship meter copy | live ₹-to-go in drawer | The single highest-ROI AOV interaction on the site. |
 | 20 | Roast pulse dot | 2s ring | True urgency (roast really ships Friday). Quietest possible signal. |
 | 21 | FAQ + rotate, single-open | 45° plus | Objection cleanup with tidy state; single-open keeps focus. |
+| 23 | Hero shelf — Shelf I | six packs spine-out on a copper plank; hover (desktop) / tap or swipe (touch) / arrows (keyboard) turns one to face front, 0.8–0.9s lux, transform+opacity only; autoplay one pass then rests on No.01, stops on first touch | The Library (09) made physical: the range reads as a collected set, and the product itself is on the first screen. Replaces the particle field — one motion focus per viewport. |
 | 22 | Button/link hovers | −2px + shadow / arrow +4px | Consistent affordance grammar site-wide. |
 
 ## CUT — and why (the discipline that makes the rest premium)

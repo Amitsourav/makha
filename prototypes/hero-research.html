@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hero concepts from research — previews</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<style>
+/* Prototype page. Palette and type = existing tokens in styles.css. */
+body{ background:var(--beige); }
+.wrap{ width:min(1180px, 94vw); margin:0 auto; padding:3rem 0 6rem; }
+.top h1{ font-family:var(--font-display); font-weight:400; font-size:clamp(2rem,4vw,3rem); line-height:1.1; }
+.top p{ margin-top:.6rem; color:var(--ink-70); max-width:48rem; }
+.top nav{ display:flex; flex-wrap:wrap; gap:.45rem; margin-top:1.3rem; }
+.top nav a{ font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; font-weight:600; text-decoration:none;
+  padding:.5rem .9rem; border:1px solid var(--ink-12); border-radius:99px; background:var(--cream); }
+.top nav a.rec{ background:var(--espresso); color:var(--cream); border-color:var(--espresso); }
+
+.concept{ margin-top:3.2rem; scroll-margin-top:1rem; }
+.meta{ display:flex; flex-wrap:wrap; align-items:baseline; gap:.4rem 1rem; margin-bottom:.9rem; }
+.meta .n{ font-size:.72rem; letter-spacing:.22em; text-transform:uppercase; color:var(--copper); font-weight:600; }
+.meta h2{ font-family:var(--font-display); font-weight:400; font-size:1.7rem; line-height:1.15; }
+.meta .rec-tag{ font-size:.66rem; letter-spacing:.18em; text-transform:uppercase; font-weight:700; color:var(--cream);
+  background:var(--sindoor); padding:.3rem .6rem; border-radius:99px; }
+.meta p{ flex-basis:100%; color:var(--ink-70); font-size:.92rem; max-width:52rem; }
+.meta .ref{ flex-basis:100%; color:var(--ink-50); font-size:.8rem; }
+.needs{ display:inline-block; font-size:.66rem; letter-spacing:.14em; text-transform:uppercase; font-weight:600;
+  color:var(--sindoor); border:1px dashed var(--sindoor); padding:.22rem .55rem; border-radius:4px; margin-right:.35rem; }
+.replay{ position:absolute; right:1rem; bottom:1rem; z-index:20; font-size:.7rem; letter-spacing:.14em; text-transform:uppercase;
+  font-weight:600; padding:.55rem .9rem; border-radius:99px; border:1px solid var(--ink-12); background:rgba(248,244,238,.9); color:var(--espresso); }
+.frame{ position:relative; overflow:hidden; border-radius:var(--r-l); background:var(--cream); box-shadow:var(--shadow-2);
+  min-height:clamp(560px, 78vh, 740px); isolation:isolate; }
+.frame--scroll{ overflow:clip; }
+.placeholder-note{ position:absolute; z-index:15; left:1rem; top:1rem; font-size:.62rem; letter-spacing:.14em; text-transform:uppercase;
+  font-weight:600; color:var(--cream); background:rgba(44,29,24,.72); padding:.35rem .6rem; border-radius:4px; }
+
+/* shared entrance: lines rise in reading order (05-interaction #1 physics) */
+.rise{ opacity:0; transform:translateY(22px); transition:opacity .9s var(--ease-lux), transform .9s var(--ease-lux); }
+.play .rise{ opacity:1; transform:none; }
+.play .r1{ transition-delay:.1s } .play .r2{ transition-delay:.35s } .play .r3{ transition-delay:.6s }
+.play .r4{ transition-delay:.85s } .play .r5{ transition-delay:1.1s } .play .r6{ transition-delay:1.35s }
+.btn-s{ padding:.85rem 1.4rem; font-size:.72rem; }
+
+/* ═ 1 · THIS WEEK'S LOT ═══════════════════════════════════════ */
+.lot{ display:grid; grid-template-columns:1.1fr .9fr; align-items:center; gap:2rem; padding:clamp(2rem,5vw,4.5rem); min-height:inherit; }
+.lot__eyebrow{ display:flex; align-items:center; gap:.6rem; }
+.lot__eyebrow i{ width:8px; height:8px; border-radius:50%; background:var(--sindoor); box-shadow:0 0 0 4px rgba(176,80,28,.15); }
+.lot h3{ font-family:var(--font-display); font-weight:400; font-size:clamp(2.6rem,6vw,5rem); line-height:1.02; margin-top:1rem; }
+.lot h3 em{ color:var(--cocoa); }
+.lot__entry{ margin-top:1.6rem; border-top:1px solid var(--ink-12); border-bottom:1px solid var(--ink-12); padding:.9rem 0;
+  display:grid; grid-template-columns:repeat(4, auto); gap:.3rem 1.6rem; justify-content:start; }
+.lot__entry dt{ font-size:.6rem; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-50); font-weight:600; }
+.lot__entry dd{ font-family:var(--font-display); font-size:1.05rem; }
+.lot__cta{ display:flex; gap:.8rem; flex-wrap:wrap; margin-top:1.6rem; }
+.lot__pack{ position:relative; justify-self:center; width:min(380px, 100%); }
+.lot__pack img{ width:100%; height:auto; transform:scale(1.04); opacity:0; transition:transform 1.4s var(--ease-lux) .3s, opacity 1s ease .3s; }
+.play .lot__pack img{ transform:none; opacity:1; }
+.lot__pack figcaption{ text-align:center; font-size:.72rem; letter-spacing:.18em; text-transform:uppercase; color:var(--copper); font-weight:600; margin-top:.4rem; }
+.proof{ display:flex; flex-wrap:wrap; gap:.5rem 1.4rem; margin-top:1.5rem; font-size:.78rem; color:var(--ink-70); font-weight:500; }
+.proof span::before{ content:"✦ "; color:var(--copper); }
+
+/* ═ 2 · MASTHEAD ══════════════════════════════════════════════ */
+.mast{ position:relative; min-height:inherit; display:flex; flex-direction:column; align-items:center; padding:clamp(2rem,4vw,3.5rem) 1.2rem 2rem; text-align:center; }
+.mast__word{ font-family:var(--font-display); font-weight:400; line-height:.9; color:var(--espresso);
+  font-size:clamp(6.5rem, 27vw, 21rem); letter-spacing:-.01em; margin-top:.2rem;
+  opacity:0; transform:scale(1.04); transition:opacity 1.1s ease, transform 1.6s var(--ease-lux); }
+.play .mast__word{ opacity:1; transform:none; }
+.mast__latin{ font-family:var(--font-display); font-style:italic; font-size:clamp(1.15rem,2.4vw,1.7rem); color:var(--cocoa); margin-top:.3rem; }
+.mast__pack{ width:clamp(170px, 26vw, 300px); margin-top:clamp(-5.5rem, -8vw, -2rem); position:relative; z-index:2;
+  filter:drop-shadow(0 22px 26px rgba(44,29,24,.22)); }
+.mast__pack img{ width:100%; height:auto; }
+.mast__foot{ display:flex; flex-direction:column; align-items:center; gap:.9rem; margin-top:1rem; }
+
+/* ═ 1+2 · RECOMMENDED ═════════════════════════════════════════ */
+.combo{ position:relative; min-height:inherit; display:flex; flex-direction:column; align-items:center; text-align:center; padding:clamp(1.6rem,3.5vw,3rem) 1.2rem 2.2rem; }
+.combo .mast__word{ font-size:clamp(6rem, 25vw, 19rem); }
+.combo__lot{ display:inline-flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:.35rem .9rem; margin-top:1.1rem;
+  font-size:.74rem; letter-spacing:.16em; text-transform:uppercase; font-weight:600; color:var(--ink-70);
+  border-top:1px solid var(--ink-12); border-bottom:1px solid var(--ink-12); padding:.7rem 1rem; }
+.combo__lot b{ color:var(--sindoor); font-weight:700; }
+.combo__lot i{ width:7px; height:7px; border-radius:50%; background:var(--sindoor); }
+.combo h3{ font-family:var(--font-display); font-weight:400; font-size:clamp(1.6rem,3.4vw,2.6rem); line-height:1.1; margin-top:1rem; }
+
+/* ═ 3 · LAWA ══════════════════════════════════════════════════ */
+.lawa{ background:var(--espresso); color:var(--cream); min-height:inherit; display:grid; place-items:center; padding:2.5rem 1.2rem; text-align:center; }
+.lawa__stage{ position:relative; width:clamp(200px, 34vw, 340px); aspect-ratio:1; margin:0 auto; }
+.lawa__raw, .lawa__pop{ position:absolute; inset:0; display:grid; place-items:center; }
+/* placeholder for a macro photo of the black, unroasted seed */
+.lawa__raw span{ width:44%; aspect-ratio:1; border-radius:50%;
+  background:radial-gradient(circle at 34% 30%, #6b5444, #2a1d16 45%, #120c09 80%);
+  box-shadow:inset -6px -8px 14px rgba(0,0,0,.6), 0 10px 26px rgba(0,0,0,.5); }
+.lawa__pop img{ width:82%; height:auto; filter:drop-shadow(0 18px 30px rgba(0,0,0,.55)); }
+.lawa__raw{ transition:transform .7s cubic-bezier(.5,0,.75,0), opacity .35s ease .45s; }
+.lawa__pop{ opacity:0; transform:scale(.52); transition:transform 1.3s var(--ease-lux) .62s, opacity .5s ease .62s; }
+.play .lawa__raw{ transform:scale(.9); opacity:0; }
+.play .lawa__pop{ opacity:1; transform:none; }
+.lawa__heat{ position:absolute; inset:18%; border-radius:50%; background:radial-gradient(closest-side, rgba(176,80,28,.55), transparent);
+  opacity:0; transform:scale(.6); transition:opacity .6s ease .2s, transform 1.2s var(--ease-lux) .2s; }
+.play .lawa__heat{ opacity:0; transform:scale(1.6); transition:opacity .9s ease .7s, transform 1.4s var(--ease-lux) .1s; }
+.lawa h3{ font-family:var(--font-display); font-weight:400; font-size:clamp(2.6rem,6vw,4.6rem); margin-top:1.4rem; }
+.lawa h3 span{ font-size:.5em; color:var(--copper-2); margin-left:.4rem; }
+.lawa p{ color:var(--cream-70); max-width:30rem; margin:.6rem auto 0; }
+.lawa .btn{ margin-top:1.4rem; }
+.lawa .replay{ background:rgba(248,244,238,.12); color:var(--cream); border-color:var(--cream-14); }
+
+/* ═ 4 · CHALNA (scroll) ═══════════════════════════════════════ */
+.chalna{ height:320vh; position:relative; }
+.chalna__pin{ position:sticky; top:0; height:100vh; max-height:820px; display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:2rem; padding:0 clamp(1.4rem,5vw,4rem); }
+.chalna__copy{ position:relative; min-height:12rem; }
+.chalna__step{ position:absolute; inset:0 auto auto 0; opacity:0; transform:translateY(16px); transition:opacity .5s ease, transform .6s var(--ease-lux); }
+.chalna__step.on{ opacity:1; transform:none; }
+.chalna__step h3{ font-family:var(--font-display); font-weight:400; font-size:clamp(2rem,4.4vw,3.6rem); line-height:1.06; }
+.chalna__step p{ margin-top:.8rem; color:var(--ink-70); max-width:26rem; }
+.chalna__rig{ position:relative; width:min(420px, 100%); aspect-ratio:1/1.15; justify-self:center; }
+.sieve{ position:absolute; left:0; right:0; top:42%; height:14%; }
+.sieve svg{ width:100%; height:100%; overflow:visible; }
+.cs{ position:absolute; left:0; top:0; will-change:transform, opacity; }
+.cs img{ width:100%; height:auto; display:block; }
+.chalna__bar{ position:absolute; left:clamp(1.4rem,5vw,4rem); bottom:2rem; width:120px; height:2px; background:var(--ink-12); }
+.chalna__bar i{ position:absolute; inset:0; background:var(--sindoor); transform-origin:0 50%; transform:scaleX(0); }
+
+/* ═ 5 · INDEX ═════════════════════════════════════════════════ */
+.index{ display:grid; grid-template-columns:1.15fr .85fr; min-height:inherit; }
+.index__list{ padding:clamp(1.8rem,4.5vw,4rem); }
+.index__list h3{ font-family:var(--font-display); font-weight:400; font-size:clamp(2.2rem,4.6vw,3.6rem); line-height:1.05; margin-top:.8rem; }
+.index__list ol{ list-style:none; margin-top:1.6rem; border-top:1px solid var(--ink-12); }
+.ix-row{ display:grid; grid-template-columns:3.2rem auto 1fr auto; align-items:baseline; gap:.8rem; width:100%; text-align:left;
+  padding:.95rem 0; border:0; border-bottom:1px solid var(--ink-12); background:none; color:inherit; cursor:pointer; }
+.ix-row .no{ font-family:var(--font-display); font-size:1.1rem; color:var(--copper); }
+.ix-row .nm{ font-family:var(--font-display); font-size:clamp(1.05rem,1.9vw,1.35rem); }
+.ix-row .ld{ border-bottom:1px dotted var(--ink-50); transform:translateY(-.3em); min-width:1rem; }
+.ix-row .pr{ font-size:.88rem; color:var(--ink-70); font-variant-numeric:tabular-nums; }
+.ix-row .md{ grid-column:2 / -1; font-size:.8rem; color:var(--ink-50); margin-top:-.2rem; }
+.ix-row:hover .nm, .ix-row.on .nm{ color:var(--sindoor); }
+.ix-row .th{ display:none; }
+.index__view{ position:relative; background:var(--beige); display:grid; place-items:center; overflow:hidden; }
+.index__view img{ position:absolute; width:min(78%, 360px); height:auto; opacity:0; transform:translateY(14px); transition:opacity .45s ease, transform .7s var(--ease-lux); }
+.index__view img.on{ opacity:1; transform:none; }
+.index__view .vol-no{ position:absolute; top:1.2rem; right:1.4rem; font-family:var(--font-display); font-size:5rem; line-height:1; color:rgba(44,29,24,.08); }
+/* product detail opened through a View Transition */
+.detail{ position:absolute; inset:0; z-index:12; background:var(--cream); display:none; grid-template-columns:1fr 1fr; align-items:center; gap:2rem; padding:clamp(1.6rem,4vw,3.5rem); }
+.detail.open{ display:grid; }
+.detail img{ width:min(100%, 380px); height:auto; justify-self:center; view-transition-name:ix-pack; }
+.detail h3{ font-family:var(--font-display); font-weight:400; font-size:clamp(2rem,4vw,3.2rem); line-height:1.05; }
+.detail p{ color:var(--ink-70); margin-top:.6rem; }
+.detail .row{ display:flex; gap:.8rem; align-items:center; margin-top:1.4rem; flex-wrap:wrap; }
+.detail .price{ font-family:var(--font-display); font-size:1.8rem; }
+.detail .back{ position:absolute; top:1rem; left:1rem; background:none; border:1px solid var(--ink-12); border-radius:99px; padding:.5rem .9rem; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; font-weight:600; }
+::view-transition-group(ix-pack){ animation-duration:.6s; animation-timing-function:cubic-bezier(.16,1,.3,1); }
+
+/* ═ 6 · FROM THE PONDS ════════════════════════════════════════ */
+.ponds{ position:relative; min-height:inherit; color:var(--cream); display:flex; align-items:flex-end; padding:clamp(1.8rem,5vw,4.5rem); }
+/* placeholder for a dawn photograph of a Darbhanga makhana pond */
+.ponds__bg{ position:absolute; inset:0; z-index:-1; transform:scale(1.05); transition:transform 4.5s var(--ease-lux);
+  background:
+    radial-gradient(ellipse 18% 5% at 22% 62%, rgba(92,64,51,.9) 0 60%, transparent 62%),
+    radial-gradient(ellipse 13% 3.6% at 64% 70%, rgba(92,64,51,.85) 0 60%, transparent 62%),
+    radial-gradient(ellipse 10% 2.8% at 82% 58%, rgba(92,64,51,.8) 0 60%, transparent 62%),
+    radial-gradient(ellipse 22% 6% at 44% 84%, rgba(69,41,26,.9) 0 60%, transparent 62%),
+    repeating-linear-gradient(to bottom, rgba(248,244,238,.05) 0 1px, transparent 1px 9px),
+    linear-gradient(to bottom, #E6DBC9 0%, #C9A578 30%, #5C4033 46%, #2C1D18 100%); }
+.play .ponds__bg{ transform:none; }
+.ponds__shade{ position:absolute; inset:0; z-index:-1; background:linear-gradient(to top, rgba(44,29,24,.85), rgba(44,29,24,0) 60%); }
+.ponds__lines{ max-width:40rem; }
+.ponds__lines p{ font-family:var(--font-display); font-size:clamp(1.5rem,3.4vw,2.5rem); line-height:1.18; }
+.ponds__lines p + p{ margin-top:.5rem; }
+.ponds__lines .muted{ color:var(--copper-2); }
+.ponds .btn{ margin-top:1.6rem; }
+
+/* ═ 7 · MITHILA LINE ══════════════════════════════════════════ */
+.mline{ position:relative; min-height:inherit; display:grid; place-items:center; padding:clamp(1.4rem,3vw,2.5rem); }
+.mline__frame{ position:absolute; inset:clamp(.9rem,2.4vw,1.8rem); }
+.mline__frame svg{ width:100%; height:100%; overflow:visible; }
+.mline__frame path, .mline__frame rect, .mline__frame ellipse{ fill:none; stroke:var(--copper); stroke-linecap:round; stroke-linejoin:round;
+  stroke-dasharray:var(--len); stroke-dashoffset:var(--len); transition:stroke-dashoffset 2.4s var(--ease-lux); }
+.play .mline__frame path, .play .mline__frame rect, .play .mline__frame ellipse{ stroke-dashoffset:0; }
+.mline__inner{ position:relative; z-index:2; display:grid; grid-template-columns:1fr auto; align-items:center; gap:2rem; max-width:58rem; padding:2rem; }
+.mline__inner h3{ font-family:var(--font-display); font-weight:400; font-size:clamp(2.2rem,5vw,4rem); line-height:1.05; }
+.mline__inner p{ margin-top:.8rem; color:var(--ink-70); max-width:24rem; }
+.mline__inner img{ width:clamp(170px, 24vw, 280px); height:auto; }
+
+/* ═ 8 · SEASON LEDGER ═════════════════════════════════════════ */
+.ledger{ display:grid; grid-template-columns:1fr 1fr; min-height:inherit; }
+.ledger__pond{ position:relative; overflow:hidden; background:linear-gradient(to bottom, #5C4033, #2C1D18); }
+.ripple{ position:absolute; left:var(--x); top:var(--y); width:220px; height:60px; margin:-30px 0 0 -110px; border-radius:50%;
+  border:1.5px solid rgba(201,165,120,.55); opacity:0; animation:ripple 6s linear infinite; animation-delay:var(--d); }
+@keyframes ripple{ 0%{ transform:scale(.1); opacity:0; } 15%{ opacity:.9; } 100%{ transform:scale(1.6); opacity:0; } }
+.paused .ripple{ animation-play-state:paused; }
+.ledger__pond .leaf{ position:absolute; border-radius:50%; background:rgba(92,64,51,.95); box-shadow:inset 0 2px 0 rgba(201,165,120,.25); }
+.ledger__page{ position:relative; padding:clamp(1.8rem,4vw,3.2rem) clamp(1.6rem,4vw,3rem) clamp(1.8rem,4vw,3rem) clamp(2.6rem,5vw,4rem);
+  background:var(--cream); background-image:repeating-linear-gradient(to bottom, transparent 0 33px, rgba(169,124,80,.2) 33px 34px); background-position:0 7.4rem; }
+.ledger__page::before{ content:""; position:absolute; top:0; bottom:0; left:clamp(1.6rem,3.4vw,2.8rem); width:1.5px; background:var(--sindoor); opacity:.7; }
+.ledger__page h3{ font-family:var(--font-display); font-weight:400; font-size:clamp(1.9rem,3.8vw,3rem); line-height:1.05; }
+.ledger__page .sub{ font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; color:var(--copper); font-weight:600; margin-top:.5rem; }
+.ledger__rows{ margin-top:1.5rem; }
+.ledger__rows div{ display:grid; grid-template-columns:4.2rem 4.6rem 1fr auto; gap:.6rem; line-height:34px; font-size:.86rem; font-variant-numeric:tabular-nums; }
+.ledger__rows b{ font-weight:600; color:var(--sindoor); }
+.ledger__rows div.now{ font-weight:600; }
+.pause{ position:absolute; z-index:5; top:1rem; right:1rem; display:flex; align-items:center; gap:.45rem; font-size:.7rem; letter-spacing:.14em;
+  text-transform:uppercase; font-weight:600; color:var(--cream); background:rgba(248,244,238,.12); border:1px solid rgba(248,244,238,.3);
+  border-radius:99px; padding:.5rem .85rem; }
+
+/* ═ mobile ═══════════════════════════════════════════════════ */
+@media (max-width: 760px){
+  .frame{ min-height:auto; }
+  .lot{ grid-template-columns:1fr; padding:2rem 1.3rem 4rem; }
+  .lot__pack{ order:-1; width:min(220px, 62%); }
+  .lot__entry{ grid-template-columns:repeat(2, auto); }
+  .chalna{ height:300vh; }
+  .chalna__pin{ grid-template-columns:1fr; grid-template-rows:auto 1fr; padding:2rem 1.3rem; align-content:start; }
+  .chalna__copy{ min-height:10.5rem; }
+  .chalna__rig{ width:min(300px, 80%); }
+  .index{ grid-template-columns:1fr; }
+  .index__view{ display:none; }
+  .ix-row{ grid-template-columns:2.4rem 3rem 1fr; align-items:center; }
+  .ix-row .th{ display:block; grid-row:1 / 3; grid-column:2; width:3rem; height:auto; }
+  .ix-row .no{ grid-row:1 / 3; }
+  .ix-row .nm{ grid-column:3; }
+  .ix-row .ld{ display:none; }
+  .ix-row .pr{ grid-column:3; grid-row:2; }
+  .ix-row .md{ display:none; }
+  .detail{ grid-template-columns:1fr; text-align:center; padding:3.5rem 1.3rem 2rem; align-content:start; }
+  .detail img{ width:min(240px, 70%); }
+  .detail .row{ justify-content:center; }
+  .ponds{ min-height:620px; }
+  .mline__inner{ grid-template-columns:1fr; text-align:center; justify-items:center; padding:3rem 1.4rem; }
+  .mline__inner p{ margin-inline:auto; }
+  .ledger{ grid-template-columns:1fr; }
+  .ledger__pond{ min-height:200px; }
+  .ledger__rows div{ grid-template-columns:3.6rem 3.6rem 1fr; font-size:.8rem; }
+  .ledger__rows div span:last-child{ display:none; }
+  .ledger__rows div.now span:nth-child(3)::after{ content:" · roasting now"; color:var(--sindoor); }
+  .combo .mast__pack{ margin-top:-.4rem; }
+  .replay{ top:1rem; bottom:auto; }
+  .mline__frame ellipse{ display:none; }
+}
+@media (prefers-reduced-motion: reduce){
+  .ripple{ animation:none; opacity:.4; transform:scale(1); }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <p class="eyebrow">Prototype · from the hero research · not linked from the site</p>
+    <h1>Eight hero ideas, previewed</h1>
+    <p>Real packs and real brand type and colour throughout. Where an idea needs photography or artwork that doesn't exist yet, it's stood in for and marked <span class="needs">Needs …</span>. Lot numbers and ledger rows are sample data. Each hero plays when it scrolls into view; use Replay to see it again.</p>
+    <nav>
+      <a class="rec" href="#combo">★ 1 + 2 recommended</a>
+      <a href="#lot">1 · This week's lot</a><a href="#mast">2 · मखाना masthead</a><a href="#lawa">3 · Lawa</a>
+      <a href="#chalna">4 · The chalna</a><a href="#index">5 · The index</a><a href="#ponds">6 · From the ponds</a>
+      <a href="#mline">7 · Mithila line</a><a href="#ledger">8 · Season ledger</a>
+    </nav>
+  </header>
+
+  <!-- ★ RECOMMENDED -->
+  <section class="concept" id="combo">
+    <div class="meta"><span class="n">Ideas 1 + 2</span><h2>The masthead with this week's lot</h2><span class="rec-tag">Research pick</span>
+      <p>The big Devanagari word owns the page the way a journal's nameplate does; the pouch overlaps it; underneath, one line states the real batch. Uses only assets that exist today and costs almost nothing in load time.</p>
+      <p class="ref">Grounded in: Sey Coffee (named lot as hero), Graza (harvest date as the claim), Subko / Raw Mango (native-script identity), Savor (Webby 2026, type-led calm).</p></div>
+    <div class="frame" data-play>
+      <div class="combo">
+        <p class="eyebrow rise r1">Mithila, Bihar · GI-tagged makhana</p>
+        <div class="mast__word" lang="hi">मखाना</div>
+        <div class="mast__pack rise r2"><img data-featured src="../assets/shelf/bbq.webp" alt="" width="516" height="600"></div>
+        <div class="combo__lot rise r3"><i></i><span>This week's lot</span><b data-lotno>Lot 50</b><span data-lotvol>Vol. No.03</span><span data-roasted>Roasted Tue 8 Dec</span><span>Darbhanga</span></div>
+        <h3 class="rise r4">Hand-graded. Roasted this week.</h3>
+        <div class="lot__cta rise r5" style="justify-content:center"><a class="btn btn--dark btn-s" href="#">Shop this week's roast</a><a class="btn btn--ghost btn-s" href="#">All six volumes</a></div>
+      </div>
+      <button class="replay" type="button">Replay</button>
+    </div>
+  </section>
+
+  <!-- 1 -->
+  <section class="concept" id="lot">
+    <div class="meta"><span class="n">Idea 1</span><h2>This week's lot</h2>
+      <p>The headline is the roast date. Freshness stops being a claim and becomes a fact you can check, the way specialty coffee prints the roast day. The featured volume changes weekly with the lot.</p>
+      <p class="ref">Grounded in: Sey Coffee (current lot + tasting notes), Graza (harvest date), Pump Street (baked and dispatched same day), Diaspora Co. (proof strip under the hero).</p></div>
+    <div class="frame" data-play>
+      <div class="lot">
+        <div>
+          <p class="eyebrow lot__eyebrow rise r1"><i></i>This week's lot</p>
+          <h3 class="rise r2">Roasted <em data-day>Tuesday,</em><br><span data-date>8 December.</span></h3>
+          <dl class="lot__entry rise r3">
+            <div><dt>Lot</dt><dd data-lotno>50</dd></div>
+            <div><dt>Volume</dt><dd data-lotvol>No.03 · Smoked BBQ</dd></div>
+            <div><dt>Grade</dt><dd>6-suta, hand-sieved</dd></div>
+            <div><dt>Origin</dt><dd>Darbhanga, Mithila</dd></div>
+          </dl>
+          <div class="lot__cta rise r4"><a class="btn btn--dark btn-s" href="#">Shop this week's roast</a><a class="btn btn--ghost btn-s" href="#">How we grade</a></div>
+          <div class="proof rise r5"><span>GI-tagged Mithila makhana</span><span>Roasted, never fried</span><span>Ships Friday</span></div>
+        </div>
+        <figure class="lot__pack"><img data-featured src="../assets/shelf/bbq.webp" alt="" width="516" height="600"><figcaption data-lotvol2>Vol. No.03 · this week</figcaption></figure>
+      </div>
+      <button class="replay" type="button">Replay</button>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="concept" id="mast">
+    <div class="meta"><span class="n">Idea 2</span><h2>मखाना masthead</h2>
+      <p>Type-led. One Devanagari word in Rozha One fills the screen like a newspaper nameplate, with the Latin line answering underneath. No premium Indian brand the research found uses native script this large in its web hero.</p>
+      <p class="ref">Grounded in: Subko's three-script lockup, Raw Mango's Devanagari wordmark, Naviluna's Kannada letter, Escape Coffee / Aupale (calm type-led Awwwards winners).</p></div>
+    <div class="frame" data-play>
+      <div class="mast">
+        <div class="mast__word" lang="hi">मखाना</div>
+        <p class="mast__latin rise r2">Makhana, from the ponds of Mithila.</p>
+        <div class="mast__pack rise r3" style="margin-top:1.2rem"><img src="../assets/shelf/salt.webp" alt="" width="516" height="600"></div>
+        <div class="mast__foot rise r4"><a class="btn btn--dark btn-s" href="#">Shop the six volumes</a></div>
+      </div>
+      <button class="replay" type="button">Replay</button>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="concept" id="lawa">
+    <div class="meta"><span class="n">Idea 3</span><h2>Lawa: one seed, one pop</h2>
+      <p>The one transformation only makhana has: a hard black seed, roasted in iron, splits into the white puff. Played once, in under two seconds, as a cross-fade between two macro photographs.</p>
+      <p class="ref">Grounded in: More Nutrition and SPYLT (single product reveal), Delta Cafés (scale-in of one macro image). <span class="needs">Needs: 2-frame macro shoot, raw seed + popped</span></p></div>
+    <div class="frame" data-play>
+      <span class="placeholder-note">Black seed is a stand-in · popped seed is a real crop</span>
+      <div class="lawa">
+        <div>
+          <div class="lawa__stage">
+            <div class="lawa__heat"></div>
+            <div class="lawa__raw"><span></span></div>
+            <div class="lawa__pop"><img src="assets/seed-a.webp" alt="" width="160" height="162"></div>
+          </div>
+          <h3 class="rise r5">Lawa.<span lang="hi">लावा</span></h3>
+          <p class="rise r6">Roasted in an iron pan until the hard black seed splits and blooms. In Mithila, the popped seed has its own name.</p>
+          <a class="btn btn--cream btn-s rise r6" href="#">Taste this week's lot</a>
+        </div>
+      </div>
+      <button class="replay" type="button">Watch it pop</button>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="concept" id="chalna">
+    <div class="meta"><span class="n">Idea 4</span><h2>The chalna: sorting by size, on scroll</h2>
+      <p>Scroll, and a handful of makhana drops onto a grading sieve. The small ones fall through; only the largest stay. "Hand-graded" shown, not said. Scroll inside this panel to play it.</p>
+      <p class="ref">Grounded in: More Nutrition (scroll-scrubbed product story), Hungry Tiger (Awwwards SOTD 2025, chaptered Indian-food story). <span class="needs">Needs: seed cut-outs in true sizes</span></p></div>
+    <div class="frame frame--scroll" style="min-height:0">
+      <div class="chalna" id="chalnaTrack">
+        <div class="chalna__pin">
+          <div class="chalna__copy">
+            <div class="chalna__step" data-step="0"><p class="eyebrow">The grade</p><h3>Every seed goes through the chalna.</h3><p>A woven sieve, shaken by hand. It's how Mithila has always sorted makhana.</p></div>
+            <div class="chalna__step" data-step="1"><p class="eyebrow">The grade</p><h3>The small ones fall through.</h3><p>They're good makhana. They're just not ours.</p></div>
+            <div class="chalna__step" data-step="2"><p class="eyebrow">The grade</p><h3>Only the largest stay.</h3><p>6-suta lawa. One handful in many makes the cut. <a href="#" style="color:var(--sindoor)">Shop the grade →</a></p></div>
+          </div>
+          <div class="chalna__rig" id="chalnaRig">
+            <div class="sieve"><svg viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true">
+              <ellipse cx="200" cy="30" rx="196" ry="26" fill="none" stroke="#A97C50" stroke-width="5"/>
+              <ellipse cx="200" cy="30" rx="186" ry="21" fill="rgba(201,165,120,.18)" stroke="#5C4033" stroke-width="1"/>
+              <g stroke="rgba(92,64,51,.45)" stroke-width="1">
+                <path d="M40 22 L360 22 M24 30 L376 30 M40 38 L360 38 M70 14 L330 14 M70 46 L330 46"/>
+                <path d="M80 10 L60 50 M120 7 L105 53 M160 5 L152 55 M200 4 L200 56 M240 5 L248 55 M280 7 L295 53 M320 10 L340 50"/>
+              </g></svg></div>
+          </div>
+          <div class="chalna__bar"><i id="chalnaBar"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="concept" id="index">
+    <div class="meta"><span class="n">Idea 5</span><h2>The index: a contents page for the Library</h2>
+      <p>The six volumes as a book's table of contents: number, name, mood, price on a dotted leader. Hover a line and its pack appears; tap it and the pack carries straight into the product page with a View Transition. All six visible at once, no carousel.</p>
+      <p class="ref">Grounded in: Dandelion and Mast (one quiet list of products), Baymard on carousels (static sections beat rotation on mobile), View Transitions (Baseline Oct 2025).</p></div>
+    <div class="frame" id="ixFrame">
+      <div class="index">
+        <div class="index__list">
+          <p class="eyebrow">Shelf I · Makhana</p>
+          <h3>Contents</h3>
+          <ol id="ixList"></ol>
+        </div>
+        <div class="index__view" id="ixView"><span class="vol-no" id="ixNo">01</span></div>
+      </div>
+      <div class="detail" id="ixDetail">
+        <button class="back" type="button" id="ixBack">← Contents</button>
+        <img id="ixDetailImg" src="../assets/shelf/salt.webp" alt="" width="516" height="600">
+        <div><p class="eyebrow" id="ixDetailNo">Vol. No.01</p><h3 id="ixDetailName"></h3><p id="ixDetailMood"></p>
+          <div class="row"><span class="price" id="ixDetailPrice"></span><a class="btn btn--dark btn-s" href="#">Add to cart</a></div>
+          <p style="font-size:.8rem;color:var(--ink-50);margin-top:1rem">(Mock product page — in the real site this is product.html, reached with a cross-page View Transition.)</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="concept" id="ponds">
+    <div class="meta"><span class="n">Idea 6</span><h2>From the ponds</h2>
+      <p>Editorial. Four short lines arrive one at a time over a single dawn photograph of a Mithila pond: water, leaves, light. No divers, no workers romanticised. The whole sequence finishes inside five seconds.</p>
+      <p class="ref">Grounded in: Aupale ("From the silence of Canada's northern valleys…"), Savor, Escape Coffee (manifesto lines + slow image). <span class="needs">Needs: pond photograph at dawn, Darbhanga</span></p></div>
+    <div class="frame" data-play>
+      <span class="placeholder-note">Painted stand-in · real photograph needed</span>
+      <div class="ponds">
+        <div class="ponds__bg"></div><div class="ponds__shade"></div>
+        <div class="ponds__lines">
+          <p class="rise r1">Before dawn, the ponds of Mithila are still.</p>
+          <p class="rise r2">The seed waits a metre down, in the silt.</p>
+          <p class="rise r3 muted">We sieve it by hand, and keep only the largest.</p>
+          <p class="rise r4">Then we roast it, this week, not last season.</p>
+          <a class="btn btn--cream btn-s rise r5" href="#">Shop this week's lot</a>
+        </div>
+      </div>
+      <button class="replay" type="button">Replay</button>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section class="concept" id="mline">
+    <div class="meta"><span class="n">Idea 7</span><h2>Mithila line</h2>
+      <p>Mithila painting's line work, not its paintings: a copper double border, fine hatching, one pair of fish, one ripple, drawing itself once around the pack. The art would be commissioned from a Mithila artist and credited by name.</p>
+      <p class="ref">Grounded in: Kalkandu (Tanjore reworked into original non-religious art, It's Nice That 2024); avoids the commodified full-Madhubani look (Horlicks, Chumbak). <span class="needs">Needs: commissioned line art from a Mithila artist</span></p></div>
+    <div class="frame" data-play>
+      <span class="placeholder-note">Line art is a stand-in for the commission</span>
+      <div class="mline">
+        <div class="mline__frame"><svg viewBox="0 0 1000 640" preserveAspectRatio="none" aria-hidden="true">
+          <rect x="4" y="4" width="992" height="632" rx="6" style="--len:3300" stroke-width="2"/>
+          <rect x="18" y="18" width="964" height="604" rx="4" style="--len:3200" stroke-width="1"/>
+          <path d="M18 60 L60 18 M18 100 L100 18 M18 140 L140 18" style="--len:200" stroke-width="1"/>
+          <path d="M982 580 L940 622 M982 540 L900 622 M982 500 L860 622" style="--len:200" stroke-width="1"/>
+          <path d="M70 560 C110 520 170 520 210 560 C170 600 110 600 70 560 Z M210 560 L236 542 L236 578 Z" style="--len:420" stroke-width="1.6"/>
+          <path d="M260 590 C300 550 360 550 400 590 C360 630 300 630 260 590 Z M260 590 L234 572 L234 608 Z" style="--len:420" stroke-width="1.6"/>
+          <circle cx="110" cy="556" r="4" style="--len:30"/><circle cx="360" cy="586" r="4" style="--len:30"/>
+          <ellipse cx="860" cy="90" rx="70" ry="14" style="--len:300" stroke-width="1.2"/>
+          <ellipse cx="860" cy="90" rx="44" ry="8" style="--len:200" stroke-width="1"/>
+          <ellipse cx="860" cy="90" rx="20" ry="3.5" style="--len:100" stroke-width="1"/>
+        </svg></div>
+        <div class="mline__inner">
+          <div><p class="eyebrow rise r1">Vol. No.06 · The flagship</p><h3 class="rise r2">Drawn in Mithila. Graded in Mithila.</h3>
+            <p class="rise r3">Black Truffle &amp; Pepper, from the season's largest seed.</p>
+            <a class="btn btn--dark btn-s rise r4" style="margin-top:1.3rem" href="#">Shop the flagship — ₹499</a></div>
+          <img class="rise r2" src="../assets/shelf/truffle.webp" alt="" width="516" height="600">
+        </div>
+      </div>
+      <button class="replay" type="button">Replay</button>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section class="concept" id="ledger">
+    <div class="meta"><span class="n">Idea 8</span><h2>Season ledger</h2>
+      <p>A bahi-khata-style ledger of this season's lots beside a slow, looping pond. The only idea with continuous motion, so it carries a visible pause control (WCAG 2.2.2), and it stops completely under reduced motion.</p>
+      <p class="ref">Grounded in: Two Brothers' "Farmers Kitaab" farm journal, Pattri's railway-ticket packaging, Sey's lot-by-lot catalogue. <span class="needs">Needs: real lot records · optional pond video</span></p></div>
+    <div class="frame" id="ledgerFrame">
+      <div class="ledger">
+        <div class="ledger__pond" id="ledgerPond">
+          <button class="pause" type="button" id="ledgerPause" aria-pressed="false">❚❚ Pause motion</button>
+          <span class="leaf" style="left:16%;top:30%;width:120px;height:34px"></span>
+          <span class="leaf" style="left:58%;top:62%;width:90px;height:26px"></span>
+          <span class="leaf" style="left:30%;top:78%;width:150px;height:40px"></span>
+          <span class="ripple" style="--x:40%;--y:45%;--d:0s"></span>
+          <span class="ripple" style="--x:68%;--y:30%;--d:2s"></span>
+          <span class="ripple" style="--x:30%;--y:66%;--d:4s"></span>
+        </div>
+        <div class="ledger__page">
+          <h3>Season ledger, 2026</h3>
+          <p class="sub">Every lot we roasted · sample data</p>
+          <div class="ledger__rows" id="ledgerRows"></div>
+          <a class="btn btn--dark btn-s" style="margin-top:1.2rem" href="#">Shop the current lot</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(() => {
+  const VOL = [
+    { slug:'salt',    no:'01', short:'Salt & Ghee',     name:'Himalayan Salt & A2 Ghee',  mood:'The quiet one. For evenings that need nothing added.', price:349 },
+    { slug:'peri',    no:'02', short:'Peri-Peri',       name:'Guntur Peri-Peri',          mood:'The loud one. Slow heat that earns its applause.',   price:349 },
+    { slug:'bbq',     no:'03', short:'Smoked BBQ',      name:'Smoked Paprika BBQ',        mood:'The campfire one. Open fire, politely tinned.',     price:349 },
+    { slug:'cheese',  no:'04', short:'Cheese & Garlic', name:'Amber Cheese & Garlic',     mood:'The dangerous one. Restraint sold separately.',     price:379 },
+    { slug:'choc',    no:'05', short:'Dark Chocolate',  name:'Dark Chocolate & Sea Salt', mood:'The midnight one. Dessert, quietly redeemed.',      price:399 },
+    { slug:'truffle', no:'06', short:'Black Truffle',   name:'Black Truffle & Pepper',    mood:'The occasion one. Lives on desks, gets defended.',  price:499 },
+  ];
+  const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rupees = n => '₹' + n.toLocaleString('en-IN');
+
+  /* ── the live lot: most recent Tuesday roast, ISO week as lot no. ── */
+  const now = new Date();
+  const roast = new Date(now); roast.setDate(now.getDate() - ((now.getDay() + 5) % 7));  // last Tuesday
+  const week = (d => { d = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    const day = d.getUTCDay() || 7; d.setUTCDate(d.getUTCDate() + 4 - day);
+    return Math.ceil(((d - new Date(Date.UTC(d.getUTCFullYear(), 0, 1))) / 864e5 + 1) / 7); })(roast);
+  const feat = VOL[week % 6];
+  const dd = roast.toLocaleDateString('en-IN', { day:'numeric', month:'long' });
+  document.querySelectorAll('[data-lotno]').forEach(e => e.textContent = (e.closest('.combo') ? 'Lot ' : '') + week);
+  document.querySelectorAll('[data-lotvol]').forEach(e => e.textContent = e.closest('.combo') ? `Vol. No.${feat.no} · ${feat.short}` : `No.${feat.no} · ${feat.short}`);
+  document.querySelectorAll('[data-lotvol2]').forEach(e => e.textContent = `Vol. No.${feat.no} · this week`);
+  document.querySelectorAll('[data-roasted]').forEach(e => e.textContent = 'Roasted ' + roast.toLocaleDateString('en-IN', { weekday:'short', day:'numeric', month:'short' }));
+  document.querySelectorAll('[data-day]').forEach(e => e.textContent = 'Tuesday,');
+  document.querySelectorAll('[data-date]').forEach(e => e.textContent = dd + '.');
+  document.querySelectorAll('[data-featured]').forEach(e => e.src = `../assets/shelf/${feat.slug}.webp`);
+
+  /* ── play-once heroes: start when 40% on screen; Replay restarts ── */
+  const frames = [...document.querySelectorAll('[data-play]')];
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('play'); io.unobserve(e.target); }
+  }), { threshold: .4 });
+  frames.forEach(f => {
+    io.observe(f);
+    f.querySelector('.replay')?.addEventListener('click', () => {
+      f.classList.remove('play'); void f.offsetWidth;
+      requestAnimationFrame(() => requestAnimationFrame(() => f.classList.add('play')));
+    });
+  });
+  // Mithila line: give every stroke its true length so the draw-on is exact
+  document.querySelectorAll('.mline__frame svg *').forEach(el => {
+    if (el.getTotalLength) el.style.setProperty('--len', Math.ceil(el.getTotalLength()));
+  });
+
+  /* ── 4 · chalna: scroll-scrubbed sieve ── */
+  {
+    const track = document.getElementById('chalnaTrack'), rig = document.getElementById('chalnaRig');
+    const steps = [...track.querySelectorAll('.chalna__step')], bar = document.getElementById('chalnaBar');
+    // size: 0 small, 1 medium, 2 large (stays). x as fraction of rig width.
+    const SEEDS = [[.12,0],[.26,2],[.38,1],[.5,0],[.6,2],[.72,1],[.84,0],[.2,1],[.44,2],[.66,0],[.78,2],[.32,0]];
+    const SIZE = [.1, .13, .18];
+    const els = SEEDS.map(([x, s], i) => {
+      const d = document.createElement('span'); d.className = 'cs';
+      d.innerHTML = `<img src="assets/seed-${i % 2 ? 'b' : 'a'}.webp" alt="">`;
+      rig.appendChild(d); return { d, x, s, r: (i * 47) % 360 };
+    });
+    const ease = t => 1 - Math.pow(1 - Math.max(0, Math.min(1, t)), 3);
+    function paint() {
+      const r = track.getBoundingClientRect();
+      const p = Math.max(0, Math.min(1, -r.top / (r.height - innerHeight)));
+      const W = rig.clientWidth, H = rig.clientHeight, sieveY = H * .42;
+      els.forEach((o, i) => {
+        const w = W * SIZE[o.s];
+        o.d.style.width = w + 'px';
+        // phase 1 (0–.33): drop onto the sieve; phase 2 (.33–.75): small then medium fall through
+        const land = ease((p - i * .012) / .3);
+        const fallStart = o.s === 0 ? .36 : o.s === 1 ? .5 : 9;
+        const fall = ease((p - fallStart) / .25);
+        const shake = p > .33 && p < .8 ? Math.sin(p * 90 + i) * 3 : 0;
+        const y = -w + (sieveY - w * .55 + w) * land + fall * (H - sieveY + w);
+        const x = o.x * W - w / 2 + shake;
+        o.d.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${o.r + land * 40 + fall * 120}deg)`;
+        o.d.style.opacity = (land > 0 ? 1 : 0) * (1 - fall * .9);
+      });
+      const step = p < .33 ? 0 : p < .62 ? 1 : 2;
+      steps.forEach((s, i) => s.classList.toggle('on', i === step));
+      bar.style.transform = `scaleX(${p})`;
+    }
+    addEventListener('scroll', () => requestAnimationFrame(paint), { passive: true });
+    addEventListener('resize', paint); paint();
+  }
+
+  /* ── 5 · index ── */
+  {
+    const list = document.getElementById('ixList'), view = document.getElementById('ixView'), no = document.getElementById('ixNo');
+    const det = document.getElementById('ixDetail');
+    list.innerHTML = VOL.map((v, i) => `<li><button class="ix-row${i ? '' : ' on'}" type="button" data-i="${i}">
+      <span class="no">${v.no}</span><img class="th" src="../assets/shelf/${v.slug}.webp" alt="">
+      <span class="nm">${v.name}</span><span class="ld"></span><span class="pr">${rupees(v.price)}</span>
+      <span class="md">${v.mood}</span></button></li>`).join('');
+    view.insertAdjacentHTML('beforeend', VOL.map((v, i) => `<img class="${i ? '' : 'on'}" data-i="${i}" src="../assets/shelf/${v.slug}.webp" alt="" width="516" height="600">`).join(''));
+    const rows = [...list.querySelectorAll('.ix-row')], imgs = [...view.querySelectorAll('img')];
+    const show = i => { rows.forEach((r, k) => r.classList.toggle('on', k === i)); imgs.forEach((m, k) => m.classList.toggle('on', k === i)); no.textContent = VOL[i].no; };
+    rows.forEach(r => {
+      r.addEventListener('pointerenter', () => show(+r.dataset.i));
+      r.addEventListener('focus', () => show(+r.dataset.i));
+      r.addEventListener('click', () => open(+r.dataset.i, r));
+    });
+    function swap(fn) { document.startViewTransition && !REDUCED ? document.startViewTransition(fn) : fn(); }
+    function open(i, row) {
+      const v = VOL[i];
+      // the source image (big view on desktop, thumbnail on mobile) gets the shared name
+      const src = getComputedStyle(view).display !== 'none' ? imgs[i] : row.querySelector('.th');
+      src.style.viewTransitionName = 'ix-pack';
+      document.getElementById('ixDetailImg').style.viewTransitionName = 'none';
+      swap(() => {
+        src.style.viewTransitionName = '';
+        document.getElementById('ixDetailImg').style.viewTransitionName = 'ix-pack';
+        document.getElementById('ixDetailImg').src = `../assets/shelf/${v.slug}.webp`;
+        document.getElementById('ixDetailNo').textContent = `Vol. No.${v.no}`;
+        document.getElementById('ixDetailName').textContent = v.name;
+        document.getElementById('ixDetailMood').textContent = v.mood;
+        document.getElementById('ixDetailPrice').textContent = rupees(v.price);
+        det.classList.add('open');
+      });
+      open.last = { src };
+    }
+    document.getElementById('ixBack').addEventListener('click', () => {
+      const src = open.last?.src, dimg = document.getElementById('ixDetailImg');
+      swap(() => { det.classList.remove('open'); dimg.style.viewTransitionName = 'none'; if (src) src.style.viewTransitionName = 'ix-pack'; });
+      setTimeout(() => { if (src) src.style.viewTransitionName = ''; }, 700);
+    });
+  }
+
+  /* ── 8 · ledger ── */
+  {
+    const rows = document.getElementById('ledgerRows');
+    const out = [];
+    for (let k = 5; k >= 0; k--) {
+      const d = new Date(roast); d.setDate(roast.getDate() - k * 7);
+      const v = VOL[(week - k + 600) % 6];
+      out.push(`<div class="${k ? '' : 'now'}"><b>Lot ${week - k}</b><span>${d.toLocaleDateString('en-IN', { day:'numeric', month:'short' })}</span><span>No.${v.no} · ${v.short}</span><span>${k ? 'Sold through' : 'Roasting now'}</span></div>`);
+    }
+    rows.innerHTML = out.join('');
+    const pond = document.getElementById('ledgerPond'), btn = document.getElementById('ledgerPause');
+    btn.addEventListener('click', () => {
+      const p = pond.classList.toggle('paused');
+      btn.setAttribute('aria-pressed', p); btn.textContent = p ? '▶ Play motion' : '❚❚ Pause motion';
+    });
+    if (REDUCED) { pond.classList.add('paused'); btn.hidden = true; }
+  }
+})();
+</script>
+</body>
+</html>
