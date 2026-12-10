@@ -15,7 +15,7 @@ back to reading the WebP header).
 import html, json, os, re, struct, subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = 'https://svasnacks.in'
+SITE = 'https://www.swasnacks.com'
 PAGE = {'salt': 'himalayan-salt-ghee-makhana.html', 'peri': 'peri-peri-makhana.html', 'bbq': 'smoked-bbq-makhana.html',
         'cheese': 'cheese-garlic-makhana.html', 'choc': 'dark-chocolate-makhana.html', 'truffle': 'black-truffle-makhana.html'}
 ORDER = ['salt', 'peri', 'bbq', 'cheese', 'choc', 'truffle']
@@ -74,10 +74,10 @@ def build(slug, P, tpl):
     rep('<title>स्वsnacks — The Makhana Library</title>', f'<title>{esc(title)}</title>')
     s = s.replace('content="Hand-graded 6-suta lawa makhana from the GI-tagged ponds of Mithila. Volume-numbered flavours, roasted weekly."', f'content="{esc(desc)}"')
     s = s.replace('content="स्वsnacks — The Makhana Library"', f'content="{esc(title)}"')
-    rep('<link rel="canonical" href="https://svasnacks.in/product.html">', f'<link rel="canonical" href="{url}">')
-    rep('<meta property="og:url" content="https://svasnacks.in/product.html">', f'<meta property="og:url" content="{url}">')
+    rep('<link rel="canonical" href="https://www.swasnacks.com/product.html">', f'<link rel="canonical" href="{url}">')
+    rep('<meta property="og:url" content="https://www.swasnacks.com/product.html">', f'<meta property="og:url" content="{url}">')
     rep('<meta property="og:type" content="website">', '<meta property="og:type" content="product">')
-    s = s.replace('https://svasnacks.in/og/product.jpg', hero_img)
+    s = s.replace('https://www.swasnacks.com/og/product.jpg', hero_img)
     rep('<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n', '')
     s = s.replace('content="स्वsnacks — SVA, Makhana House of Mithila"', f'content="{esc(name)} roasted makhana in the स्वsnacks tin"')
     rep('<body class="pdp-body', f'<body data-slug="{slug}" class="pdp-body')
