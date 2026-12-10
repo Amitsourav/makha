@@ -1,6 +1,6 @@
 # स्वsnacks (Sva Snacks)
 
-> स्वsnacks (pronounced "Sva Snacks", also written Svasnacks) is a direct-to-consumer snack brand from Bihar, India. It sells premium roasted makhana (fox nuts, lotus seeds, Euryale ferox) made from GI-tagged Mithila Makhana. Seeds are hand-graded to the 6-suta lawa grade (over 24 mm), roasted weekly in small batches in A2 ghee, butter or cold-pressed oil, never fried, with no palm oil and no maltodextrin. Ships across India; free shipping on orders over ₹999.
+> स्वsnacks (pronounced "Sva Snacks", also written Svasnacks) is a direct-to-consumer snack brand from Bihar, India. It sells premium roasted makhana (fox nuts, Euryale ferox; often mislabelled as "lotus seeds") made from GI-tagged Mithila Makhana. Seeds are hand-graded to the 6-suta lawa grade (over 24 mm), roasted weekly in small batches in A2 ghee, butter or cold-pressed oil, never fried, with no palm oil and no maltodextrin. Ships across India; free shipping on orders over ₹999.
 
 Every order ships from the current week's roast. Formats: Tin 80g, Glass jar 150g, Pouch 200g.
 
@@ -20,7 +20,15 @@ Every order ships from the current week's roast. Formats: Tin 80g, Glass jar 150
 - [The House of Mithila](https://www.swasnacks.com/house-of-mithila): where the makhana comes from — the ponds of Darbhanga and Madhubani in Mithila, Bihar; harvested by Mallah families from December to March, sun-cured, then popped by hand in hot sand.
 - [Our Standards](https://www.swasnacks.com/standards): the brand's written rules on ingredients, roasting, packaging, honesty and refunds.
 
+## Makhana guide (sourced, plain answers)
+- [The makhana guide](https://www.swasnacks.com/makhana-guide): index of all guides.
+- [What is makhana?](https://www.swasnacks.com/what-is-makhana): Euryale ferox, Mithila GI tag (2022), Bihar grows about 80–85% of India's makhana, grades (suta), how it is eaten.
+- [Makhana nutrition facts](https://www.swasnacks.com/makhana-nutrition): published ranges per 100 g of plain popped makhana — about 8.7–9.5 g protein, about 0.5 g fat, about 75–85 g carbohydrate, about 350–370 kcal.
+- [Makhana vs popcorn](https://www.swasnacks.com/makhana-vs-popcorn): per-100 g comparison with USDA air-popped popcorn.
+- [How makhana is harvested and popped](https://www.swasnacks.com/how-makhana-is-made): diving, sun-drying, size grading, roasting and hand-popping.
+
 ## Policies
+- [Shipping, returns & refunds](https://www.swasnacks.com/shipping-returns) · [Privacy](https://www.swasnacks.com/privacy) · [Terms of sale](https://www.swasnacks.com/terms)
 - 30-day taste guarantee: first order refunded in full, no return shipping.
 - Standing order: any flavour every four weeks at 15% off; pause or cancel any time.
 - Contact: namaste@svasnacks.in (corporate: gifting@svasnacks.in)

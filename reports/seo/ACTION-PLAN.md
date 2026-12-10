@@ -97,3 +97,23 @@ Audit date 2026-12-10 · branch redesign-deck · site not live yet (svasnacks.in
 - content hub and FAQ rewrite (#14, #15)
 - CSP header (#20)
 - off-site plan (#21–24)
+
+## Done on 2026-12-10, round 2 (live on www.swasnacks.com)
+- **#2 Clean URLs:** cleanUrls on, and every link, canonical, sitemap entry and JSON-LD URL is extensionless (`/peri-peri-makhana`). Old `.html` URLs 308-redirect to the new ones.
+- **#14 Content hub:** `/makhana-guide` plus four articles:
+  - `/what-is-makhana`
+  - `/makhana-nutrition`
+  - `/makhana-vs-popcorn`
+  - `/how-makhana-is-made`
+
+  Each has a short answer box, question-style H2s, a sources list, a "last reviewed" date, Article + FAQPage + BreadcrumbList JSON-LD, and no medical claims. Built by `tools/build-pages.py`; the content lives in `tools/guide_content.py`.
+- **#8 (partly) Policy pages:** `/shipping-returns`, `/privacy` (DPDP Act 2023) and `/terms`, linked from every footer. The dead `#` WhatsApp/Instagram links are removed until the real ones exist.
+- **#15 FAQ rewrite:** the homepage FAQ now has 10 questions, each opening with a direct answer and linking into the guide. The FAQPage JSON-LD was regenerated to match.
+- **Product schema:** delivery times (handling 0–7 days, transit 2–5 days) and a return-policy URL.
+- **Sitemap:** 19 URLs. llms.txt lists the guide and policies.
+
+**Owner to confirm:**
+- delivery fee below ₹999
+- the "7 days to report damage" window
+- the "5–7 working days" refund timing
+- legal review of the privacy and terms pages

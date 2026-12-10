@@ -133,10 +133,13 @@ def build(slug, P, tpl):
             'price': str(pr[key]), 'priceCurrency': 'INR', 'url': url,
             'availability': 'https://schema.org/PreOrder', 'itemCondition': 'https://schema.org/NewCondition',
             'seller': {'@id': f'{SITE}/#org'},
-            'shippingDetails': {'@type': 'OfferShippingDetails', 'shippingDestination': {'@type': 'DefinedRegion', 'addressCountry': 'IN'}},
+            'shippingDetails': {'@type': 'OfferShippingDetails', 'shippingDestination': {'@type': 'DefinedRegion', 'addressCountry': 'IN'},
+                'deliveryTime': {'@type': 'ShippingDeliveryTime',
+                    'handlingTime': {'@type': 'QuantitativeValue', 'minValue': 0, 'maxValue': 7, 'unitCode': 'DAY'},
+                    'transitTime': {'@type': 'QuantitativeValue', 'minValue': 2, 'maxValue': 5, 'unitCode': 'DAY'}}},
             'hasMerchantReturnPolicy': {'@type': 'MerchantReturnPolicy', 'applicableCountry': 'IN',
                 'returnPolicyCategory': 'https://schema.org/MerchantReturnFiniteReturnWindow', 'merchantReturnDays': 30,
-                'returnFees': 'https://schema.org/FreeReturn'}} for key, label, wt, _ in FORMATS]}
+                'returnFees': 'https://schema.org/FreeReturn', 'returnMethod': 'https://schema.org/ReturnByMail', 'url': f'{SITE}/shipping-returns'}} for key, label, wt, _ in FORMATS]}
     crumbs = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': f'{SITE}/'},
         {'@type': 'ListItem', 'position': 2, 'name': 'Makhana', 'item': f'{SITE}/collection'},
