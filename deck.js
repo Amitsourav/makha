@@ -141,30 +141,98 @@
     balls.forEach(b => { b.style.width = b.style.height = 2 * r + 'px'; });
     sim.bs = balls.map((_, i) => ({ x: r + sim.W * .04 + ((i * .618 * sim.W * .9) % (sim.W * .9)), y: -60 - i * 60 - (i % 3) * 30,
       vx: (i % 2 ? 1 : -1) * (40 + (i * 37) % 90), vy: 0, a: (i * 47) % 360, r }));
-    if (reduced) { for (let k = 0; k < 900; k++) stepBalls(sim.bs, sim.W, sim.H, 1 / 120); } else sim.on = true;
+    if (reduced) { for (let k = 0; k < 900; k++) stepBalls(sim.bs, sim.W, sim.H, 1 / 120); drawPile(); } else sim.on = true;
   };
   const drawPile = () => sim.bs.forEach((b, i) => {
     balls[i].style.transform = `translate3d(${(b.x - b.r).toFixed(1)}px,${(b.y - b.r).toFixed(1)}px,0) rotate(${b.a.toFixed(1)}deg)`;
   });
 
-  const setPose = (el, p, bw, bh) => {
-    el.style.transform = `translate3d(${(p.x - bw / 2).toFixed(1)}px,${(p.y - bh / 2).toFixed(1)}px,0) perspective(1400px) rotateY(${p.ry.toFixed(2)}deg) rotate(${p.r.toFixed(2)}deg) scale(${p.s.toFixed(4)})`;
-    el.style.opacity = p.o.toFixed(3);
+  /* ── write helpers: skip a style write when nothing changed ── */
+  const last = new WeakMap();
+  const put = (el, prop, v) => {
+    let m = last.get(el); if (!m) last.set(el, m = {});
+    if (m[prop] === v) return; m[prop] = v; el.style[prop] = v;
   };
-  const flag = (el, c, on) => el && el.classList.toggle(c, on);
-  const hh = () => parseFloat(getComputedStyle(root).getPropertyValue('--hh')) || 60;
-  const progress = (stage, pinH) => clamp(-(stage.getBoundingClientRect().top - hh()) / Math.max(1, stage.offsetHeight - pinH));
+  const setPose = (el, p, bw, bh) => {
+    put(el, 'transform', `translate3d(${(p.x - bw / 2).toFixed(1)}px,${(p.y - bh / 2).toFixed(1)}px,0) perspective(1400px) rotateY(${p.ry.toFixed(2)}deg) rotate(${p.r.toFixed(2)}deg) scale(${p.s.toFixed(4)})`);
+    put(el, 'opacity', p.o.toFixed(3));
+  };
+  const flag = (el, c, on) => { if (el && el.classList.contains(c) !== on) el.classList.toggle(c, on); };
+
+  /* ── geometry is measured once (and again on resize / layout change),
+        never inside the frame loop, so scrolling never forces a layout ── */
+  const G = { w: 0, vh: 0, hh: 60, st: {}, bands: null, lime: null };
+  const docTop = el => el.getBoundingClientRect().top + scrollY;
+  const inkWords = pin2 ? [...pin2.querySelectorAll('.dk-sw')] : [];
+  const bannerImg = banner && banner.querySelector(':scope > img');
+  const bannerUI = banner && banner.querySelector('.dk-banner-ui');
+  const BANNER_AR = 1340 / 1174;
+
+  function measure() {
+    G.w = document.documentElement.clientWidth; G.vh = innerHeight;
+    G.hh = parseFloat(getComputedStyle(root).getPropertyValue('--hh')) || 60;
+    for (const [k, s, pin] of [['s1', s1, pin1], ['s2', s2, pin2], ['s3', s3, pin3]]) {
+      if (s) G.st[k] = { top: docTop(s), height: s.offsetHeight, pinH: pin.clientHeight };
+    }
+    if (bands) G.bands = { top: docTop(bands), height: bands.offsetHeight };
+    if (lime) G.lime = { top: docTop(lime), height: lime.offsetHeight, half: (limeTrack.scrollWidth / 2) || 1 };
+    const w = G.w;
+
+    /* stage 1: the hero copy sits under the fanned hand */
+    if (s1 && heroFoot) {
+      const h = G.st.s1.pinH, n = deck.length, f = fanPose(0, n, w, h);
+      heroFoot.style.top = (fanPose(Math.floor(n / 2), n, w, h).y + 141 * f.s + 22 - heroText.offsetTop).toFixed(1) + 'px';
+    }
+    /* stage 2: the folder is placed once; only its opacity/transform animate */
+    if (s2) {
+      const h = G.st.s2.pinH, f = folderBox(w, h), u = unitWH(w, h);
+      Object.assign(folder.style, { left: f.x.toFixed(1) + 'px', top: f.y.toFixed(1) + 'px', width: f.w.toFixed(1) + 'px',
+        height: (f.head + 2 * f.cell + f.gap + (w < 768 ? 10 : 28 * u)).toFixed(1) + 'px' });
+    }
+    /* stage 3: the banner is one fixed box covering start and end rects;
+       it is cut down with clip-path and the photo is scaled with transform */
+    if (s3) {
+      const h = G.st.s3.pinH, a = bannerRect(0, w, h), b = bannerRect(1, w, h);
+      const U = { x: Math.min(a.x, b.x), y: Math.min(a.y, b.y) };
+      U.w = Math.max(a.x + a.w, b.x + b.w) - U.x; U.h = Math.max(a.y + a.h, b.y + b.h) - U.y;
+      G.U = U;
+      G.imgW = Math.max(a.w, a.h * BANNER_AR); G.imgH = G.imgW / BANNER_AR;
+      Object.assign(banner.style, { left: U.x.toFixed(1) + 'px', top: U.y.toFixed(1) + 'px', width: U.w.toFixed(1) + 'px', height: U.h.toFixed(1) + 'px', borderRadius: '0' });
+      Object.assign(bannerImg.style, { inset: 'auto', left: '0', top: '0', maxWidth: 'none', maxHeight: 'none', width: G.imgW.toFixed(1) + 'px', height: G.imgH.toFixed(1) + 'px', transformOrigin: '0 0' });
+      Object.assign(bannerUI.style, { inset: 'auto', left: (b.x - U.x).toFixed(1) + 'px', top: (b.y - U.y).toFixed(1) + 'px',
+        width: b.w.toFixed(1) + 'px', height: b.h.toFixed(1) + 'px', borderRadius: '16px' });
+      const u = unitWH(w, h), tw = w < 768 ? w * .27 : 195 * u, th = tw * (210 / 195);
+      G.tile = { tw, th };
+      wall.forEach(el => { el.style.width = tw.toFixed(1) + 'px'; el.style.height = th.toFixed(1) + 'px'; });
+    }
+    if (pile && sim.started) { sim.W = pile.clientWidth; sim.H = pile.clientHeight; sim.on = !reduced; }
+    last.delete(banner); // force the clip to be rewritten against the new box
+    sy = null; kick();
+  }
+
+  /* ── smoothing: animations ease toward the scroll position instead of
+        jumping with each wheel notch. Native scrolling is untouched. ── */
+  let sy = null;
+  const near = (g, y) => g && y + G.vh > g.top - G.vh * .25 && y < g.top + g.height + G.vh * .25;
+  const prog = (g, y) => clamp((y + G.hh - g.top) / Math.max(1, g.height - g.pinH));
 
   function frame(now) {
     raf = 0;
     const dt = Math.min(.05, (now - lastT) / 1000); lastT = now;
     const t = reduced ? 99 : (now - t0) / 1000;
-    const w = document.documentElement.clientWidth;
+    const w = G.w, target = scrollY;
     let again = false;
 
+    if (sy === null || reduced || Math.abs(target - sy) > G.vh * 2.5) sy = target;     // first frame / big jumps: no slow sweep
+    else {
+      sy += (target - sy) * (1 - Math.exp(-dt * 11));
+      if (Math.abs(target - sy) < .25) sy = target; else again = true;
+    }
+    const y = sy;
+
     /* stage 1: hero fan → stack → staircase */
-    if (s1) {
-      const h = pin1.clientHeight, p = progress(s1, h), n = deck.length;
+    if (s1 && (near(G.st.s1, y) || t < 2.6)) {
+      const g = G.st.s1, h = g.pinH, p = prog(g, y), n = deck.length;
       const fanIn = easeInOut(seg(t, 1.35, 2.35));
       const k1 = easeInOut(seg(p, .06, .28));
       const fanAmt = fanIn * (1 - k1);
@@ -182,25 +250,23 @@
         setPose(deck[i], pose, 260, 282);
       }
       if (heroFoot) {
-        const f = fanPose(0, n, w, h);
-        heroFoot.style.top = (fanPose(Math.floor(n / 2), n, w, h).y + 141 * f.s + 22 - heroText.offsetTop).toFixed(1) + 'px';
-        heroFoot.style.opacity = (1 - seg(p, .03, .12)).toFixed(3);
-        heroFoot.style.visibility = p > .13 ? 'hidden' : 'visible';
+        put(heroFoot, 'opacity', (1 - seg(p, .03, .12)).toFixed(3));
+        put(heroFoot, 'visibility', p > .13 ? 'hidden' : 'visible');
       }
       const a = easeInOut(seg(p, .04, .3));
-      heroText.style.transform = `translate3d(0,${(-a * h * .42).toFixed(1)}px,0)`;
-      heroText.style.opacity = (1 - seg(p, .2, .34)).toFixed(3);
-      heroText.style.visibility = p > .36 ? 'hidden' : 'visible';
+      put(heroText, 'transform', `translate3d(0,${(-a * h * .42).toFixed(1)}px,0)`);
+      put(heroText, 'opacity', (1 - seg(p, .2, .34)).toFixed(3));
+      put(heroText, 'visibility', p > .36 ? 'hidden' : 'visible');
       flag(pin1, 'dk-tags1', t > 2.3 && p < .2);
       flag(pin1, 'dk-tags2', p > .68);
       flag(showText, 'dk-in', p > .4);
-      showText.style.visibility = p > .3 ? 'visible' : 'hidden';
+      put(showText, 'visibility', p > .3 ? 'visible' : 'hidden');
       if (t < 2.6) again = true;
     }
 
     /* stage 2: ink → riffle → staircase → Library folder */
-    if (s2) {
-      const h = pin2.clientHeight, p = progress(s2, h), q = seg(p, 0, .32), u = unitWH(w, h), n = deck2.length;
+    if (s2 && near(G.st.s2, y)) {
+      const g = G.st.s2, h = g.pinH, p = prog(g, y), q = seg(p, 0, .32), u = unitWH(w, h), n = deck2.length;
       const cx = w < 768 ? w * .5 : w * .52, cy = w < 768 ? h * .24 : h * .27;
       for (let j = 0; j < n; j++) {
         const d = j - (n - 1) / 2;
@@ -215,75 +281,76 @@
         if (fj > 0 && j !== 1) pose = mix(pose, folderPose(j, w, h), fj);
         setPose(deck2[j], pose, 230, j === 1 ? 280 : 230);
       }
-      const words = pin2.querySelectorAll('.dk-sw');
-      words.forEach((el, i) => { el.style.opacity = inkAt(reduced ? 1 : q, i, words.length).toFixed(3); });
+      const nw = inkWords.length;
+      inkWords.forEach((el, i) => put(el, 'opacity', inkAt(reduced ? 1 : q, i, nw).toFixed(2)));
       const a = seg(p, .3, .4);
-      whether.style.opacity = (1 - a).toFixed(3);
-      whether.style.transform = `translate3d(0,${(-a * 60).toFixed(1)}px,0)`;
-      whether.style.visibility = p > .42 ? 'hidden' : 'visible';
-      const f = folderBox(w, h), fa = easeOut(seg(p, .6, .74));
-      Object.assign(folder.style, { left: f.x.toFixed(1) + 'px', top: f.y.toFixed(1) + 'px', width: f.w.toFixed(1) + 'px',
-        height: (f.head + 2 * f.cell + f.gap + (w < 768 ? 10 : 28 * u)).toFixed(1) + 'px', opacity: fa.toFixed(3),
-        transform: `translate3d(0,${((1 - fa) * 40).toFixed(1)}px,0)` });
+      put(whether, 'opacity', (1 - a).toFixed(3));
+      put(whether, 'transform', `translate3d(0,${(-a * 60).toFixed(1)}px,0)`);
+      put(whether, 'visibility', p > .42 ? 'hidden' : 'visible');
+      const fa = easeOut(seg(p, .6, .74));
+      put(folder, 'opacity', fa.toFixed(3));
+      put(folder, 'transform', `translate3d(0,${((1 - fa) * 40).toFixed(1)}px,0)`);
       flag(vision, 'dk-in', p > .66);
-      vision.style.visibility = p > .5 ? 'visible' : 'hidden';
+      put(vision, 'visibility', p > .5 ? 'visible' : 'hidden');
       flag(pin2, 'dk-doodled', p > .7);
     }
 
-    /* stage 3: banner shrinks into the centre of a wall */
-    if (s3) {
-      const h = pin3.clientHeight, p = progress(s3, h), b = bannerRect(p, w, h);
-      Object.assign(banner.style, { left: b.x.toFixed(1) + 'px', top: b.y.toFixed(1) + 'px', width: b.w.toFixed(1) + 'px', height: b.h.toFixed(1) + 'px', borderRadius: b.rad.toFixed(1) + 'px' });
+    /* stage 3: banner shrinks into the centre of a wall (clip + transform only) */
+    if (s3 && G.U && near(G.st.s3, y)) {
+      const g = G.st.s3, h = g.pinH, p = prog(g, y), b = bannerRect(p, w, h), U = G.U;
+      const top = b.y - U.y, left = b.x - U.x, right = U.x + U.w - (b.x + b.w), bottom = U.y + U.h - (b.y + b.h);
+      put(banner, 'clipPath', `inset(${top.toFixed(1)}px ${right.toFixed(1)}px ${bottom.toFixed(1)}px ${left.toFixed(1)}px round ${b.rad.toFixed(1)}px)`);
+      const cover = Math.max(b.w, b.h * BANNER_AR) / G.imgW;
+      const ix = left + b.w / 2 - G.imgW * cover / 2, iy = top + b.h / 2 - G.imgH * cover / 2;
+      put(bannerImg, 'transform', `translate3d(${ix.toFixed(1)}px,${iy.toFixed(1)}px,0) scale(${cover.toFixed(4)})`);
       flag(pin3, 'dk-card-on', p > .52);
-      lead.style.transform = `translate3d(-50%,${(-seg(p, 0, .4) * h * .4).toFixed(1)}px,0)`;
-      lead.style.opacity = (1 - seg(p, .12, .32)).toFixed(3);
-      const u = unitWH(w, h), tw = w < 768 ? w * .27 : 195 * u, th = tw * (210 / 195);
+      put(lead, 'transform', `translate3d(-50%,${(-seg(p, 0, .4) * h * .4).toFixed(1)}px,0)`);
+      put(lead, 'opacity', (1 - seg(p, .12, .32)).toFixed(3));
+      const { tw, th } = G.tile, cols = w < 768 ? 3 : 5;
       wall.forEach((el, k) => {
         const wp = wallPose(k < 7 ? k : k + 1, w, h);      // slot 7 is the banner's
-        const cols = w < 768 ? 3 : 5;
         const a2 = easeOut(seg(p, .35 + (k % cols) * .03, .55 + (k % cols) * .03));
         const dx = (wp.x - w / 2) * (1 - a2) * .5, dy = (wp.y - h * .53) * (1 - a2) * .5;
-        el.style.width = tw.toFixed(1) + 'px'; el.style.height = th.toFixed(1) + 'px';
-        el.style.transform = `translate3d(${(wp.x - tw / 2 + dx).toFixed(1)}px,${(wp.y - th / 2 + dy).toFixed(1)}px,0) scale(${(.7 + .3 * a2).toFixed(3)})`;
-        el.style.opacity = a2.toFixed(3);
+        put(el, 'transform', `translate3d(${(wp.x - tw / 2 + dx).toFixed(1)}px,${(wp.y - th / 2 + dy).toFixed(1)}px,0) scale(${(.7 + .3 * a2).toFixed(3)})`);
+        put(el, 'opacity', a2.toFixed(3));
       });
     }
 
     /* bands drift apart with scroll */
-    if (bands) {
-      const r = bands.getBoundingClientRect(), vh = innerHeight, pr = clamp((vh - r.top) / (vh + r.height)), u = unit(w);
-      bandA.style.transform = `translate3d(${(40 * u - pr * 420 * u).toFixed(1)}px,0,0)`;
-      bandB.style.transform = `translate3d(${(-380 * u + pr * 420 * u).toFixed(1)}px,0,0)`;
+    if (bands && near(G.bands, y)) {
+      const g = G.bands, pr = clamp((y + G.vh - g.top) / (G.vh + g.height)), u = unit(w);
+      put(bandA, 'transform', `translate3d(${(40 * u - pr * 420 * u).toFixed(1)}px,0,0)`);
+      put(bandB, 'transform', `translate3d(${(-380 * u + pr * 420 * u).toFixed(1)}px,0,0)`);
     }
 
-    /* sindoor band: marquee tied to scroll only (never moves on its own); makhana fall once in view */
-    if (lime) {
-      const r = lime.getBoundingClientRect(), vh = innerHeight;
-      const half = limeTrack.scrollWidth / 2 || 1;
-      const x = ((scrollY * .6) % half + half) % half;
-      limeTrack.style.transform = `translate3d(${(-x).toFixed(1)}px,0,0)`;
-      if (r.top < vh * .7 && r.bottom > 0) startPile();
+    /* sindoor band: marquee tied to scroll; makhana fall once in view */
+    if (lime && near(G.lime, y)) {
+      const half = G.lime.half, x = ((y * .6) % half + half) % half;
+      put(limeTrack, 'transform', `translate3d(${(-x).toFixed(1)}px,0,0)`);
+      if (G.lime.top - y < G.vh * .7) startPile();
     }
     if (sim.on) {
       for (let k = 0; k < 4; k++) stepBalls(sim.bs, sim.W, sim.H, dt / 4);
+      drawPile();
       if (settled(sim.bs) && sim.bs.every(b => b.y > 0)) sim.on = false; else again = true;
     }
-    if (sim.started) drawPile();
 
     if (again) raf = requestAnimationFrame(frame);
   }
   const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
-  kick();
 
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('dk-in'); }),
     { rootMargin: '0px 0px -12% 0px', threshold: .12 });
   $$('[data-rv]').forEach(el => io.observe(el));
 
+  /* re-measure when the page size changes (resize, fonts, images arriving) */
+  let mt = 0;
+  const remeasure = () => { cancelAnimationFrame(mt); mt = requestAnimationFrame(measure); };
+  new ResizeObserver(remeasure).observe(document.body);
+  addEventListener('resize', remeasure);
+  if (document.fonts) document.fonts.ready.then(remeasure);
+  measure();
   addEventListener('scroll', kick, { passive: true });
-  addEventListener('resize', () => {
-    if (pile && sim.started) { sim.W = pile.clientWidth; sim.H = pile.clientHeight; sim.on = true; }
-    kick();
-  });
   mq.addEventListener('change', () => { reduced = mq.matches; root.classList.toggle('dk-reduce', reduced); kick(); });
   setTimeout(() => heroText && heroText.classList.add('dk-in'), reduced ? 0 : 150);
 })();

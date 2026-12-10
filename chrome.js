@@ -92,29 +92,41 @@
   const fans = $$('.pf');
   requestAnimationFrame(() => setTimeout(() => fans.forEach(f => f.classList.add('pf-in')), 120));
 
-  /* ── scroll-linked: fan spread, tape drift, gentle image parallax ── */
-  const tapes = $$('.pg-tape');
-  const par = $$('.pg-par');
-  const live = new Set();
-  const watch = new IntersectionObserver(es => es.forEach(e => { e.isIntersecting ? live.add(e.target) : live.delete(e.target); kick(); }), { rootMargin: '10% 0px' });
-  [...fans, ...tapes, ...par].forEach(el => watch.observe(el));
-
-  let raf = 0;
+  /* ── scroll-linked: fan spread, tape drift, gentle parallax ──
+     Positions are measured once (and on resize/layout change), never per
+     frame, and the motion eases toward the scroll position so wheel notches
+     don't make it jump. Native scrolling itself is left alone. */
+  const items = [...fans, ...$$('.pg-tape'), ...$$('.pg-par')].map(el => ({
+    el, kind: el.classList.contains('pf') ? 'fan' : el.classList.contains('pg-tape') ? 'tape' : 'par',
+    a: el.querySelector('.tape__a'), b: el.querySelector('.tape__b'), top: 0, h: 0, last: '' }));
+  let vh = innerHeight, sy = null, raf = 0, lastT = performance.now();
+  const measure = () => {
+    vh = innerHeight;
+    for (const it of items) { const r = it.el.getBoundingClientRect(); it.top = r.top + scrollY; it.h = r.height; }
+    sy = null; kick();
+  };
   const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
-  function frame() {
+  function frame(now) {
     raf = 0;
-    const vh = innerHeight;
-    for (const el of live) {
-      const r = el.getBoundingClientRect();
-      const p = Math.min(1, Math.max(-1, (vh / 2 - (r.top + r.height / 2)) / vh));   // -1 below … 0 centred … 1 above
-      if (el.classList.contains('pf')) el.style.setProperty('--sp', Math.max(0, p).toFixed(3));
-      else if (el.classList.contains('pg-tape')) {
-        el.querySelector('.tape__a').style.translate = `${(p * 14).toFixed(2)}% 0`;
-        el.querySelector('.tape__b').style.translate = `${(-p * 14).toFixed(2)}% 0`;
-      } else el.style.translate = `0 ${(p * -40).toFixed(1)}px`;
+    const dt = Math.min(.05, (now - lastT) / 1000); lastT = now;
+    const target = scrollY;
+    if (sy === null || Math.abs(target - sy) > vh * 2.5) sy = target;
+    else { sy += (target - sy) * (1 - Math.exp(-dt * 11)); if (Math.abs(target - sy) < .25) sy = target; else kick(); }
+    for (const it of items) {
+      const mid = it.top + it.h / 2 - sy;                       // element centre, in viewport px
+      if (mid < -vh || mid > vh * 2) continue;                   // off screen: skip
+      const p = Math.min(1, Math.max(-1, (vh / 2 - mid) / vh));  // -1 below … 0 centred … 1 above
+      let v;
+      if (it.kind === 'fan') { v = Math.max(0, p).toFixed(3); if (v !== it.last) it.el.style.setProperty('--sp', v); }
+      else if (it.kind === 'tape') { v = (p * 14).toFixed(2); if (v !== it.last) { it.a.style.translate = `${v}% 0`; it.b.style.translate = `${-v}% 0`; } }
+      else { v = (p * -40).toFixed(1); if (v !== it.last) it.el.style.translate = `0 ${v}px`; }
+      it.last = v;
     }
   }
+  let mt = 0;
+  const remeasure = () => { cancelAnimationFrame(mt); mt = requestAnimationFrame(measure); };
+  new ResizeObserver(remeasure).observe(body);
+  addEventListener('resize', remeasure);
   addEventListener('scroll', kick, { passive: true });
-  addEventListener('resize', kick);
-  kick();
+  measure();
 })();

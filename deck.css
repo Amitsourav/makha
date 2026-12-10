@@ -178,3 +178,10 @@
 .dk-reduce .dk-tag{ transition:none; }
 .dk-reduce .dk-plan{ transition:none; }
 @media (max-width:767px){ .dk-t8{ right:6%; top:auto; bottom:8%; } }
+
+/* smoothness: each pinned stage is its own layout/paint island, moving parts are GPU layers */
+.dk-pin{ contain:layout paint; }
+.dk-banner{ box-shadow:none; border-radius:0; }
+.dk-banner > img{ will-change:transform; }
+.dk-wall, .dk-folder, .dk-hero, .dk-whether, .dk-lead{ will-change:transform, opacity; }
+.dk-ball{ contain:layout paint; }
