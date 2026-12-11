@@ -1,6 +1,6 @@
 /* स्वsnacks — store layer (redesign branch)
    Product grid, mood filter, format picker, quick-add steppers, cart
-   drawer, mobile menu, this-week's-lot line, reveals.
+   drawer, mobile menu, reveals.
    Cart state is the same localStorage('sva-cart') Map the collection,
    product and gifting pages already read, and line names follow pdp.js
    ("<name> · The Tin 80g"), so a line added here is the same line there. */
@@ -222,17 +222,6 @@
     if (mnav.classList.contains('open')) setMenu(false); else closeCart();
   });
 
-  /* ── this week's lot: the most recent Tuesday roast ── */
-  {
-    const now = new Date(), roast = new Date(now);
-    roast.setDate(now.getDate() - ((now.getDay() + 5) % 7));
-    const d = new Date(Date.UTC(roast.getFullYear(), roast.getMonth(), roast.getDate()));
-    const day = d.getUTCDay() || 7; d.setUTCDate(d.getUTCDate() + 4 - day);
-    const week = Math.ceil(((d - new Date(Date.UTC(d.getUTCFullYear(), 0, 1))) / 864e5 + 1) / 7);
-    const set = (sel, v) => document.querySelectorAll(sel).forEach(e => e.textContent = v);
-    set('[data-lot]', 'Lot ' + week);
-    set('[data-roasted]', 'Roasted ' + roast.toLocaleDateString('en-IN', { weekday:'short', day:'numeric', month:'short' }));
-  }
 
   /* ── newsletter, FAQ ── */
   const form = $('newsForm');

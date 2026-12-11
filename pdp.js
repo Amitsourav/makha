@@ -14,7 +14,7 @@ const PRODUCTS = {
     serve: 'Serve with: evening chai, a heavy book, or absolutely nothing at all.',
     notes: [['Ghee warmth', 85], ['Salt', 55], ['Roast depth', 65]],
     ingredients: [
-      ['Lotus seeds', 'Pond No.4, Darbhanga · 6-suta lawa grade'],
+      ['Makhana (fox nuts)', 'Pond No.4, Darbhanga · 6-suta lawa grade'],
       ['A2 desi ghee', 'Sitapur dairy co-op · slow-clarified'],
       ['Himalayan pink salt', 'hand-pounded, unrefined'],
     ],
@@ -30,7 +30,7 @@ const PRODUCTS = {
     serve: 'Serve with: cold beer, cricket, and people you like arguing with.',
     notes: [['Guntur heat', 78], ['Citrus lift', 45], ['Roast depth', 60]],
     ingredients: [
-      ['Lotus seeds', 'Pond No.4, Darbhanga · 6-suta lawa grade'],
+      ['Makhana (fox nuts)', 'Pond No.4, Darbhanga · 6-suta lawa grade'],
       ['Cold-pressed groundnut oil', 'single-press, unrefined'],
       ['Guntur chillies', 'sun-dried, stone-ground'],
       ['Lime leaf & garlic', 'a whisper of each'],
@@ -47,7 +47,7 @@ const PRODUCTS = {
     serve: 'Serve with: film nights, road trips, and anyone who claims they don\'t snack.',
     notes: [['Smoke', 72], ['Sweetness', 40], ['Chilli warmth', 48]],
     ingredients: [
-      ['Lotus seeds', 'Pond No.4, Darbhanga · 6-suta lawa grade'],
+      ['Makhana (fox nuts)', 'Pond No.4, Darbhanga · 6-suta lawa grade'],
       ['Cold-pressed groundnut oil', 'single-press, unrefined'],
       ['Smoked paprika', 'La Vera, oak-smoked'],
       ['Kashmiri chilli & jaggery', 'a breath of each'],
@@ -64,7 +64,7 @@ const PRODUCTS = {
     serve: 'Serve with: extreme caution and a second tin within reach.',
     notes: [['Cheese sharpness', 75], ['Garlic depth', 62], ['Salt', 50]],
     ingredients: [
-      ['Lotus seeds', 'Pond No.4, Darbhanga · 6-suta lawa grade'],
+      ['Makhana (fox nuts)', 'Pond No.4, Darbhanga · 6-suta lawa grade'],
       ['A2 desi ghee', 'Sitapur dairy co-op'],
       ['Aged cheese', 'dried & milled in-house'],
       ['Toasted garlic & black pepper', 'slow-roasted whole'],
@@ -81,7 +81,7 @@ const PRODUCTS = {
     serve: 'Serve with: black coffee, midnight, or as the last argument of a dinner party.',
     notes: [['Cocoa depth', 82], ['Sea salt', 45], ['Crisp', 70]],
     ingredients: [
-      ['Lotus seeds', 'Pond No.4, Darbhanga · 6-suta lawa grade'],
+      ['Makhana (fox nuts)', 'Pond No.4, Darbhanga · 6-suta lawa grade'],
       ['Dark chocolate 64%', 'single-origin, Idukki cacao'],
       ['Cocoa butter', 'pure-pressed'],
       ['Sea salt', 'hand-cracked flakes'],
@@ -98,7 +98,7 @@ const PRODUCTS = {
     serve: 'Serve with: a single malt, a promotion, or someone you\'re trying to impress honestly.',
     notes: [['Truffle depth', 88], ['Cultured butter', 70], ['Tellicherry bite', 52]],
     ingredients: [
-      ['Lotus seeds', 'Pond No.4, Darbhanga · 6-suta lawa grade'],
+      ['Makhana (fox nuts)', 'Pond No.4, Darbhanga · 6-suta lawa grade'],
       ['Cultured butter', 'small-batch, slow-fermented'],
       ['Black truffle', 'shaved, never "truffle flavour"'],
       ['Tellicherry pepper', 'cracked to order'],

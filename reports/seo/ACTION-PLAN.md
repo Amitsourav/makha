@@ -117,3 +117,31 @@ Audit date 2026-12-10 · branch redesign-deck · site not live yet (svasnacks.in
 - the "7 days to report damage" window
 - the "5–7 working days" refund timing
 - legal review of the privacy and terms pages
+
+## Done on 2026-12-11 (from the external audit "Swasnacks SEO, AEO and GEO audit")
+- **One Latin brand name, "Swa Snacks":** titles, og:site_name, Organization/WebSite/Brand schema (other spellings as alternateName), footer and llms.txt. The Hindi logo स्वsnacks stays as the design.
+- **Titles under 60 characters** on every page, and product descriptions under 155.
+- **Keyword line inside the poetic H1s** (collection, gifting, story, standards).
+- **Shop closed honestly:**
+  - `body.shop-closed` hides the cart, Add to cart and the gift builder button
+  - "Orders open soon" notes, and the announcement bar says so
+  - "Secure checkout" badge removed
+  - Product schema availability is OutOfStock (`SHOP_OPEN` flag in build-products.py)
+- **Fake roast data removed:** the code-generated "Roasted <Tue>" / "Lot <week>" and "Roast No. 29".
+- **"Lotus seeds"** became "Makhana (fox nuts)" in ingredients and schema, and the pack art says "Roasted fox nuts".
+- **Internal links:** the homepage links all six flavour pages in its HTML, and each product page has an "Other flavours" block plus links to the guide.
+- **FAQ questions are h3s with anchor ids** (home, product, gifting).
+- **Alt text** written for 109 product images. The decorative seed images stay empty.
+
+**Still open:**
+- email on swasnacks.com (owner said wait)
+- checkout and analytics
+- legal and contact details
+- /about, /contact, /faq
+- tasting-box and corporate pages
+- P1 guides (calories, grades, how to roast)
+- visible breadcrumbs on 4 pages
+- CSS merge and self-hosted fonts
+- Bing Webmaster Tools and IndexNow
+- Merchant Center
+- off-site work

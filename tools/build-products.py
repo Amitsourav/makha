@@ -16,6 +16,22 @@ import html, json, os, re, struct, subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://www.swasnacks.com'
+BRAND = 'Swa Snacks'
+# Flip to True the day checkout (Razorpay) goes live: schema availability follows it.
+SHOP_OPEN = False
+TITLES = {  # under 60 characters with the brand suffix
+    'salt': 'Himalayan Salt & Ghee Makhana (Fox Nuts)', 'peri': 'Peri Peri Makhana: Roasted Fox Nuts',
+    'bbq': 'BBQ Makhana: Smoked Paprika Fox Nuts', 'cheese': 'Cheese & Garlic Makhana (Roasted)',
+    'choc': 'Dark Chocolate Makhana with Sea Salt', 'truffle': 'Black Truffle Makhana: Gourmet Fox Nuts'}
+DESCS = {  # under 155 characters: product, fat, origin, price
+    'salt': 'Himalayan salt makhana slow-roasted in A2 desi ghee. GI-tagged Mithila fox nuts, no palm oil. 80g tin ₹349. Ships across India.',
+    'peri': 'Peri peri makhana roasted in cold-pressed groundnut oil with Guntur chilli. GI-tagged Mithila fox nuts, no palm oil. 80g tin ₹349.',
+    'bbq': 'BBQ makhana with smoked paprika and Kashmiri chilli, roasted in cold-pressed groundnut oil. Mithila fox nuts, no palm oil. 80g tin ₹349.',
+    'cheese': 'Cheese and garlic makhana roasted in A2 desi ghee with aged cheese and black pepper. GI-tagged Mithila fox nuts. 80g tin ₹379.',
+    'choc': 'Dark chocolate makhana: Mithila fox nuts in 64% dark chocolate with a pinch of sea salt. No palm oil. 80g tin ₹399. Ships across India.',
+    'truffle': 'Black truffle makhana roasted in cultured butter with Tellicherry pepper. GI-tagged Mithila fox nuts, no palm oil. 80g tin ₹499.'}
+FLAVOUR_NAME = {'salt': 'Himalayan Salt & A2 Ghee Makhana', 'peri': 'Guntur Peri-Peri Makhana', 'bbq': 'Smoked Paprika BBQ Makhana',
+    'cheese': 'Amber Cheese & Garlic Makhana', 'choc': 'Dark Chocolate & Sea Salt Makhana', 'truffle': 'Black Truffle & Pepper Makhana'}
 PAGE = {'salt': 'himalayan-salt-ghee-makhana.html', 'peri': 'peri-peri-makhana.html', 'bbq': 'smoked-bbq-makhana.html',
         'cheese': 'cheese-garlic-makhana.html', 'choc': 'dark-chocolate-makhana.html', 'truffle': 'black-truffle-makhana.html'}
 ORDER = ['salt', 'peri', 'bbq', 'cheese', 'choc', 'truffle']
@@ -58,10 +74,8 @@ def build(slug, P, tpl):
     proper = ('A2', 'Himalayan', 'Guntur', 'Kashmiri', 'Tellicherry')
     mid = [i if i.split()[0] in proper else i[0].lower() + i[1:] for i in ings]
     pr = P['prices']
-    title = f'{name} Makhana (Fox Nuts) – Buy Online | स्वsnacks'
-    desc = (f'{name} roasted makhana: GI-tagged Mithila fox nuts, hand-graded and roasted weekly with '
-            f'{" and ".join([", ".join(mid[1:-1]), mid[-1]] if len(mid) > 2 else mid[1:])}. 80g tin {rupees(pr["tin"])}, 150g jar {rupees(pr["jar"])}, '
-            f'200g pouch {rupees(pr["pouch"])}. Ships across India.')
+    title = f'{TITLES[slug]} | {BRAND}'
+    desc = DESCS[slug]
     hero_img = f'{SITE}/{photo(P["photos"]["tin"])["src"]}'
     s = tpl
 
@@ -79,7 +93,7 @@ def build(slug, P, tpl):
     rep('<meta property="og:type" content="website">', '<meta property="og:type" content="product">')
     s = s.replace('https://www.swasnacks.com/og/product.jpg', hero_img)
     rep('<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n', '')
-    s = s.replace('content="स्वsnacks — SVA, Makhana House of Mithila"', f'content="{esc(name)} roasted makhana in the स्वsnacks tin"')
+    s = s.replace('content="स्वsnacks — SVA, Makhana House of Mithila"', f'content="{esc(name)} roasted makhana in the {BRAND} tin"')
     rep('<body class="pdp-body', f'<body data-slug="{slug}" class="pdp-body')
 
     # ── visible content, written into the HTML ──
@@ -112,14 +126,19 @@ def build(slug, P, tpl):
     rep('<p class="gallery__note">Rendered from the locked packaging system · photography arrives with the launch batch</p>',
         '<p class="gallery__note">Shot on the locked packaging system · this is the pack that ships</p>')
 
+    others = ''.join(f'<li><a href="/{PAGE[o][:-5]}">{FLAVOUR_NAME[o]}</a></li>' for o in ORDER if o != slug)
+    rep('  <section class="pdp-faq">', f'''  <nav class="pdp-more container" aria-label="Other flavours"><h2>Other flavours of roasted makhana</h2><ul>{others}</ul>
+    <p><a href="/collection">Compare all six flavours →</a> · <a href="/what-is-makhana">What is makhana?</a></p></nav>
+  <section class="pdp-faq">''')
+
     # ── structured data ──
-    faqs = re.findall(r'<details class="faq__item[^"]*"><summary>(.*?)</summary><p>(.*?)</p></details>', s)
+    faqs = re.findall(r'<details class="faq__item[^"]*"[^>]*><summary>(.*?)</summary><p>(.*?)</p></details>', s)
     images = [f'{SITE}/{photo(ph[k])["src"]}' for k in ('tin', 'jar', 'front')]
     product = {
         '@context': 'https://schema.org', '@type': 'Product', '@id': url + '#product',
         'name': f'{name} Roasted Makhana', 'sku': f'SVA-{P["vol"][3:]}', 'url': url, 'image': images,
-        'description': text(P['story']),
-        'brand': {'@type': 'Brand', 'name': 'स्वsnacks'},
+        'description': desc,
+        'brand': {'@type': 'Brand', 'name': BRAND, 'alternateName': 'स्वsnacks'},
         'manufacturer': {'@id': f'{SITE}/#org'},
         'category': 'Snacks > Roasted makhana (fox nuts)',
         'countryOfOrigin': 'IN',
@@ -131,7 +150,7 @@ def build(slug, P, tpl):
         'offers': [{
             '@type': 'Offer', 'name': f'{label} {wt}', 'sku': f'SVA-{P["vol"][3:]}-{key.upper()}',
             'price': str(pr[key]), 'priceCurrency': 'INR', 'url': url,
-            'availability': 'https://schema.org/PreOrder', 'itemCondition': 'https://schema.org/NewCondition',
+            'availability': 'https://schema.org/' + ('InStock' if SHOP_OPEN else 'OutOfStock'), 'itemCondition': 'https://schema.org/NewCondition',
             'seller': {'@id': f'{SITE}/#org'},
             'shippingDetails': {'@type': 'OfferShippingDetails', 'shippingDestination': {'@type': 'DefinedRegion', 'addressCountry': 'IN'},
                 'deliveryTime': {'@type': 'ShippingDeliveryTime',

@@ -48,7 +48,7 @@ def head(title, desc, path, og_type='website', ld=()):
 <link rel="stylesheet" href="pages.css">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="{og_type}">
-<meta property="og:site_name" content="स्वsnacks">
+<meta property="og:site_name" content="Swa Snacks">
 <meta property="og:locale" content="en_IN">
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{t}">
@@ -80,7 +80,7 @@ def crumb_nav(items):
 
 def page(title, desc, path, body_cls, main_html, ld, og_type='website'):
     top, bottom = shell()
-    return head(title, desc, path, og_type, ld) + f'<body class="ed-body st pg pg--guide {body_cls}">\n\n' + top + main_html + bottom
+    return head(title, desc, path, og_type, ld) + f'<body class="ed-body st pg pg--guide {body_cls} shop-closed">\n\n' + top + main_html + bottom
 
 
 SHOP_CTA = '''<aside class="gd-cta">
@@ -104,7 +104,7 @@ def article(a, by_slug):
     {crumb_nav(trail)}
     <p class="eyebrow">{html.escape(a['kicker'])}</p>
     <h1 class="gd-title">{html.escape(a['h1'][0].upper() + a['h1'][1:])}</h1>
-    <p class="gd-meta">By the स्वsnacks roastery, Mithila · Last reviewed <time datetime="{C.REVIEWED}">{C.REVIEWED_H}</time></p>
+    <p class="gd-meta">By the Swa Snacks roastery, Mithila · Last reviewed <time datetime="{C.REVIEWED}">{C.REVIEWED_H}</time></p>
     <div class="gd-short"><p class="gd-short__label">Short answer</p><p>{a['short']}</p></div>
     {secs}
     {SHOP_CTA}
@@ -119,7 +119,7 @@ def article(a, by_slug):
            'mainEntityOfPage': f'{SITE}/{path}', 'datePublished': C.REVIEWED, 'dateModified': C.REVIEWED,
            'author': ORG, 'publisher': ORG, 'image': f'{SITE}/og/home.jpg', 'inLanguage': 'en-IN',
            'citation': [C.SRC[k][1] for k in a['sources']]}
-    return page(f'{a["title"]} | स्वsnacks', a['desc'], path, f'gd--{path}', main, (art, crumbs(trail), faq), 'article')
+    return page(f'{a["title"]} | Swa Snacks', a['desc'], path, f'gd--{path}', main, (art, crumbs(trail), faq), 'article')
 
 
 def hub(arts):
@@ -138,7 +138,7 @@ def hub(arts):
 </main>'''
     lst = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': 'The makhana guide', 'itemListElement': [
         {'@type': 'ListItem', 'position': i + 1, 'url': f'{SITE}/{a["slug"]}', 'name': a['h1']} for i, a in enumerate(arts)]}
-    return page('Makhana Guide: What It Is, Nutrition & How It\'s Made | स्वsnacks',
+    return page('Makhana Guide: Nutrition, Facts & Making | Swa Snacks',
                 'Plain, sourced answers about makhana (fox nuts): what it is, nutrition per 100g, makhana vs popcorn, and how Mithila makhana is harvested and popped.',
                 'makhana-guide', 'gd--hub', main, (crumbs(trail), lst))
 
@@ -158,7 +158,7 @@ def policy(p):
     if p['slug'] == 'shipping-returns':
         ld.append({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
             {'@type': 'Question', 'name': text(q), 'acceptedAnswer': {'@type': 'Answer', 'text': text(' '.join(ps))}} for q, ps in p['body']]})
-    return page(f'{p["title"]} | स्वsnacks', p['desc'], p['slug'], f'gd--policy gd--{p["slug"]}', main, ld)
+    return page(f'{p["title"]} | Swa Snacks', p['desc'], p['slug'], f'gd--policy gd--{p["slug"]}', main, ld)
 
 
 def main():

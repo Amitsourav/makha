@@ -296,3 +296,16 @@
 @media (min-width: 760px){ .pg--guide .gd-cards{ grid-template-columns:1fr 1fr; } }
 .pg--guide .gd-card a, .pg--guide .gd-card a *, .pg--guide .gd-related a{ text-decoration:none; }
 .pg--guide .gd-card a:active{ transform:translate(3px,3px); box-shadow:2px 2px 0 var(--espresso); }
+
+
+/* keyword line inside poetic H1s (SEO): reads like an eyebrow */
+.pg h1 .h1-kw{ display:block; font-family:var(--font-body); font-size:.72rem; font-weight:800; letter-spacing:.18em; text-transform:uppercase; line-height:1.5; color:var(--sindoor); margin-bottom:.7rem; }
+.pg h1 .h1-kw .dk-w{ filter:none; }
+/* product page: plain links to the other flavours */
+.pdp-more{ padding-block:clamp(36px, 6vw, 56px) 0; }
+.pdp-more h2{ font-family:var(--font-display); font-weight:400; font-size:clamp(1.4rem, 5vw, 1.9rem); color:var(--espresso); margin-bottom:.9rem; }
+.pdp-more ul{ list-style:none; display:flex; flex-wrap:wrap; gap:.55rem; }
+.pdp-more li a{ display:inline-block; padding:.55rem .95rem; border:2px solid var(--espresso); border-radius:99px; background:var(--white); font-weight:700; font-size:.85rem; color:var(--espresso); }
+.pdp-more p{ margin-top:1rem; font-size:.85rem; }
+.pdp-more p a{ color:var(--sindoor); font-weight:700; }
+.pdp-more li a{ text-decoration:none; }

@@ -25,7 +25,7 @@ SRC = {
 ARTICLES = [
 {
  'slug': 'what-is-makhana',
- 'title': 'What Is Makhana? Fox Nuts, Lotus Seeds & Mithila Makhana Explained',
+ 'title': 'What Is Makhana? Fox Nuts Explained',
  'h1': 'What is makhana?',
  'kicker': 'Makhana guide · The basics',
  'desc': 'Makhana (fox nut, Euryale ferox) is the popped seed of a water lily grown in the ponds of Mithila, Bihar. What it is, where it grows, the GI tag, grades and how to eat it.',
@@ -52,7 +52,7 @@ ARTICLES = [
 },
 {
  'slug': 'makhana-nutrition',
- 'title': 'Makhana Nutrition Facts per 100g: Protein, Calories, Fat',
+ 'title': 'Makhana Nutrition per 100g: Protein, Calories',
  'h1': 'Makhana nutrition facts',
  'kicker': 'Makhana guide · Nutrition',
  'desc': 'How much protein, fat and carbohydrate is in makhana (fox nuts)? Published figures per 100g for popped makhana, what changes when it is roasted and seasoned, and what we will print on our packs.',
@@ -114,7 +114,7 @@ ARTICLES = [
 },
 {
  'slug': 'how-makhana-is-made',
- 'title': 'How Makhana Is Made: Harvesting and Popping Mithila Makhana',
+ 'title': 'How Makhana Is Made: Pond to Pack',
  'h1': 'How makhana is harvested and popped',
  'kicker': 'Makhana guide · From pond to pack',
  'desc': 'How makhana (fox nuts) is made in Mithila, Bihar: diving the seeds from pond floors, sun-drying, size grading, roasting and hand-popping with a wooden mallet.',

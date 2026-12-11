@@ -379,3 +379,19 @@
   .spot.swap .spot__pack, .spot.swap .spot__meta{ animation:none; }
   .spot__bg span, .pcard, .pcard__media img, .occ a{ transition:none !important; }
 }
+
+/* ═══ Shop closed until payments are live ═══
+   Every page carries body.shop-closed. To open the shop: remove that class
+   (and set SHOP_OPEN = True in tools/build-products.py, then rebuild). */
+.shop-soon{ display:none; }
+.shop-closed .shop-soon{ display:block; margin-top:1.2rem; padding:.9rem 1rem; background:var(--beige); border:2px solid var(--espresso); border-radius:var(--r-m); font-size:.9rem; line-height:1.5; color:var(--espresso); }
+.shop-closed .shop-soon b{ color:var(--sindoor); }
+.shop-closed #cartBtn, .shop-closed .cart, .shop-closed .cart-scrim,
+.shop-closed .buybox__row, .shop-closed .opt--plan, .shop-closed .stickybar,
+.shop-closed .btn-add, .shop-closed .qadd__btn, .shop-closed [data-add],
+.shop-closed #giftAtc, .shop-closed .summary__atc{ display:none !important; }
+/* homepage: plain text links to every flavour page (crawlable, under the grid) */
+.flav-links{ margin-top:1.4rem; font-size:.85rem; line-height:1.9; color:var(--ink-70); }
+.flav-links a{ color:var(--espresso); font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+/* FAQ questions are h3s for search engines; they look exactly as before */
+summary .qa-q{ display:inline; font:inherit; color:inherit; letter-spacing:inherit; text-transform:inherit; margin:0; }
