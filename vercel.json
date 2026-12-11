@@ -151,6 +151,11 @@
       "source": "/product(\\.html)?",
       "destination": "/collection",
       "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/house-of-mithila",
+      "permanent": true
     }
   ]
 }

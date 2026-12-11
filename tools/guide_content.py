@@ -192,3 +192,108 @@ POLICIES = [
  ],
 },
 ]
+
+
+# ───────────────────────── MORE GUIDES (added 2026-12-11) ─────────────────────────
+SRC['agmark'] = ('Agmark grade designations and definitions of quality of Makhana (Schedule II), published by WDRA', 'https://wdra.gov.in/documents/d/wdra/makhana_agmark')
+
+ARTICLES += [
+{
+ 'slug': 'makhana-calories',
+ 'title': 'Makhana Calories: per 100g, per Bowl, with Ghee',
+ 'h1': 'How many calories are in makhana?',
+ 'kicker': 'Makhana guide · Calories',
+ 'desc': 'Calories in makhana per 100g, per 30g bowl and per 10g handful, and how much roasting in ghee or oil adds. Plain numbers from published data.',
+ 'short': 'Plain popped makhana has roughly 350–370 kcal per 100 g. A 30 g bowl is about 105–110 kcal and a 10 g handful about 35 kcal. Roasting adds the calories of the fat: one teaspoon of ghee (about 5 g) adds roughly 45 kcal to the whole batch.',
+ 'body': [
+  ('Makhana calories by portion (plain, popped)', [
+    '<div class="gd-table" role="region" aria-label="Makhana calories by portion" tabindex="0"><table><thead><tr><th>Portion of plain popped makhana</th><th>Calories (approx.)</th></tr></thead><tbody>'
+    '<tr><td>10 g — a small handful</td><td>35–37 kcal</td></tr>'
+    '<tr><td>30 g — a full bowl</td><td>105–110 kcal</td></tr>'
+    '<tr><td>50 g</td><td>175–185 kcal</td></tr>'
+    '<tr><td>100 g</td><td>350–370 kcal</td></tr>'
+    '</tbody></table></div>',
+    'Calculated from published composition of popped makhana (about 9 g protein, 0.5 g fat and 75–85 g carbohydrate per 100 g). Makhana is very light, so 30 g fills a large bowl.']),
+  ('How many calories does ghee or oil add?', [
+    'Fat has about 9 kcal per gram. One teaspoon of ghee or oil (about 5 g) adds roughly 45 kcal to the batch; one tablespoon (about 15 g) adds roughly 135 kcal. If you roast 30 g of makhana in one teaspoon of ghee, the bowl comes to roughly 150–155 kcal.']),
+  ('Are flavoured makhana snacks higher in calories?', [
+    'Usually, yes. Seasoned makhana carries the roasting fat and, for sweet flavours, chocolate or sugar. Our dark chocolate flavour will be higher than our salt and ghee one. Check the nutrition panel on each pack; we are publishing lab-tested panels for every flavour.']),
+  ('Is makhana low in calories?', [
+    'Per 100 g, makhana is not low in calories — it is a dry, starchy seed. It feels light because it is airy: a full bowl weighs only about 30 g. Compared with fried snacks, plain or lightly roasted makhana is much lower in fat. See <a href="/makhana-nutrition">makhana nutrition facts</a> and <a href="/makhana-vs-popcorn">makhana vs popcorn</a>.']),
+ ],
+ 'sources': ['niftem', 'ajdfr'],
+ 'related': ['makhana-nutrition', 'makhana-vs-popcorn', 'how-to-roast-makhana'],
+},
+{
+ 'slug': 'makhana-grades',
+ 'title': 'Makhana Grades Explained: 4, 5 and 6 Suta',
+ 'h1': 'Makhana grades: what 4, 5 and 6 suta mean',
+ 'kicker': 'Makhana guide · Buying',
+ 'desc': 'What makhana grades like 4 suta, 5 suta and 6 suta mean, how big each grade is, and why the largest grade (6 suta, lawa) costs more.',
+ 'short': 'In the makhana trade, size is graded in "suta": one suta is about one-eighth of an inch (about 3.2 mm), so a 4-suta seed is roughly 13 mm across, 5-suta roughly 16 mm and 6-suta roughly 19 mm or more. Bigger grades are rarer, pop lighter and cost more.',
+ 'body': [
+  ('Makhana grade chart', [
+    '<div class="gd-table" role="region" aria-label="Makhana grade chart" tabindex="0"><table><thead><tr><th>Grade</th><th>Approx. seed size</th><th>Typical use</th></tr></thead><tbody>'
+    '<tr><td>3 suta and below</td><td>under about 13 mm</td><td>Makhana flour, kheer, cooking</td></tr>'
+    '<tr><td>4 suta</td><td>about 13–16 mm</td><td>Everyday roasting, curries</td></tr>'
+    '<tr><td>5 suta</td><td>about 16–19 mm</td><td>Good snacking grade</td></tr>'
+    '<tr><td>6 suta and above ("lawa")</td><td>about 19 mm and above</td><td>Premium snacking</td></tr>'
+    '</tbody></table></div>',
+    'Size ranges differ slightly between traders, and some quote the size of the popped makhana rather than the seed. Ask a seller which one they mean.']),
+  ('Is there an official makhana grade?', [
+    'Yes, but it is about quality, not size. India\'s Agmark standard has two grades of makhana, "Special" and "Standard". Special allows at most 10% moisture and 2% damaged or discoloured seeds, with at least 10% protein on a dry basis; Standard allows 12% moisture, 5% damaged seeds and at least 8% protein. Both require clean, white or cream seeds free from insects, mould and added colour. Size grades in suta are a trade practice on top of this.']),
+  ('What does "suta" mean?', [
+    'Suta is a traditional size unit used by makhana traders in Mithila. Graders pass the makhana through sieves with holes of set sizes; the number of suta tells you which sieve a seed did not fall through. The higher the number, the bigger the makhana.']),
+  ('What is "lawa" or "phool" makhana?', [
+    '"Phool makhana" simply means popped makhana — the white, puffed seed. "Lawa" is the trade name for the largest, best-popped grade. When a pack says "6 suta lawa", it means the biggest size class.']),
+  ('Does a bigger grade taste better?', [
+    'Bigger makhana is lighter and crunchier, with a thinner shell layer per bite, and it takes seasoning more evenly. Smaller grades are perfectly good for cooking. For snacking, most people notice the difference in crunch.']),
+  ('Which grade does Swa Snacks use?', [
+    'Only the largest grade, 6 suta, hand-graded three times. Broken and under-size seeds are sorted out before roasting. Read <a href="/standards">our standards</a> for the full rules.']),
+  ('How do I check the grade at home?', [
+    'Look for uniform, large, round seeds with few broken pieces and no dark or flat seeds. A 6-suta seed is roughly the width of a one-rupee coin or more. Mixed sizes in one pack usually mean an ungraded or low-grade lot.']),
+ ],
+ 'sources': ['agmark', 'apeda'],
+ 'related': ['what-is-makhana', 'how-makhana-is-made', 'makhana-nutrition'],
+},
+{
+ 'slug': 'how-to-roast-makhana',
+ 'title': 'How to Roast Makhana at Home (Crispy, in 10 Minutes)',
+ 'h1': 'How to roast makhana at home',
+ 'kicker': 'Makhana guide · Recipes',
+ 'desc': 'How to roast makhana at home until crisp: pan method in 10 minutes, how much ghee to use, how to tell when it is done, seasoning ideas and storage.',
+ 'short': 'Roast plain makhana in a heavy pan on low heat for 8–10 minutes, stirring often, until a piece snaps cleanly when pressed. Then add a teaspoon of ghee or oil per 2–3 cups, toss for a minute, season with salt or spices, and let it cool fully before storing in an airtight jar.',
+ 'body': [
+  ('What you need', [
+    '<ul class="gd-list"><li>2–3 cups (about 30–40 g) plain makhana</li><li>1 teaspoon ghee or cold-pressed oil</li><li>A pinch of salt, plus any spices you like</li><li>A heavy pan or kadhai</li></ul>']),
+  ('Step-by-step: pan-roasted makhana', [
+    '<ol class="gd-steps">'
+    '<li><b>Dry-roast first.</b> Put the makhana in a dry, heavy pan on low heat.</li>'
+    '<li><b>Keep it moving.</b> Stir every 30 seconds for 8–10 minutes. High heat browns the outside before the inside crisps.</li>'
+    '<li><b>Test for crunch.</b> Take one piece out, let it cool for 30 seconds and press it. If it snaps cleanly, it is done; if it bends or feels chewy, keep roasting.</li>'
+    '<li><b>Add the fat.</b> Push the makhana to one side, melt the ghee or oil, then toss for a minute so every piece is lightly coated.</li>'
+    '<li><b>Season off the heat.</b> Add salt and spices, and toss again.</li>'
+    '<li><b>Cool completely</b> on a plate before you store it, or it will turn soft.</li>'
+    '</ol>']),
+  ('Easy seasoning ideas', [
+    '<ul class="gd-list"><li><b>Classic:</b> ghee, pink salt, black pepper</li><li><b>Chatpata:</b> chaat masala, red chilli powder, a squeeze of lime</li><li><b>Herby:</b> olive or groundnut oil, oregano, garlic powder</li><li><b>Sweet:</b> a little jaggery melted with ghee, and cardamom</li></ul>']),
+  ('Why is my roasted makhana chewy?', [
+    'It was not roasted long enough, the heat was too high, or it was stored before cooling. Roast again on low heat for 3–4 minutes and test a piece. Old stock that has absorbed moisture also needs a longer roast.']),
+  ('Can I roast makhana in an air fryer or microwave?', [
+    'Yes. Air fryer: toss with a little oil, 150–160 °C for 6–8 minutes, shaking twice. Microwave: spread on a plate and heat in 1-minute bursts, stirring between, until crisp. Watch closely either way; makhana goes from crisp to burnt quickly.']),
+  ('How long does roasted makhana stay crunchy?', [
+    'In an airtight jar at room temperature, home-roasted makhana usually stays crisp for about a week. If it softens, re-roast it in a dry pan for 2–3 minutes.']),
+ ],
+ 'sources': ['niftem'],
+ 'related': ['makhana-grades', 'makhana-calories', 'what-is-makhana'],
+},
+]
+
+# ───────────────────────── TASTING BOX & CORPORATE ─────────────────────────
+TASTING = {
+ 'price': 1999, 'separately': 2324,
+ 'desc': 'The Tasting Library: all six Swa Snacks makhana flavours in 80g tins, in one letterpressed gift box. ₹1,999, saving ₹325 on buying the tins separately.',
+}
+CORPORATE_TIERS = [('25–99 boxes', '₹1,899 per box', 'Tasting Library + co-branded card'),
+                   ('100–499 boxes', '₹1,799 per box', 'Everything above + logo foil on the box sleeve'),
+                   ('500+ boxes', 'Custom quote', 'Everything above + a bespoke flavour edition, named for you')]

@@ -145,3 +145,17 @@ Audit date 2026-12-10 · branch redesign-deck · site not live yet (svasnacks.in
 - Bing Webmaster Tools and IndexNow
 - Merchant Center
 - off-site work
+
+## Done on 2026-12-11, round 2: new pages
+- /faq: every question on one page, grouped; h3 questions with ids; FAQPage JSON-LD. Menus and footers now link /faq instead of /#faq.
+- /makhana-tasting-box: Product + Offer (OutOfStock until checkout) and FAQ. "Tasting Library" links now point here.
+- /corporate-gifting: price tiers, how it works, FAQ. "Corporate orders" links now point here.
+- New guides:
+  - /makhana-calories (per 10/30/100 g, what ghee adds)
+  - /makhana-grades (suta sizes; the Agmark Special/Standard quality grades, sourced from the WDRA Schedule II PDF)
+  - /how-to-roast-makhana (numbered steps)
+- /about 301-redirects to /house-of-mithila. Sitemap is now 25 URLs; llms.txt updated.
+
+**Owner to check:**
+- The site claims "6-suta, over 24 mm". Trade suta is about 3.2 mm, so 6 suta ≈ 19 mm+. Confirm whether 24 mm is the popped size, or correct the claim.
+- gift-box.webp shows 3 jars; the Tasting Library is 6 tins. It needs a real photo.

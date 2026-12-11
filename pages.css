@@ -309,3 +309,19 @@
 .pdp-more p{ margin-top:1rem; font-size:.85rem; }
 .pdp-more p a{ color:var(--sindoor); font-weight:700; }
 .pdp-more li a{ text-decoration:none; }
+.pg--guide .gd-hero{ display:block; width:100%; height:auto; margin-top:1.6rem; border:2px solid var(--espresso); border-radius:var(--r-l); box-shadow:5px 5px 0 var(--espresso); }
+.pg--guide .gd-price{ margin-top:1.4rem; display:flex; flex-wrap:wrap; align-items:baseline; gap:.4rem .8rem; color:var(--espresso); }
+.pg--guide .gd-price b{ font-family:var(--font-display); font-weight:400; font-size:2.2rem; }
+.pg--guide .gd-price s{ color:var(--ink-50); }
+.pg--guide .gd-price span{ font-size:.85rem; color:var(--ink-70); }
+.pg--guide .gd-group{ margin-top:2.8rem; padding-bottom:.5rem; border-bottom:2px solid var(--espresso); font-size:.74rem; font-weight:800; letter-spacing:.2em; text-transform:uppercase; color:var(--sindoor); }
+.pg--guide .gd-qa{ margin-top:1.6rem; }
+.pg--guide .gd-qa h3{ font-family:var(--font-display); font-weight:400; font-size:1.3rem; line-height:1.2; color:var(--espresso); }
+.pg--guide .gd-qa p{ margin-top:.45rem; }
+.pg--guide .gd-list, .pg--guide .gd-steps{ margin:.8rem 0 0 1.2rem; color:var(--ink-70); line-height:1.7; }
+.pg--guide .gd-list{ list-style:disc; }
+.pg--guide .gd-steps{ list-style:decimal; }
+.pg--guide .gd-list li, .pg--guide .gd-steps li{ margin-top:.45rem; padding-left:.2rem; }
+.pg--guide .gd-list b, .pg--guide .gd-steps b{ color:var(--espresso); }
+.pg--guide .gd-mail{ margin-top:2rem; }
+.pg--guide .gd-mail .btn{ background:var(--sindoor); color:var(--cream); }
