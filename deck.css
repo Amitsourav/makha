@@ -185,3 +185,10 @@
 .dk-banner > img{ will-change:transform; }
 .dk-wall, .dk-folder, .dk-hero, .dk-whether, .dk-lead{ will-change:transform, opacity; }
 .dk-ball{ contain:layout paint; }
+
+/* Hero headline: words are split in the HTML and animate with CSS alone,
+   so the headline (the page's largest paint) never waits for deck.js. */
+.dk-h1--css .dk-w{ opacity:1; filter:none; transform:none; transition:none;
+  animation:dkWordIn .7s var(--ease-lux) both; animation-delay:calc(var(--i) * 70ms - .2s); }
+@keyframes dkWordIn{ from{ opacity:0; filter:blur(8px); transform:translate3d(0,.25em,0); } }
+@media (prefers-reduced-motion:reduce){ .dk-h1--css .dk-w{ animation:none; } }

@@ -329,3 +329,14 @@
 .site-crumb{ display:block; margin-bottom:1rem; font-size:.74rem; color:var(--ink-50); }
 .site-crumb a{ color:var(--ink-70); display:inline-block; padding:12px 0; margin:-12px 0; }
 .site-crumb span{ color:var(--espresso); font-weight:600; }
+
+/* First-screen intro text animates with CSS alone, so it is never hidden
+   while scripts download (it is often the page's largest paint). */
+:is(.colhead, .ghero, .manifesto-open, .rb-open) .reveal{ opacity:1; transform:none; transition:none;
+  animation:heroRevealIn .9s var(--ease-lux) both; }
+:is(.colhead, .ghero, .manifesto-open, .rb-open) .reveal.d-1{ animation-delay:.08s; }
+:is(.colhead, .ghero, .manifesto-open, .rb-open) .reveal.d-2{ animation-delay:.16s; }
+:is(.colhead, .ghero, .manifesto-open, .rb-open) .reveal.d-3{ animation-delay:.24s; }
+:is(.colhead, .ghero, .manifesto-open, .rb-open) .reveal.d-4{ animation-delay:.32s; }
+@keyframes heroRevealIn{ from{ opacity:0; transform:translateY(28px); } }
+@media (prefers-reduced-motion:reduce){ :is(.colhead, .ghero, .manifesto-open, .rb-open) .reveal{ animation:none; } }

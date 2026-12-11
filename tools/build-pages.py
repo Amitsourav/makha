@@ -38,8 +38,6 @@ def head(title, desc, path, og_type='website', ld=()):
 <title>{t}</title>
 <meta name="description" content="{d}">
 <meta name="theme-color" content="#F8F4EE">
-<link rel="preload" href="/fonts/hanken-grotesk-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/rozha-one-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="store.css">
 <link rel="stylesheet" href="editorial.css">
