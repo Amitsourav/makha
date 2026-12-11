@@ -325,3 +325,7 @@
 .pg--guide .gd-list b, .pg--guide .gd-steps b{ color:var(--espresso); }
 .pg--guide .gd-mail{ margin-top:2rem; }
 .pg--guide .gd-mail .btn{ background:var(--sindoor); color:var(--cream); }
+/* visible breadcrumbs on collection, gifting, story, standards */
+.site-crumb{ display:block; margin-bottom:1rem; font-size:.74rem; color:var(--ink-50); }
+.site-crumb a{ color:var(--ink-70); display:inline-block; padding:12px 0; margin:-12px 0; }
+.site-crumb span{ color:var(--espresso); font-weight:600; }
